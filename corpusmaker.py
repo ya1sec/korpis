@@ -1,6 +1,5 @@
 from __future__ import print_function
 import sys
-sys.path.append('/usr/local/lib/python3.8/site-packages')
 import random
 from collections import Counter
 import markovify

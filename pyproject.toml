@@ -1,0 +1,11 @@
+[project]
+name = "korpis"
+version = "0.1.0"
+description = "Markov chain text generator creating literary mashups from classic texts"
+requires-python = ">=3.9"
+dependencies = [
+    "markovify",
+    "inquirer",
+    "termcolor",
+]
+

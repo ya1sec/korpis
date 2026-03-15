@@ -4,7 +4,6 @@ import json
 from collections import Counter
 import random
 import sys
-sys.path.append('/usr/local/lib/python3.8/site-packages')
 
 
 # with open('kafka.json') as json_file:

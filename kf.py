@@ -4,7 +4,6 @@ from collections import Counter
 import random
 import sys
 import kv
-sys.path.append('/usr/local/lib/python3.8/site-packages')
 
 
 def gentext(text):
