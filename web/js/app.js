@@ -86,9 +86,7 @@ function keepRange(generationId, line, start, end) {
 function renderMaterial() {
   if (!history.session.batches.length) {
     const empty = element('div', 'empty-material');
-    const symbol = element('span', 'asterisk', '█');
-    symbol.setAttribute('aria-hidden', 'true');
-    empty.append(symbol, element('h2', '', 'Awaiting material_'), element('p', '', 'Generate a page of unexpected language. Keep whatever catches your eye.'));
+    empty.append(element('p', '', 'Generate material, then keep a passage or a few words.'));
     $('material').replaceChildren(empty);
     return;
   }
@@ -176,7 +174,7 @@ function renderBlocks() {
 }
 function resizeEditor(node) {
   node.style.height = 'auto';
-  node.style.height = Math.max(34, node.scrollHeight) + 'px';
+  node.style.height = Math.max(20, node.scrollHeight) + 'px';
 }
 window.addEventListener('resize', () => document.querySelectorAll('.block-text').forEach(resizeEditor));
 function renderAll() {
@@ -228,7 +226,7 @@ $('generate').addEventListener('click', async () => {
     if (batch.lines.length) change((s) => { s.batches.push(batch); });
     notify(batch.message || 'Fresh material. Select a phrase, or keep a whole passage with +.');
   } catch (error) { notify(error.message || 'Could not reach the generator. Your poem is unchanged.'); }
-  finally { busy = false; $('generate').disabled = false; $('generate').textContent = 'Generate ↗'; }
+  finally { busy = false; $('generate').disabled = false; $('generate').textContent = 'Generate'; }
 });
 $('recipe').addEventListener('change', renderSources);
 $('poem-title').addEventListener('input', () => change((s) => { s.title = $('poem-title').value; }, { render: false, group: 'title' }));
