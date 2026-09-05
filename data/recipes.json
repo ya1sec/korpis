@@ -1,0 +1,373 @@
+{
+  "version": 1,
+  "recipes": [
+    {
+      "id": "full",
+      "name": "Full corpus",
+      "sources": [
+        {
+          "id": "kafka",
+          "weight": 1.5
+        },
+        {
+          "id": "joyce",
+          "weight": 1
+        },
+        {
+          "id": "macbeth",
+          "weight": 1
+        },
+        {
+          "id": "beckett",
+          "weight": 1.5
+        },
+        {
+          "id": "wittgenstein",
+          "weight": 1.5
+        },
+        {
+          "id": "dante",
+          "weight": 1
+        },
+        {
+          "id": "wells",
+          "weight": 1
+        }
+      ],
+      "strategy": "newline",
+      "stateSize": 2,
+      "origin": "Recovered historical recipe; see refactor-audit.md"
+    },
+    {
+      "id": "modernists",
+      "name": "Kafka / Shakespeare / Beckett",
+      "sources": [
+        {
+          "id": "kafka",
+          "weight": 1
+        },
+        {
+          "id": "macbeth",
+          "weight": 1.5
+        },
+        {
+          "id": "beckett",
+          "weight": 1
+        }
+      ],
+      "strategy": "newline",
+      "stateSize": 2,
+      "origin": "Recovered historical recipe; see refactor-audit.md"
+    },
+    {
+      "id": "beckett-wits-whitman",
+      "name": "Beckett / Wits / Whitman",
+      "sources": [
+        {
+          "id": "beckett",
+          "weight": 2
+        },
+        {
+          "id": "wits2",
+          "weight": 1
+        },
+        {
+          "id": "whitman",
+          "weight": 1
+        }
+      ],
+      "strategy": "newline",
+      "stateSize": 2,
+      "origin": "Recovered historical recipe; see refactor-audit.md"
+    },
+    {
+      "id": "dante-wells-wittgenstein",
+      "name": "Dante / Wells / Wittgenstein",
+      "sources": [
+        {
+          "id": "dante",
+          "weight": 1
+        },
+        {
+          "id": "wells",
+          "weight": 1
+        },
+        {
+          "id": "wittgenstein",
+          "weight": 1
+        }
+      ],
+      "strategy": "newline",
+      "stateSize": 2,
+      "origin": "Recovered historical recipe; see refactor-audit.md"
+    },
+    {
+      "id": "parasite-california-fail",
+      "name": "Parasite / California / Fail",
+      "sources": [
+        {
+          "id": "parasite",
+          "weight": 1
+        },
+        {
+          "id": "california",
+          "weight": 1
+        },
+        {
+          "id": "fail",
+          "weight": 1
+        }
+      ],
+      "strategy": "newline",
+      "stateSize": 2,
+      "origin": "Recovered historical recipe; see refactor-audit.md"
+    },
+    {
+      "id": "macbeth",
+      "name": "Macbeth",
+      "sources": [
+        {
+          "id": "macbeth",
+          "weight": 1
+        }
+      ],
+      "strategy": "newline",
+      "stateSize": 2,
+      "origin": "Single source"
+    },
+    {
+      "id": "hamlet",
+      "name": "Hamlet",
+      "sources": [
+        {
+          "id": "hamlet",
+          "weight": 1
+        }
+      ],
+      "strategy": "newline",
+      "stateSize": 2,
+      "origin": "Single source"
+    },
+    {
+      "id": "caesar",
+      "name": "Julius Caesar",
+      "sources": [
+        {
+          "id": "caesar",
+          "weight": 1
+        }
+      ],
+      "strategy": "newline",
+      "stateSize": 2,
+      "origin": "Single source"
+    },
+    {
+      "id": "joyce",
+      "name": "Finnegans Wake",
+      "sources": [
+        {
+          "id": "joyce",
+          "weight": 1
+        }
+      ],
+      "strategy": "newline",
+      "stateSize": 2,
+      "origin": "Single source"
+    },
+    {
+      "id": "whitman",
+      "name": "Leaves of Grass",
+      "sources": [
+        {
+          "id": "whitman",
+          "weight": 1
+        }
+      ],
+      "strategy": "newline",
+      "stateSize": 2,
+      "origin": "Single source"
+    },
+    {
+      "id": "wittgenstein",
+      "name": "Tractatus",
+      "sources": [
+        {
+          "id": "wittgenstein",
+          "weight": 1
+        }
+      ],
+      "strategy": "newline",
+      "stateSize": 2,
+      "origin": "Single source"
+    },
+    {
+      "id": "dante",
+      "name": "Purgatorio",
+      "sources": [
+        {
+          "id": "dante",
+          "weight": 1
+        }
+      ],
+      "strategy": "newline",
+      "stateSize": 2,
+      "origin": "Single source"
+    },
+    {
+      "id": "wells",
+      "name": "First Men in the Moon",
+      "sources": [
+        {
+          "id": "wells",
+          "weight": 1
+        }
+      ],
+      "strategy": "newline",
+      "stateSize": 2,
+      "origin": "Single source"
+    },
+    {
+      "id": "beckett",
+      "name": "Three Novels",
+      "sources": [
+        {
+          "id": "beckett",
+          "weight": 1
+        }
+      ],
+      "strategy": "newline",
+      "stateSize": 2,
+      "origin": "Single source"
+    },
+    {
+      "id": "chesterton",
+      "name": "The Man Who Was Thursday",
+      "sources": [
+        {
+          "id": "chesterton",
+          "weight": 1
+        }
+      ],
+      "strategy": "newline",
+      "stateSize": 2,
+      "origin": "Single source"
+    },
+    {
+      "id": "kafka",
+      "name": "Metamorphosis",
+      "sources": [
+        {
+          "id": "kafka",
+          "weight": 1
+        }
+      ],
+      "strategy": "newline",
+      "stateSize": 2,
+      "origin": "Single source"
+    },
+    {
+      "id": "blake",
+      "name": "Poems",
+      "sources": [
+        {
+          "id": "blake",
+          "weight": 1
+        }
+      ],
+      "strategy": "newline",
+      "stateSize": 2,
+      "origin": "Single source"
+    },
+    {
+      "id": "surrealism",
+      "name": "Surrealist Manifesto",
+      "sources": [
+        {
+          "id": "surrealism",
+          "weight": 1
+        }
+      ],
+      "strategy": "newline",
+      "stateSize": 2,
+      "origin": "Single source"
+    },
+    {
+      "id": "bonbon",
+      "name": "Bonbon",
+      "sources": [
+        {
+          "id": "bonbon",
+          "weight": 1
+        }
+      ],
+      "strategy": "newline",
+      "stateSize": 2,
+      "origin": "Single source"
+    },
+    {
+      "id": "frost",
+      "name": "Frost collection",
+      "sources": [
+        {
+          "id": "frost",
+          "weight": 1
+        }
+      ],
+      "strategy": "newline",
+      "stateSize": 2,
+      "origin": "Single source"
+    },
+    {
+      "id": "wits2",
+      "name": "Wits II",
+      "sources": [
+        {
+          "id": "wits2",
+          "weight": 1
+        }
+      ],
+      "strategy": "newline",
+      "stateSize": 2,
+      "origin": "Single source"
+    },
+    {
+      "id": "parasite",
+      "name": "Parasite",
+      "sources": [
+        {
+          "id": "parasite",
+          "weight": 1
+        }
+      ],
+      "strategy": "newline",
+      "stateSize": 2,
+      "origin": "Single source"
+    },
+    {
+      "id": "california",
+      "name": "California",
+      "sources": [
+        {
+          "id": "california",
+          "weight": 1
+        }
+      ],
+      "strategy": "newline",
+      "stateSize": 2,
+      "origin": "Single source"
+    },
+    {
+      "id": "fail",
+      "name": "Fail",
+      "sources": [
+        {
+          "id": "fail",
+          "weight": 1
+        }
+      ],
+      "strategy": "newline",
+      "stateSize": 2,
+      "origin": "Single source"
+    }
+  ]
+}

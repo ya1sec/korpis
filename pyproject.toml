@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "korpis"
+version = "0.2.0"
+description = "A local writing desk for Markov cut-up poetry"
+requires-python = ">=3.10"
+dependencies = ["markovify==0.9.4"]
+
+[project.scripts]
+korpis = "korpis.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

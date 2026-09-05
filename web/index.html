@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f6f2">
+    <title>Korpis — a writing desk</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#poem-title">Skip to poem</a>
+    <header class="masthead">
+      <a class="wordmark" href="/" aria-label="Korpis writing desk">korpis<span aria-hidden="true">✳</span></a>
+      <p class="byline">Language by chance.<br>Poetry by you.</p>
+      <details class="file-menu">
+        <summary>Session</summary>
+        <div class="menu-content">
+          <button id="export-session">Export session</button>
+          <button id="import-session">Import session…</button>
+          <button id="new-session">New session…</button>
+          <p>Your work stays in this browser. Export a session to keep a portable copy.</p>
+        </div>
+      </details>
+      <input id="session-file" type="file" accept=".json,application/json" hidden>
+    </header>
+    <main id="workspace" aria-busy="true">
+      <nav class="mobile-nav" aria-label="Workspace view">
+        <button id="show-material" aria-pressed="true">Material</button>
+        <button id="show-poem" aria-pressed="false">Poem</button>
+      </nav>
+      <div class="desk">
+        <section id="material-panel" class="material panel" aria-labelledby="material-heading">
+          <div class="section-heading"><h1 id="material-heading">01 / Material</h1><span id="batch-count">No batches yet</span></div>
+          <div class="generator">
+            <label for="recipe">Draw from</label>
+            <div class="generate-row"><select id="recipe" disabled><option>Loading sources…</option></select><button id="generate" class="primary" disabled>Generate <span aria-hidden="true">↗</span></button></div>
+            <details class="settings"><summary>Sources &amp; settings</summary>
+              <p id="sources"></p>
+              <div class="settings-grid">
+                <label for="strategy">Text boundaries<select id="strategy"><option value="newline">Original lines</option><option value="sentence">Sentences</option></select></label>
+                <label for="state-size">Words of context<select id="state-size"><option value="1">1 · looser</option><option value="2" selected>2 · balanced</option><option value="3">3 · closer</option></select></label>
+              </div>
+              <p>Original lines preserves the old Python approach. These are sources for the mixture, not attributions for individual generated words.</p>
+            </details>
+          </div>
+          <div class="selection-bar"><span>Select a phrase to keep it.</span><button id="keep-selection" disabled>Keep selection <span aria-hidden="true">↓</span></button></div>
+          <div id="material" class="passages"><div class="empty-material"><span class="asterisk" aria-hidden="true">✳</span><h2>Begin with a little chance.</h2><p>Generate a page of unexpected language.<br>Keep whatever catches your eye.</p></div></div>
+          <details id="kept" class="kept" open><summary>Kept fragments <span id="kept-count">0</span></summary><div id="fragments"><p class="quiet">A small collection of possibilities.</p></div></details>
+        </section>
+        <section id="poem-panel" class="poem panel" aria-labelledby="poem-heading">
+          <div class="section-heading"><h2 id="poem-heading">02 / Poem</h2><span id="save-status" role="status">Opening session…</span></div>
+          <div class="poem-toolbar"><button id="undo" disabled>Undo</button><button id="redo" disabled>Redo</button><button id="mix" disabled>Mix lines</button><button id="export-poem" class="export-poem">Export poem ↗</button></div>
+          <label class="sr-only" for="poem-title">Poem title</label><input id="poem-title" type="text" maxlength="300" placeholder="Untitled" autocomplete="off" disabled>
+          <div id="blocks"></div>
+          <button id="add-line" class="add-line" disabled>+ Write a line</button>
+          <p id="poem-hint" class="poem-hint">Bring a fragment over, or start with a line of your own.</p>
+          <p class="editing-note">Every line is yours to change.<br>Split at the cursor, join, or move lines with their controls.</p>
+        </section>
+      </div>
+    </main>
+    <footer><span>Cut. Keep. Compose.</span><span id="message" role="status" aria-live="polite"></span><span class="local-note">A local writing instrument</span></footer>
+    <dialog id="confirm-dialog"><form method="dialog"><h2 id="dialog-title">Start a new session?</h2><p id="dialog-description">Export this session first if you want to keep it. Your current work will be replaced.</p><div><button value="cancel">Cancel</button><button value="confirm" class="primary">Continue</button></div></form></dialog>
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>

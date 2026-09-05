@@ -1,0 +1,3126 @@
+{
+  "poCommit": "018202f40b22dd71081538665fb6b17096bec911",
+  "korpisCheckpoint": "fed32f8333c86b2ef972c2b5e740972b5811deaf",
+  "files": [
+    {
+      "from": "korpis:public/data/shakespeare-macbeth.txt",
+      "to": "data/texts/shakespeare-macbeth.txt",
+      "sha256": "d4a204352cfe5924cbae76f764225d120e9f7617d39cb8c949dedd3f306353ac"
+    },
+    {
+      "from": "korpis:public/data/shakespeare-hamlet.txt",
+      "to": "data/texts/shakespeare-hamlet.txt",
+      "sha256": "1eceab7027ad7e0cc25c6b6aadcb2e6bb070395cb2085f775ac732d63d5db240"
+    },
+    {
+      "from": "korpis:public/data/shakespeare-caesar.txt",
+      "to": "data/texts/shakespeare-caesar.txt",
+      "sha256": "7c46bd32fc84d9596bcad55b61ec3c1a390239acb190b286422855aafc2774b3"
+    },
+    {
+      "from": "korpis:public/data/fw.txt",
+      "to": "data/texts/fw.txt",
+      "sha256": "b19088a1106e0d366c01c2e351c9f41cfde9c00abbb3ad962e1f270e039bf465"
+    },
+    {
+      "from": "korpis:public/data/whitman-leaves.txt",
+      "to": "data/texts/whitman-leaves.txt",
+      "sha256": "93ebaf1dccc8f1514b4b1c2f52e64e81829113fc58cff63fb51ada0c72f99c3e"
+    },
+    {
+      "from": "korpis:public/data/wittgenstein.txt",
+      "to": "data/texts/wittgenstein.txt",
+      "sha256": "2d2762547fbab05ffb753a593583d1bd753960f8421d6cc83a3cb054fff7414a"
+    },
+    {
+      "from": "korpis:public/data/dante.txt",
+      "to": "data/texts/dante.txt",
+      "sha256": "d08d35b648eabe68fbe5fac8fc7e79fd4a6836385a11d24c6a96c2dad7c29396"
+    },
+    {
+      "from": "korpis:public/data/wells.txt",
+      "to": "data/texts/wells.txt",
+      "sha256": "a494edf8c14ab24cd07352ea966083e1decd55a9d85aac35a80b9f6148673976"
+    },
+    {
+      "from": "korpis:public/data/threenovels.txt",
+      "to": "data/texts/threenovels.txt",
+      "sha256": "fd2b4e3bb25940fddd1a85575ed9fd5bb0ff75aa4cfd593e0bfe7aba62bb33b6"
+    },
+    {
+      "from": "korpis:public/data/chesterton-thursday.txt",
+      "to": "data/texts/chesterton-thursday.txt",
+      "sha256": "8b431a2a8db84089cd6f83fa66610c3b12c04114609df6e90137c0c58f2c5493"
+    },
+    {
+      "from": "korpis:public/data/kafka.txt",
+      "to": "data/texts/kafka.txt",
+      "sha256": "538f489b6515ae3d6c1bc0bae9c64770e39e405e156a375ad800635140d3da24"
+    },
+    {
+      "from": "korpis:public/data/blake-poems.txt",
+      "to": "data/texts/blake-poems.txt",
+      "sha256": "840897a66e23a47dd1fd56b864f421b2be0af074dc081244f7995bf26939eee9"
+    },
+    {
+      "from": "korpis:public/data/surrealism.txt",
+      "to": "data/texts/surrealism.txt",
+      "sha256": "1814e3becfe30853615875498c6ee348750b30b018b75a18d68ed13698fbd739"
+    },
+    {
+      "from": "korpis:public/data/bonbon.txt",
+      "to": "data/texts/bonbon.txt",
+      "sha256": "df29bce3f9000ba65b6dc934b8be2064b285b8d1b485470a10fca721e309f477"
+    },
+    {
+      "from": "po:txt/frost.txt",
+      "to": "data/texts/frost.txt",
+      "sha256": "baf4f4d7a0af279787024810549397ff006d7026e99a5c413a15abd3ef8bc88a"
+    },
+    {
+      "from": "po:txt/wits2.txt",
+      "to": "data/texts/wits2.txt",
+      "sha256": "f26eec510fd92e88bb7b12f13bb5b4301f5f104d6fae981ef3efd44097e132b1"
+    },
+    {
+      "from": "po:txt/parasite.txt",
+      "to": "data/texts/parasite.txt",
+      "sha256": "72e31b5444f670dac9e3c732aaa8d080ebd67258dd28e193d3b787f050bcd3c2"
+    },
+    {
+      "from": "po:txt/california.txt",
+      "to": "data/texts/california.txt",
+      "sha256": "a71d473b58b7398979f7b5f48973464328746f4bf190917d6ed4967136dd9d0b"
+    },
+    {
+      "from": "po:txt/fail.txt",
+      "to": "data/texts/fail.txt",
+      "sha256": "ec3ed23101cdbc8778a8075332ee791714397c04482e40cc6c4c7033c5e238af"
+    },
+    {
+      "from": "po:.DS_Store",
+      "history": "018202f:.DS_Store",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:._dante.txt",
+      "history": "018202f:._dante.txt",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:._decline.txt",
+      "history": "018202f:._decline.txt",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:._edinburgh.txt",
+      "history": "018202f:._edinburgh.txt",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:._unknown.txt",
+      "history": "018202f:._unknown.txt",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:._wells.txt",
+      "history": "018202f:._wells.txt",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:._will.txt",
+      "history": "018202f:._will.txt",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/agents/gsd-codebase-mapper.md",
+      "history": "018202f:.claude/agents/gsd-codebase-mapper.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/agents/gsd-debugger.md",
+      "history": "018202f:.claude/agents/gsd-debugger.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/agents/gsd-executor.md",
+      "history": "018202f:.claude/agents/gsd-executor.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/agents/gsd-integration-checker.md",
+      "history": "018202f:.claude/agents/gsd-integration-checker.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/agents/gsd-nyquist-auditor.md",
+      "history": "018202f:.claude/agents/gsd-nyquist-auditor.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/agents/gsd-phase-researcher.md",
+      "history": "018202f:.claude/agents/gsd-phase-researcher.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/agents/gsd-plan-checker.md",
+      "history": "018202f:.claude/agents/gsd-plan-checker.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/agents/gsd-planner.md",
+      "history": "018202f:.claude/agents/gsd-planner.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/agents/gsd-project-researcher.md",
+      "history": "018202f:.claude/agents/gsd-project-researcher.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/agents/gsd-research-synthesizer.md",
+      "history": "018202f:.claude/agents/gsd-research-synthesizer.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/agents/gsd-roadmapper.md",
+      "history": "018202f:.claude/agents/gsd-roadmapper.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/agents/gsd-verifier.md",
+      "history": "018202f:.claude/agents/gsd-verifier.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/commands/gsd/add-phase.md",
+      "history": "018202f:.claude/commands/gsd/add-phase.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/commands/gsd/add-tests.md",
+      "history": "018202f:.claude/commands/gsd/add-tests.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/commands/gsd/add-todo.md",
+      "history": "018202f:.claude/commands/gsd/add-todo.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/commands/gsd/audit-milestone.md",
+      "history": "018202f:.claude/commands/gsd/audit-milestone.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/commands/gsd/check-todos.md",
+      "history": "018202f:.claude/commands/gsd/check-todos.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/commands/gsd/cleanup.md",
+      "history": "018202f:.claude/commands/gsd/cleanup.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/commands/gsd/complete-milestone.md",
+      "history": "018202f:.claude/commands/gsd/complete-milestone.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/commands/gsd/debug.md",
+      "history": "018202f:.claude/commands/gsd/debug.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/commands/gsd/discuss-phase.md",
+      "history": "018202f:.claude/commands/gsd/discuss-phase.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/commands/gsd/execute-phase.md",
+      "history": "018202f:.claude/commands/gsd/execute-phase.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/commands/gsd/health.md",
+      "history": "018202f:.claude/commands/gsd/health.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/commands/gsd/help.md",
+      "history": "018202f:.claude/commands/gsd/help.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/commands/gsd/insert-phase.md",
+      "history": "018202f:.claude/commands/gsd/insert-phase.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/commands/gsd/join-discord.md",
+      "history": "018202f:.claude/commands/gsd/join-discord.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/commands/gsd/list-phase-assumptions.md",
+      "history": "018202f:.claude/commands/gsd/list-phase-assumptions.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/commands/gsd/map-codebase.md",
+      "history": "018202f:.claude/commands/gsd/map-codebase.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/commands/gsd/new-milestone.md",
+      "history": "018202f:.claude/commands/gsd/new-milestone.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/commands/gsd/new-project.md",
+      "history": "018202f:.claude/commands/gsd/new-project.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/commands/gsd/pause-work.md",
+      "history": "018202f:.claude/commands/gsd/pause-work.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/commands/gsd/plan-milestone-gaps.md",
+      "history": "018202f:.claude/commands/gsd/plan-milestone-gaps.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/commands/gsd/plan-phase.md",
+      "history": "018202f:.claude/commands/gsd/plan-phase.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/commands/gsd/progress.md",
+      "history": "018202f:.claude/commands/gsd/progress.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/commands/gsd/quick.md",
+      "history": "018202f:.claude/commands/gsd/quick.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/commands/gsd/reapply-patches.md",
+      "history": "018202f:.claude/commands/gsd/reapply-patches.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/commands/gsd/remove-phase.md",
+      "history": "018202f:.claude/commands/gsd/remove-phase.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/commands/gsd/research-phase.md",
+      "history": "018202f:.claude/commands/gsd/research-phase.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/commands/gsd/resume-work.md",
+      "history": "018202f:.claude/commands/gsd/resume-work.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/commands/gsd/set-profile.md",
+      "history": "018202f:.claude/commands/gsd/set-profile.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/commands/gsd/settings.md",
+      "history": "018202f:.claude/commands/gsd/settings.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/commands/gsd/update.md",
+      "history": "018202f:.claude/commands/gsd/update.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/commands/gsd/validate-phase.md",
+      "history": "018202f:.claude/commands/gsd/validate-phase.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/commands/gsd/verify-work.md",
+      "history": "018202f:.claude/commands/gsd/verify-work.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/VERSION",
+      "history": "018202f:.claude/get-shit-done/VERSION",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/bin/gsd-tools.cjs",
+      "history": "018202f:.claude/get-shit-done/bin/gsd-tools.cjs",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/bin/lib/commands.cjs",
+      "history": "018202f:.claude/get-shit-done/bin/lib/commands.cjs",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/bin/lib/config.cjs",
+      "history": "018202f:.claude/get-shit-done/bin/lib/config.cjs",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/bin/lib/core.cjs",
+      "history": "018202f:.claude/get-shit-done/bin/lib/core.cjs",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/bin/lib/frontmatter.cjs",
+      "history": "018202f:.claude/get-shit-done/bin/lib/frontmatter.cjs",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/bin/lib/init.cjs",
+      "history": "018202f:.claude/get-shit-done/bin/lib/init.cjs",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/bin/lib/milestone.cjs",
+      "history": "018202f:.claude/get-shit-done/bin/lib/milestone.cjs",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/bin/lib/phase.cjs",
+      "history": "018202f:.claude/get-shit-done/bin/lib/phase.cjs",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/bin/lib/roadmap.cjs",
+      "history": "018202f:.claude/get-shit-done/bin/lib/roadmap.cjs",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/bin/lib/state.cjs",
+      "history": "018202f:.claude/get-shit-done/bin/lib/state.cjs",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/bin/lib/template.cjs",
+      "history": "018202f:.claude/get-shit-done/bin/lib/template.cjs",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/bin/lib/verify.cjs",
+      "history": "018202f:.claude/get-shit-done/bin/lib/verify.cjs",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/references/checkpoints.md",
+      "history": "018202f:.claude/get-shit-done/references/checkpoints.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/references/continuation-format.md",
+      "history": "018202f:.claude/get-shit-done/references/continuation-format.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/references/decimal-phase-calculation.md",
+      "history": "018202f:.claude/get-shit-done/references/decimal-phase-calculation.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/references/git-integration.md",
+      "history": "018202f:.claude/get-shit-done/references/git-integration.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/references/git-planning-commit.md",
+      "history": "018202f:.claude/get-shit-done/references/git-planning-commit.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/references/model-profile-resolution.md",
+      "history": "018202f:.claude/get-shit-done/references/model-profile-resolution.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/references/model-profiles.md",
+      "history": "018202f:.claude/get-shit-done/references/model-profiles.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/references/phase-argument-parsing.md",
+      "history": "018202f:.claude/get-shit-done/references/phase-argument-parsing.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/references/planning-config.md",
+      "history": "018202f:.claude/get-shit-done/references/planning-config.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/references/questioning.md",
+      "history": "018202f:.claude/get-shit-done/references/questioning.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/references/tdd.md",
+      "history": "018202f:.claude/get-shit-done/references/tdd.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/references/ui-brand.md",
+      "history": "018202f:.claude/get-shit-done/references/ui-brand.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/references/verification-patterns.md",
+      "history": "018202f:.claude/get-shit-done/references/verification-patterns.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/templates/DEBUG.md",
+      "history": "018202f:.claude/get-shit-done/templates/DEBUG.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/templates/UAT.md",
+      "history": "018202f:.claude/get-shit-done/templates/UAT.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/templates/VALIDATION.md",
+      "history": "018202f:.claude/get-shit-done/templates/VALIDATION.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/templates/codebase/architecture.md",
+      "history": "018202f:.claude/get-shit-done/templates/codebase/architecture.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/templates/codebase/concerns.md",
+      "history": "018202f:.claude/get-shit-done/templates/codebase/concerns.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/templates/codebase/conventions.md",
+      "history": "018202f:.claude/get-shit-done/templates/codebase/conventions.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/templates/codebase/integrations.md",
+      "history": "018202f:.claude/get-shit-done/templates/codebase/integrations.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/templates/codebase/stack.md",
+      "history": "018202f:.claude/get-shit-done/templates/codebase/stack.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/templates/codebase/structure.md",
+      "history": "018202f:.claude/get-shit-done/templates/codebase/structure.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/templates/codebase/testing.md",
+      "history": "018202f:.claude/get-shit-done/templates/codebase/testing.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/templates/config.json",
+      "history": "018202f:.claude/get-shit-done/templates/config.json",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/templates/context.md",
+      "history": "018202f:.claude/get-shit-done/templates/context.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/templates/continue-here.md",
+      "history": "018202f:.claude/get-shit-done/templates/continue-here.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/templates/debug-subagent-prompt.md",
+      "history": "018202f:.claude/get-shit-done/templates/debug-subagent-prompt.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/templates/discovery.md",
+      "history": "018202f:.claude/get-shit-done/templates/discovery.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/templates/milestone-archive.md",
+      "history": "018202f:.claude/get-shit-done/templates/milestone-archive.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/templates/milestone.md",
+      "history": "018202f:.claude/get-shit-done/templates/milestone.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/templates/phase-prompt.md",
+      "history": "018202f:.claude/get-shit-done/templates/phase-prompt.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/templates/planner-subagent-prompt.md",
+      "history": "018202f:.claude/get-shit-done/templates/planner-subagent-prompt.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/templates/project.md",
+      "history": "018202f:.claude/get-shit-done/templates/project.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/templates/requirements.md",
+      "history": "018202f:.claude/get-shit-done/templates/requirements.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/templates/research-project/ARCHITECTURE.md",
+      "history": "018202f:.claude/get-shit-done/templates/research-project/ARCHITECTURE.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/templates/research-project/FEATURES.md",
+      "history": "018202f:.claude/get-shit-done/templates/research-project/FEATURES.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/templates/research-project/PITFALLS.md",
+      "history": "018202f:.claude/get-shit-done/templates/research-project/PITFALLS.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/templates/research-project/STACK.md",
+      "history": "018202f:.claude/get-shit-done/templates/research-project/STACK.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/templates/research-project/SUMMARY.md",
+      "history": "018202f:.claude/get-shit-done/templates/research-project/SUMMARY.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/templates/research.md",
+      "history": "018202f:.claude/get-shit-done/templates/research.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/templates/retrospective.md",
+      "history": "018202f:.claude/get-shit-done/templates/retrospective.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/templates/roadmap.md",
+      "history": "018202f:.claude/get-shit-done/templates/roadmap.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/templates/state.md",
+      "history": "018202f:.claude/get-shit-done/templates/state.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/templates/summary-complex.md",
+      "history": "018202f:.claude/get-shit-done/templates/summary-complex.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/templates/summary-minimal.md",
+      "history": "018202f:.claude/get-shit-done/templates/summary-minimal.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/templates/summary-standard.md",
+      "history": "018202f:.claude/get-shit-done/templates/summary-standard.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/templates/summary.md",
+      "history": "018202f:.claude/get-shit-done/templates/summary.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/templates/user-setup.md",
+      "history": "018202f:.claude/get-shit-done/templates/user-setup.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/templates/verification-report.md",
+      "history": "018202f:.claude/get-shit-done/templates/verification-report.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/workflows/add-phase.md",
+      "history": "018202f:.claude/get-shit-done/workflows/add-phase.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/workflows/add-tests.md",
+      "history": "018202f:.claude/get-shit-done/workflows/add-tests.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/workflows/add-todo.md",
+      "history": "018202f:.claude/get-shit-done/workflows/add-todo.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/workflows/audit-milestone.md",
+      "history": "018202f:.claude/get-shit-done/workflows/audit-milestone.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/workflows/check-todos.md",
+      "history": "018202f:.claude/get-shit-done/workflows/check-todos.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/workflows/cleanup.md",
+      "history": "018202f:.claude/get-shit-done/workflows/cleanup.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/workflows/complete-milestone.md",
+      "history": "018202f:.claude/get-shit-done/workflows/complete-milestone.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/workflows/diagnose-issues.md",
+      "history": "018202f:.claude/get-shit-done/workflows/diagnose-issues.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/workflows/discovery-phase.md",
+      "history": "018202f:.claude/get-shit-done/workflows/discovery-phase.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/workflows/discuss-phase.md",
+      "history": "018202f:.claude/get-shit-done/workflows/discuss-phase.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/workflows/execute-phase.md",
+      "history": "018202f:.claude/get-shit-done/workflows/execute-phase.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/workflows/execute-plan.md",
+      "history": "018202f:.claude/get-shit-done/workflows/execute-plan.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/workflows/health.md",
+      "history": "018202f:.claude/get-shit-done/workflows/health.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/workflows/help.md",
+      "history": "018202f:.claude/get-shit-done/workflows/help.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/workflows/insert-phase.md",
+      "history": "018202f:.claude/get-shit-done/workflows/insert-phase.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/workflows/list-phase-assumptions.md",
+      "history": "018202f:.claude/get-shit-done/workflows/list-phase-assumptions.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/workflows/map-codebase.md",
+      "history": "018202f:.claude/get-shit-done/workflows/map-codebase.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/workflows/new-milestone.md",
+      "history": "018202f:.claude/get-shit-done/workflows/new-milestone.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/workflows/new-project.md",
+      "history": "018202f:.claude/get-shit-done/workflows/new-project.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/workflows/pause-work.md",
+      "history": "018202f:.claude/get-shit-done/workflows/pause-work.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/workflows/plan-milestone-gaps.md",
+      "history": "018202f:.claude/get-shit-done/workflows/plan-milestone-gaps.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/workflows/plan-phase.md",
+      "history": "018202f:.claude/get-shit-done/workflows/plan-phase.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/workflows/progress.md",
+      "history": "018202f:.claude/get-shit-done/workflows/progress.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/workflows/quick.md",
+      "history": "018202f:.claude/get-shit-done/workflows/quick.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/workflows/remove-phase.md",
+      "history": "018202f:.claude/get-shit-done/workflows/remove-phase.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/workflows/research-phase.md",
+      "history": "018202f:.claude/get-shit-done/workflows/research-phase.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/workflows/resume-project.md",
+      "history": "018202f:.claude/get-shit-done/workflows/resume-project.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/workflows/set-profile.md",
+      "history": "018202f:.claude/get-shit-done/workflows/set-profile.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/workflows/settings.md",
+      "history": "018202f:.claude/get-shit-done/workflows/settings.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/workflows/transition.md",
+      "history": "018202f:.claude/get-shit-done/workflows/transition.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/workflows/update.md",
+      "history": "018202f:.claude/get-shit-done/workflows/update.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/workflows/validate-phase.md",
+      "history": "018202f:.claude/get-shit-done/workflows/validate-phase.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/workflows/verify-phase.md",
+      "history": "018202f:.claude/get-shit-done/workflows/verify-phase.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/get-shit-done/workflows/verify-work.md",
+      "history": "018202f:.claude/get-shit-done/workflows/verify-work.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/gsd-file-manifest.json",
+      "history": "018202f:.claude/gsd-file-manifest.json",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/hooks/gsd-check-update.js",
+      "history": "018202f:.claude/hooks/gsd-check-update.js",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/hooks/gsd-context-monitor.js",
+      "history": "018202f:.claude/hooks/gsd-context-monitor.js",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/hooks/gsd-statusline.js",
+      "history": "018202f:.claude/hooks/gsd-statusline.js",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/package.json",
+      "history": "018202f:.claude/package.json",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.claude/settings.json",
+      "history": "018202f:.claude/settings.json",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.planning/codebase/ARCHITECTURE.md",
+      "history": "018202f:.planning/codebase/ARCHITECTURE.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.planning/codebase/CONCERNS.md",
+      "history": "018202f:.planning/codebase/CONCERNS.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.planning/codebase/CONVENTIONS.md",
+      "history": "018202f:.planning/codebase/CONVENTIONS.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.planning/codebase/INTEGRATIONS.md",
+      "history": "018202f:.planning/codebase/INTEGRATIONS.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.planning/codebase/STACK.md",
+      "history": "018202f:.planning/codebase/STACK.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.planning/codebase/STRUCTURE.md",
+      "history": "018202f:.planning/codebase/STRUCTURE.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:.planning/codebase/TESTING.md",
+      "history": "018202f:.planning/codebase/TESTING.md",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:CLAUDE.md",
+      "to": "archive/po/CLAUDE.md",
+      "sha256": "3bd3ceb3dc525db3531fb69acba8ad3d8c36e6c83ee7acff517c1796f9e16eb5"
+    },
+    {
+      "from": "po:__pycache__/choices.cpython-313.pyc",
+      "history": "018202f:__pycache__/choices.cpython-313.pyc",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:__pycache__/choices.cpython-39.pyc",
+      "history": "018202f:__pycache__/choices.cpython-39.pyc",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:__pycache__/k2.cpython-39.pyc",
+      "history": "018202f:__pycache__/k2.cpython-39.pyc",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:__pycache__/kf.cpython-313.pyc",
+      "history": "018202f:__pycache__/kf.cpython-313.pyc",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:__pycache__/kf.cpython-39.pyc",
+      "history": "018202f:__pycache__/kf.cpython-39.pyc",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:__pycache__/kv.cpython-313.pyc",
+      "history": "018202f:__pycache__/kv.cpython-313.pyc",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:__pycache__/kv.cpython-39.pyc",
+      "history": "018202f:__pycache__/kv.cpython-39.pyc",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:choices.py",
+      "to": "archive/po/choices.py",
+      "sha256": "38576cf269d118e7f1f67c5c06f3139b9b4db7d56c1adab1d76aabe2ef453cda"
+    },
+    {
+      "from": "po:choices.txt",
+      "to": "archive/po/choices.txt",
+      "sha256": "ee11e0f17714ca12b1c82a63f1608126229f37370ba4d771f4c16e72637109d4"
+    },
+    {
+      "from": "po:corpusmaker.py",
+      "to": "archive/po/corpusmaker.py",
+      "sha256": "0601dfb16afe519659de52f848ab5fba856f892beac649965aeb6fd7c3847962"
+    },
+    {
+      "from": "po:k2.py",
+      "to": "archive/po/k2.py",
+      "sha256": "43c7028c2d199850329e55cedd6535ba432f0acf0bc443947f5cf9e8cf053ee6"
+    },
+    {
+      "from": "po:k3.py",
+      "to": "archive/po/k3.py",
+      "sha256": "a52bcf843025816d2bf8198dac491d4d20c7cac42f89a0d35cd96203f6c47aad"
+    },
+    {
+      "from": "po:kf.py",
+      "to": "archive/po/kf.py",
+      "sha256": "9a8bf6ba473116337b5da9beac369823663292ddf02a6e8b69e2d785266de561"
+    },
+    {
+      "from": "po:kjson.py",
+      "to": "archive/po/kjson.py",
+      "sha256": "de8afa601635c0b762f91ab121519cb4fb85db84d4b78293d87ce56b8cdb3f3f"
+    },
+    {
+      "from": "po:korpis.py",
+      "to": "archive/po/korpis.py",
+      "sha256": "0601dfb16afe519659de52f848ab5fba856f892beac649965aeb6fd7c3847962"
+    },
+    {
+      "from": "po:kv.py",
+      "to": "archive/po/kv.py",
+      "sha256": "458292856255882d89ecfa58e92f066c6b618d4f302bfd72f09e8b3f5e4e04d6"
+    },
+    {
+      "from": "po:models.pkl",
+      "to": "archive/po/models.pkl",
+      "sha256": "bcad0c683863b6012190ac0aedf3d3172066c272b7c6ff72c43a60cc2cf3af58"
+    },
+    {
+      "from": "po:models.py",
+      "to": "archive/po/models.py",
+      "sha256": "2641f2ec33a26a42bca7b7fb35d039b155bdc3452b13cad8c02d0a15eacdc210"
+    },
+    {
+      "from": "po:mods.pkl",
+      "to": "archive/po/mods.pkl",
+      "sha256": "1735e54d8c88d8de8073421a0913f9d4ec3947f63ac2a130d1dc945c8c1ae1a2"
+    },
+    {
+      "from": "po:po.py",
+      "to": "archive/po/po.py",
+      "sha256": "5f9dcb099a4534a4d85bf7de3827d6bf80f2fc31b7a4697c8e8d2aab46e11dc6"
+    },
+    {
+      "from": "po:potkaaym.md",
+      "to": "archive/writing/potkaaym.md",
+      "sha256": "9c2e96bf95489f04925788b2efb07861e30fd794a6d381ca2aac524bf13565c4"
+    },
+    {
+      "from": "po:pyproject.toml",
+      "to": "archive/po/pyproject.toml",
+      "sha256": "eaa8397d06d8d78779e1fe211389a020fc7b37d39354876be85677c91f71519d"
+    },
+    {
+      "from": "po:repickle.py",
+      "to": "archive/po/repickle.py",
+      "sha256": "e1f50794fb1d1d3c8a6279b1d61a05ac31201d71b9ce8693e5d61c627f0fc4ef"
+    },
+    {
+      "from": "po:shmarkov.py",
+      "to": "archive/po/shmarkov.py",
+      "sha256": "43483a2f7788b556ae0c00746d014668455dffc9d33e9e09c5412a4147f500aa"
+    },
+    {
+      "from": "po:t.txt",
+      "to": "archive/po/t.txt",
+      "sha256": "508de6d05fb75d0351e8ce0aa3b4b4e8bb046c99af8b3631f36e7bd3742f3a44"
+    },
+    {
+      "from": "po:txt/.DS_Store",
+      "history": "018202f:txt/.DS_Store",
+      "disposition": "recoverable in merged Git history"
+    },
+    {
+      "from": "po:txt/00.txt",
+      "to": "archive/po/txt/00.txt",
+      "sha256": "5424635c74d9a77742a586cc003321a8bcf74a45225943c6f9edec14a6af2f73"
+    },
+    {
+      "from": "po:txt/1.txt",
+      "to": "archive/po/txt/1.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "from": "po:txt/13221.txt",
+      "to": "archive/po/txt/13221.txt",
+      "sha256": "f15e5a3f1fdac2025e0cd1d21d1f754dfebbf27ab1b93c748d0d3a0aa9c615ae"
+    },
+    {
+      "from": "po:txt/2.txt",
+      "to": "archive/po/txt/2.txt",
+      "sha256": "5424635c74d9a77742a586cc003321a8bcf74a45225943c6f9edec14a6af2f73"
+    },
+    {
+      "from": "po:txt/4324.txt",
+      "to": "archive/po/txt/4324.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "from": "po:txt/5.txt",
+      "to": "archive/po/txt/5.txt",
+      "sha256": "508de6d05fb75d0351e8ce0aa3b4b4e8bb046c99af8b3631f36e7bd3742f3a44"
+    },
+    {
+      "from": "po:txt/7.txt",
+      "to": "archive/po/txt/7.txt",
+      "sha256": "5424635c74d9a77742a586cc003321a8bcf74a45225943c6f9edec14a6af2f73"
+    },
+    {
+      "from": "po:txt/901.txt",
+      "to": "archive/po/txt/901.txt",
+      "sha256": "508de6d05fb75d0351e8ce0aa3b4b4e8bb046c99af8b3631f36e7bd3742f3a44"
+    },
+    {
+      "from": "po:txt/anothertest.txt",
+      "to": "archive/po/txt/anothertest.txt",
+      "sha256": "ed25d12281bd1b4be0196fd4203847259ccdffe05d184a53207a29962017ca58"
+    },
+    {
+      "from": "po:txt/b.txt",
+      "to": "archive/po/txt/b.txt",
+      "sha256": "5424635c74d9a77742a586cc003321a8bcf74a45225943c6f9edec14a6af2f73"
+    },
+    {
+      "from": "po:txt/blake-poems.txt",
+      "to": "data/texts/blake-poems.txt",
+      "sha256": "840897a66e23a47dd1fd56b864f421b2be0af074dc081244f7995bf26939eee9"
+    },
+    {
+      "from": "po:txt/bob.txt",
+      "to": "archive/po/txt/bob.txt",
+      "sha256": "5424635c74d9a77742a586cc003321a8bcf74a45225943c6f9edec14a6af2f73"
+    },
+    {
+      "from": "po:txt/bonbon.txt",
+      "to": "data/texts/bonbon.txt",
+      "sha256": "df29bce3f9000ba65b6dc934b8be2064b285b8d1b485470a10fca721e309f477"
+    },
+    {
+      "from": "po:txt/c.txt",
+      "to": "archive/po/txt/c.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "from": "po:txt/california.txt",
+      "to": "data/texts/california.txt",
+      "sha256": "a71d473b58b7398979f7b5f48973464328746f4bf190917d6ed4967136dd9d0b"
+    },
+    {
+      "from": "po:txt/chesterton-thursday.txt",
+      "to": "data/texts/chesterton-thursday.txt",
+      "sha256": "8b431a2a8db84089cd6f83fa66610c3b12c04114609df6e90137c0c58f2c5493"
+    },
+    {
+      "from": "po:txt/dante-wells-wittgenstein.txt",
+      "to": "archive/po/txt/dante-wells-wittgenstein.txt",
+      "sha256": "5c14b1b729e8bac50d88fbccc6d5d1825728695195b3183fb8627da93ec86f96"
+    },
+    {
+      "from": "po:txt/dante.txt",
+      "to": "data/texts/dante.txt",
+      "sha256": "d08d35b648eabe68fbe5fac8fc7e79fd4a6836385a11d24c6a96c2dad7c29396"
+    },
+    {
+      "from": "po:txt/decline.txt",
+      "to": "archive/po/txt/decline.txt",
+      "sha256": "834f8d50a2ed346871433f5b900d2f472962dcf22834dd882804eb43a6dd6b1e"
+    },
+    {
+      "from": "po:txt/dubliners.txt",
+      "to": "archive/po/txt/dubliners.txt",
+      "sha256": "c0d1e0573656fe5e43bb81de63065be69f99dee1849029c1d2d3d22b15e101e2"
+    },
+    {
+      "from": "po:txt/e.txt",
+      "to": "archive/po/txt/e.txt",
+      "sha256": "5424635c74d9a77742a586cc003321a8bcf74a45225943c6f9edec14a6af2f73"
+    },
+    {
+      "from": "po:txt/edinburgh.txt",
+      "to": "archive/po/txt/edinburgh.txt",
+      "sha256": "4f2c3cbd7e83f0a322449442511168d14088eebe8c445a1985a10c425df5c569"
+    },
+    {
+      "from": "po:txt/fail.txt",
+      "to": "data/texts/fail.txt",
+      "sha256": "ec3ed23101cdbc8778a8075332ee791714397c04482e40cc6c4c7033c5e238af"
+    },
+    {
+      "from": "po:txt/frost.txt",
+      "to": "data/texts/frost.txt",
+      "sha256": "baf4f4d7a0af279787024810549397ff006d7026e99a5c413a15abd3ef8bc88a"
+    },
+    {
+      "from": "po:txt/fw.txt",
+      "to": "data/texts/fw.txt",
+      "sha256": "b19088a1106e0d366c01c2e351c9f41cfde9c00abbb3ad962e1f270e039bf465"
+    },
+    {
+      "from": "po:txt/genesis.txt",
+      "to": "archive/po/txt/genesis.txt",
+      "sha256": "b5641552047a330ae6d21442dfffa1b3df8dd33ea7b69088e1cb98cd445afdb6"
+    },
+    {
+      "from": "po:txt/hello.txt",
+      "to": "archive/po/txt/hello.txt",
+      "sha256": "5424635c74d9a77742a586cc003321a8bcf74a45225943c6f9edec14a6af2f73"
+    },
+    {
+      "from": "po:txt/honor.txt",
+      "to": "archive/po/txt/honor.txt",
+      "sha256": "5424635c74d9a77742a586cc003321a8bcf74a45225943c6f9edec14a6af2f73"
+    },
+    {
+      "from": "po:txt/impressi.swp",
+      "to": "archive/po/txt/impressi.swp",
+      "sha256": "03dad6de63df6e8c687c513fe54ffe9f7452b79df5616064f01d0ef26573b5f2"
+    },
+    {
+      "from": "po:txt/impression of an hour",
+      "to": "archive/writing/impression of an hour",
+      "sha256": "9c29a0a4b63d463d901437aa41b8c9254813229aefb78199cfb5ae6ce61d8afb"
+    },
+    {
+      "from": "po:txt/kafka.txt",
+      "to": "data/texts/kafka.txt",
+      "sha256": "538f489b6515ae3d6c1bc0bae9c64770e39e405e156a375ad800635140d3da24"
+    },
+    {
+      "from": "po:txt/listfile.txt",
+      "to": "archive/po/txt/listfile.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "from": "po:txt/lo.txt",
+      "to": "archive/po/txt/lo.txt",
+      "sha256": "508de6d05fb75d0351e8ce0aa3b4b4e8bb046c99af8b3631f36e7bd3742f3a44"
+    },
+    {
+      "from": "po:txt/lol.txt",
+      "to": "archive/po/txt/lol.txt",
+      "sha256": "508de6d05fb75d0351e8ce0aa3b4b4e8bb046c99af8b3631f36e7bd3742f3a44"
+    },
+    {
+      "from": "po:txt/lot.txt",
+      "to": "archive/po/txt/lot.txt",
+      "sha256": "5424635c74d9a77742a586cc003321a8bcf74a45225943c6f9edec14a6af2f73"
+    },
+    {
+      "from": "po:txt/parasite.txt",
+      "to": "data/texts/parasite.txt",
+      "sha256": "72e31b5444f670dac9e3c732aaa8d080ebd67258dd28e193d3b787f050bcd3c2"
+    },
+    {
+      "from": "po:txt/poems",
+      "to": "archive/writing/poems",
+      "sha256": "6e23b54270794a61d2c0cbeffa14190b3a218bc347532525b3d1ccde4e607f0d"
+    },
+    {
+      "from": "po:txt/poets.txt",
+      "to": "archive/po/txt/poets.txt",
+      "sha256": "7a0f835f21977892e6eb2ac01bd7d24d646795649678b8d088106e7a768c5b54"
+    },
+    {
+      "from": "po:txt/sea_rose.txt",
+      "to": "archive/po/txt/sea_rose.txt",
+      "sha256": "72340c616ea61e765596f23476ea70c2775c5a60be32f02e0edf47d1b6aec8cd"
+    },
+    {
+      "from": "po:txt/shakespeare-caesar.txt",
+      "to": "data/texts/shakespeare-caesar.txt",
+      "sha256": "7c46bd32fc84d9596bcad55b61ec3c1a390239acb190b286422855aafc2774b3"
+    },
+    {
+      "from": "po:txt/shakespeare-hamlet.txt",
+      "to": "data/texts/shakespeare-hamlet.txt",
+      "sha256": "1eceab7027ad7e0cc25c6b6aadcb2e6bb070395cb2085f775ac732d63d5db240"
+    },
+    {
+      "from": "po:txt/shakespeare-macbeth.txt",
+      "to": "data/texts/shakespeare-macbeth.txt",
+      "sha256": "d4a204352cfe5924cbae76f764225d120e9f7617d39cb8c949dedd3f306353ac"
+    },
+    {
+      "from": "po:txt/shakey.txt",
+      "to": "archive/po/txt/shakey.txt",
+      "sha256": "df8364d85f5f80adba315a406d967324195ae34ca8444853b81dbfef78681050"
+    },
+    {
+      "from": "po:txt/test.txt",
+      "to": "archive/po/txt/test.txt",
+      "sha256": "508de6d05fb75d0351e8ce0aa3b4b4e8bb046c99af8b3631f36e7bd3742f3a44"
+    },
+    {
+      "from": "po:txt/threenovels.txt",
+      "to": "data/texts/threenovels.txt",
+      "sha256": "fd2b4e3bb25940fddd1a85575ed9fd5bb0ff75aa4cfd593e0bfe7aba62bb33b6"
+    },
+    {
+      "from": "po:txt/tim.txt",
+      "to": "archive/po/txt/tim.txt",
+      "sha256": "508de6d05fb75d0351e8ce0aa3b4b4e8bb046c99af8b3631f36e7bd3742f3a44"
+    },
+    {
+      "from": "po:txt/to9.txt",
+      "to": "archive/po/txt/to9.txt",
+      "sha256": "508de6d05fb75d0351e8ce0aa3b4b4e8bb046c99af8b3631f36e7bd3742f3a44"
+    },
+    {
+      "from": "po:txt/tom.txt",
+      "to": "archive/po/txt/tom.txt",
+      "sha256": "5424635c74d9a77742a586cc003321a8bcf74a45225943c6f9edec14a6af2f73"
+    },
+    {
+      "from": "po:txt/too.txt",
+      "to": "archive/po/txt/too.txt",
+      "sha256": "5424635c74d9a77742a586cc003321a8bcf74a45225943c6f9edec14a6af2f73"
+    },
+    {
+      "from": "po:txt/toy.txt",
+      "to": "archive/po/txt/toy.txt",
+      "sha256": "508de6d05fb75d0351e8ce0aa3b4b4e8bb046c99af8b3631f36e7bd3742f3a44"
+    },
+    {
+      "from": "po:txt/ty.txt",
+      "to": "archive/po/txt/ty.txt",
+      "sha256": "7b01973d0fa5b42834f8a80c37ecac1bec8680adbfa31c2d8e33f79d973534d5"
+    },
+    {
+      "from": "po:txt/unknown.txt",
+      "to": "archive/po/txt/unknown.txt",
+      "sha256": "e1e4fc218a72a7342dcb69bc100edceeef1659e219aec93c220eb56907b237b6"
+    },
+    {
+      "from": "po:txt/unknown_shakespeare_witt.txt",
+      "to": "archive/po/txt/unknown_shakespeare_witt.txt",
+      "sha256": "aa72987fdc734566f9220291d303363b774344835fa765ac84890912288ccde0"
+    },
+    {
+      "from": "po:txt/wells.txt",
+      "to": "data/texts/wells.txt",
+      "sha256": "a494edf8c14ab24cd07352ea966083e1decd55a9d85aac35a80b9f6148673976"
+    },
+    {
+      "from": "po:txt/whitman-leaves.txt",
+      "to": "data/texts/whitman-leaves.txt",
+      "sha256": "93ebaf1dccc8f1514b4b1c2f52e64e81829113fc58cff63fb51ada0c72f99c3e"
+    },
+    {
+      "from": "po:txt/will.txt",
+      "to": "archive/po/txt/will.txt",
+      "sha256": "aeaf9cdcdbef02a0aa779f58481964bce60d234548c0330f6a21490b927c8984"
+    },
+    {
+      "from": "po:txt/wits.txt",
+      "to": "archive/po/txt/wits.txt",
+      "sha256": "5424635c74d9a77742a586cc003321a8bcf74a45225943c6f9edec14a6af2f73"
+    },
+    {
+      "from": "po:txt/wits2.txt",
+      "to": "data/texts/wits2.txt",
+      "sha256": "f26eec510fd92e88bb7b12f13bb5b4301f5f104d6fae981ef3efd44097e132b1"
+    },
+    {
+      "from": "po:txt/wittgenstein.txt",
+      "to": "data/texts/wittgenstein.txt",
+      "sha256": "2d2762547fbab05ffb753a593583d1bd753960f8421d6cc83a3cb054fff7414a"
+    },
+    {
+      "from": "po:txtcombine.py",
+      "to": "archive/po/txtcombine.py",
+      "sha256": "de68a846dfd2487a5c43dd70f56964a15db05f756372b36c3f3590df7302176c"
+    },
+    {
+      "from": "po:unused.py",
+      "to": "archive/po/unused.py",
+      "sha256": "f08d40651b73ccf1d0b7649846124fb0ea8addb43ae688de2b9833e7919cb9ac"
+    },
+    {
+      "from": "po:uv.lock",
+      "to": "archive/po/uv.lock",
+      "sha256": "531988e99150d580d25c192b02605b9d259bac512bdef8f45d5f39708fe856a7"
+    },
+    {
+      "from": "korpis:.gitignore",
+      "history": "fed32f8333c86b2ef972c2b5e740972b5811deaf:.gitignore",
+      "disposition": "recoverable in checkpoint history"
+    },
+    {
+      "from": "korpis:AGENTS.md",
+      "to": "archive/browser/AGENTS.md",
+      "sha256": "2b71c6b4c57e038d750adb2f01b8d9a5569768e769dc8c0e77e1049ad59d4a11"
+    },
+    {
+      "from": "korpis:README.md",
+      "to": "archive/browser/README.md",
+      "sha256": "120346699c62cd4e186edbdf89aa2ddaadc41b037d9e3ed730ecb44efd16fba6"
+    },
+    {
+      "from": "korpis:docs/refactor-audit.md",
+      "to": "docs/refactor-audit.md",
+      "sha256": "8acb5f84ff425dfb160de271882a81e9d261b168b53257124aa1d12700cf9795"
+    },
+    {
+      "from": "korpis:docs/refactor-plan.md",
+      "to": "docs/refactor-plan.md",
+      "sha256": "22ad48a46348cc95dc2de076e90bb2f3db92d192838ea7569d1eb50c8e0284fe"
+    },
+    {
+      "from": "korpis:docs/repository-inventory.json",
+      "to": "docs/repository-inventory.json",
+      "sha256": "fc987add842a7ee6dacb0edd0280285804654e94e2ccd4dde7af0380a3de14b6"
+    },
+    {
+      "from": "korpis:fonts/DOT19-Regular.woff",
+      "to": "fonts/DOT19-Regular.woff",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "from": "korpis:fonts/DOT19-Regular.woff2",
+      "to": "fonts/DOT19-Regular.woff2",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "from": "korpis:images/Asset 3.png",
+      "to": "images/Asset 3.png",
+      "sha256": "df72695ee05bef31fa5a54dacbea2fb8398d1a86467aaf329d60f95acc73e418"
+    },
+    {
+      "from": "korpis:images/Asset 3.svg",
+      "to": "images/Asset 3.svg",
+      "sha256": "1afb7017efcf6475a037b278d1dfd845f00249dc5ca9b18c5fc004e54698add1"
+    },
+    {
+      "from": "korpis:images/Asset 4.png",
+      "to": "images/Asset 4.png",
+      "sha256": "f6ebfe735adab713c947ab2d4ce7e0f1445b6d6db34d3bff0cda7bfe1e3c4546"
+    },
+    {
+      "from": "korpis:images/Asset 4.svg",
+      "to": "images/Asset 4.svg",
+      "sha256": "0ec0f8d6766188e4b62108e2ed44170f50c2b777c339e04fe890231c4710eeed"
+    },
+    {
+      "from": "korpis:images/Screen_Shot_2020-09-21_at_8.13.27_PM.png",
+      "to": "images/Screen_Shot_2020-09-21_at_8.13.27_PM.png",
+      "sha256": "7e8dbed73f85f55b6df4270c040811baed6f6157290d0317083980485fccc72d"
+    },
+    {
+      "from": "korpis:images/Screenshot 2020-09-21 190346.jpg",
+      "to": "images/Screenshot 2020-09-21 190346.jpg",
+      "sha256": "1f086ac03ea5f4771aa931f033a136d8e5b169bc9b1fb1ab5fe1d4bbfcf24f68"
+    },
+    {
+      "from": "korpis:images/Screenshot 2020-09-21 200756.jpg",
+      "to": "images/Screenshot 2020-09-21 200756.jpg",
+      "sha256": "293b52d918d229ed8523064038631357ad78b25062952ae8381f75938fe5b419"
+    },
+    {
+      "from": "korpis:images/browser.jpg",
+      "to": "images/browser.jpg",
+      "sha256": "9cd52bcd31abbdd834b7c58c9fd5d45d73f1c36e4438362ca90168ad6863d1b6"
+    },
+    {
+      "from": "korpis:images/head.jpg",
+      "to": "images/head.jpg",
+      "sha256": "29ecf6e5e785f1c4070ddc45c5ca026b614dcc2e864416d7b1b235ea84f69d41"
+    },
+    {
+      "from": "korpis:images/imac.png",
+      "to": "images/imac.png",
+      "sha256": "a7da1df5133a03822036286f7a47b06a392c1a3a314bbf4a38cadd6ca9abfe33"
+    },
+    {
+      "from": "korpis:images/image0 (1).png",
+      "to": "images/image0 (1).png",
+      "sha256": "2965c4dd82dda55cdaa2bc67d59e4d15195503c8df2f307b46091800f3d1f3a8"
+    },
+    {
+      "from": "korpis:images/image0.png",
+      "to": "images/image0.png",
+      "sha256": "99f4f366f6b0183539d7e5d06fc3d461c1ea7a4ff3f2dd836117c402fdc94517"
+    },
+    {
+      "from": "korpis:images/image1.png",
+      "to": "images/image1.png",
+      "sha256": "f8a2c5b5e6848582cce8a794644f9499e4806c31621b88799c32b1d805d8457e"
+    },
+    {
+      "from": "korpis:images/iphone1.png",
+      "to": "images/iphone1.png",
+      "sha256": "33b7031dca4dfab5cd8f8c38bcb8ef428715c0b5e61d230d5030253c570096ed"
+    },
+    {
+      "from": "korpis:images/iphone2.png",
+      "to": "images/iphone2.png",
+      "sha256": "bbf7d5e692c9b82f08996218a08ae30c2dace826686f3df6e0e6e47d6f4e6b75"
+    },
+    {
+      "from": "korpis:images/iphone3.png",
+      "to": "images/iphone3.png",
+      "sha256": "37ae9f55fe20f9ca2643951bc1d992b9db69df5472962bc0df81534efd78e422"
+    },
+    {
+      "from": "korpis:images/macbook.png",
+      "to": "images/macbook.png",
+      "sha256": "f2426df8bcb317d065e0e86fbced6c0dff9e4511dfdb469e66d9c9487514ecc6"
+    },
+    {
+      "from": "korpis:images/magscan081(1).png",
+      "to": "images/magscan081(1).png",
+      "sha256": "d97b4c4ecb01f3d53e8ed2131c4a020ac49f3c74314cadc9f1bc27c5884b3bc0"
+    },
+    {
+      "from": "korpis:images/magscan084(2).png",
+      "to": "images/magscan084(2).png",
+      "sha256": "e22261a16f608639f9b0c9324c386f861235b88b1d13507b8d03709801ea7884"
+    },
+    {
+      "from": "korpis:images/vim.png",
+      "to": "images/vim.png",
+      "sha256": "06d53340102f42c8371dd92509ef93992697a1d57c9add66105c8e0ef5305dac"
+    },
+    {
+      "from": "korpis:package-lock.json",
+      "to": "archive/browser/package-lock.json",
+      "sha256": "aa8275f9b53d0651773ce42de4275c5577afaeed9f78833cb118135e1386c66f"
+    },
+    {
+      "from": "korpis:package.json",
+      "to": "archive/browser/package.json",
+      "sha256": "6acbbecb392292fcc61b1bdfc48af8504e557d8c06ff320c41998c74e8e93b53"
+    },
+    {
+      "from": "korpis:public/fonts.css",
+      "to": "archive/browser/public/fonts.css",
+      "sha256": "930c727671bb5a5c8585f055a10152b525dac00ab5faf2afc44ca4f9225aeefa"
+    },
+    {
+      "from": "korpis:public/fonts/885868c6581f94c36b31e048170fb555.woff",
+      "to": "archive/browser/public/fonts/885868c6581f94c36b31e048170fb555.woff",
+      "sha256": "8dfdc298d776db1d042f5071135b4224864ef68c8a0b11707214b3982075c63f"
+    },
+    {
+      "from": "korpis:public/fonts/885868c6581f94c36b31e048170fb555.woff2",
+      "to": "archive/browser/public/fonts/885868c6581f94c36b31e048170fb555.woff2",
+      "sha256": "611042c72258f8eacd914eac7c4425bf9f320c3e09afced67180850c5601a453"
+    },
+    {
+      "from": "korpis:public/fonts/CoFoRobert-Light.woff",
+      "to": "archive/browser/public/fonts/CoFoRobert-Light.woff",
+      "sha256": "3cde8070c34eebb1a3e0dde5f78c4299c991280e2f37d270c9693c4f9871b9bf"
+    },
+    {
+      "from": "korpis:public/fonts/CoFoRobert-Light.woff2",
+      "to": "archive/browser/public/fonts/CoFoRobert-Light.woff2",
+      "sha256": "c9cb2df3dbc12d5ab9b9e5797c8f9587d9672104b904bfa9fd06e6552a64028c"
+    },
+    {
+      "from": "korpis:public/fonts/DOT19-Regular.woff",
+      "to": "archive/browser/public/fonts/DOT19-Regular.woff",
+      "sha256": "7e79798a053f7f485cc74f460c21df3a1b14f136c05ad2e4bc164526a9c73a9d"
+    },
+    {
+      "from": "korpis:public/fonts/DOT19-Regular.woff2",
+      "to": "archive/browser/public/fonts/DOT19-Regular.woff2",
+      "sha256": "3c6e46bda555984f1d530d40e3cc65d99a787a5a497c35a4cb811ca917e51069"
+    },
+    {
+      "from": "korpis:public/fonts/Inferi-Light.woff",
+      "to": "archive/browser/public/fonts/Inferi-Light.woff",
+      "sha256": "6745ec4012a620189562307a1a7b29ad26522d50ce7467b6cd10e4365ed4b011"
+    },
+    {
+      "from": "korpis:public/fonts/Inferi-Light.woff2",
+      "to": "archive/browser/public/fonts/Inferi-Light.woff2",
+      "sha256": "7761e50d59b492738dca71bae8caf75e85098d8b312710cce1cad64a7a6d13d8"
+    },
+    {
+      "from": "korpis:public/fonts/Inferi-LightItalic.woff",
+      "to": "archive/browser/public/fonts/Inferi-LightItalic.woff",
+      "sha256": "88db9d04b3b18757a78339be571d69f419dcf4d9fac96b81deff8fc5e57ddb0d"
+    },
+    {
+      "from": "korpis:public/fonts/Inferi-LightItalic.woff2",
+      "to": "archive/browser/public/fonts/Inferi-LightItalic.woff2",
+      "sha256": "71514ef0ae4b8ccf33666384162a359444eb9f4dcbdf4d6e7034dee47a8fb63b"
+    },
+    {
+      "from": "korpis:public/fonts/JetBrainsMono-Regular.woff",
+      "to": "archive/browser/public/fonts/JetBrainsMono-Regular.woff",
+      "sha256": "018579ddf1ed49dc710b4012e460bf53b50cb1c57937ad0190e049231158d4f9"
+    },
+    {
+      "from": "korpis:public/fonts/JetBrainsMono-Regular.woff2",
+      "to": "archive/browser/public/fonts/JetBrainsMono-Regular.woff2",
+      "sha256": "cb0882127079e5efeb5699b57a0e4f26699ce770592fae63186b52faf237d802"
+    },
+    {
+      "from": "korpis:public/fonts/Lars-Bold.woff",
+      "to": "archive/browser/public/fonts/Lars-Bold.woff",
+      "sha256": "f6482c3f83e42e4259aa023e4abf3cc2f3520379f2b8bcad0484adf099fd648a"
+    },
+    {
+      "from": "korpis:public/fonts/Lars-Bold.woff2",
+      "to": "archive/browser/public/fonts/Lars-Bold.woff2",
+      "sha256": "da43103d7d730ced1a5544c96ee5f8e69b825549968936884da26dc0bd5150e7"
+    },
+    {
+      "from": "korpis:public/fonts/Lars-Light.woff",
+      "to": "archive/browser/public/fonts/Lars-Light.woff",
+      "sha256": "a931643f07493f82553701b4f4b3fec1952a673cc5091088891bb98b750ab92a"
+    },
+    {
+      "from": "korpis:public/fonts/Lars-Light.woff2",
+      "to": "archive/browser/public/fonts/Lars-Light.woff2",
+      "sha256": "101e3f6c22871ed6b9195ca1c37fcada93f3abdc0c42cf38e58a5317d2b54711"
+    },
+    {
+      "from": "korpis:public/fonts/Maruder-Thin.woff",
+      "to": "archive/browser/public/fonts/Maruder-Thin.woff",
+      "sha256": "c21a371891854c8335b5dc51a40123d9b9d371d3ee0f43a271870dad0c423612"
+    },
+    {
+      "from": "korpis:public/fonts/Maruder-Thin.woff2",
+      "to": "archive/browser/public/fonts/Maruder-Thin.woff2",
+      "sha256": "67a91c37a4a89f6d84264f3df9fe100fde536e597dda4eedd55faa273ea4c969"
+    },
+    {
+      "from": "korpis:public/fonts/NHaasGroteskDSPro-45Lt.woff",
+      "to": "archive/browser/public/fonts/NHaasGroteskDSPro-45Lt.woff",
+      "sha256": "47c9a69663d27f976b9ab49b5fa2eb848634a06f484327606ed7898fbe5f7aec"
+    },
+    {
+      "from": "korpis:public/fonts/NHaasGroteskDSPro-45Lt.woff2",
+      "to": "archive/browser/public/fonts/NHaasGroteskDSPro-45Lt.woff2",
+      "sha256": "71fc9735249190d9ad838d55d2402131b6375df8dff82b2c726e1866fb21c63a"
+    },
+    {
+      "from": "korpis:public/fonts/NHaasGroteskDSPro-65Md.woff",
+      "to": "archive/browser/public/fonts/NHaasGroteskDSPro-65Md.woff",
+      "sha256": "f88289927c992ad9f4bc7603c2bd45e9f85c04941bd7f78a1e6b813962dcbcc6"
+    },
+    {
+      "from": "korpis:public/fonts/NHaasGroteskDSPro-65Md.woff2",
+      "to": "archive/browser/public/fonts/NHaasGroteskDSPro-65Md.woff2",
+      "sha256": "04e81bfa75517620c02bf8a608ea7ea6f08a76c6c7f4d9ec6deb7918b1b3aa03"
+    },
+    {
+      "from": "korpis:public/fonts/NHaasGroteskTXPro-65Md.woff",
+      "to": "archive/browser/public/fonts/NHaasGroteskTXPro-65Md.woff",
+      "sha256": "93ca4eca86cd76525ac0621801a0f60bf561ac67a6249d9b81593312a0622fd9"
+    },
+    {
+      "from": "korpis:public/fonts/NHaasGroteskTXPro-65Md.woff2",
+      "to": "archive/browser/public/fonts/NHaasGroteskTXPro-65Md.woff2",
+      "sha256": "673d5ce03f72def19c5916e5bc0e52454463bc6baa49b0c5b3edf2741564827c"
+    },
+    {
+      "from": "korpis:public/fonts/NimbusSanL-Bold.woff",
+      "to": "archive/browser/public/fonts/NimbusSanL-Bold.woff",
+      "sha256": "8c1da80e85f3108fb17c677081bebfebcd188bf18d038c9572cec8e5f682db60"
+    },
+    {
+      "from": "korpis:public/fonts/NimbusSanL-Bold.woff2",
+      "to": "archive/browser/public/fonts/NimbusSanL-Bold.woff2",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "from": "korpis:public/fonts/NimbusSanL-Regu.woff",
+      "to": "archive/browser/public/fonts/NimbusSanL-Regu.woff",
+      "sha256": "7e3c0210370f0bea07e5bb38ec4fbb33aca74c1994462eec87379e923bd400a8"
+    },
+    {
+      "from": "korpis:public/fonts/NimbusSanL-Regu.woff2",
+      "to": "archive/browser/public/fonts/NimbusSanL-Regu.woff2",
+      "sha256": "57005eaab3e0c25236a2c815c2660c5a60931a2f94a9a396cc65b97567fa5256"
+    },
+    {
+      "from": "korpis:public/fonts/Oroban-Elegans.woff",
+      "to": "archive/browser/public/fonts/Oroban-Elegans.woff",
+      "sha256": "dbda50374e206cb7a6a6a41f798970be4328d73f2f01c12e02a2c1654c0e52a9"
+    },
+    {
+      "from": "korpis:public/fonts/Oroban-Elegans.woff2",
+      "to": "archive/browser/public/fonts/Oroban-Elegans.woff2",
+      "sha256": "0d191127c7b73c855a961598de16f8615d97284fb5071e944391690f46696ae8"
+    },
+    {
+      "from": "korpis:public/fonts/Oroban-ElegansItalic.woff",
+      "to": "archive/browser/public/fonts/Oroban-ElegansItalic.woff",
+      "sha256": "afdda63644bbfb35e2e916c102c989e7f3e46022c28dd9f936b9809f9eafc7bb"
+    },
+    {
+      "from": "korpis:public/fonts/Oroban-ElegansItalic.woff2",
+      "to": "archive/browser/public/fonts/Oroban-ElegansItalic.woff2",
+      "sha256": "69dddf0c9fa58e74602e61893dff2122ad10811a577e3f444903b4215784216e"
+    },
+    {
+      "from": "korpis:public/fonts/RadioGrotesk-Bold.woff",
+      "to": "archive/browser/public/fonts/RadioGrotesk-Bold.woff",
+      "sha256": "35a8512c3814dbd6856395a832471ca7ba9ee0f1b5ad63e0d16bea12030cd77e"
+    },
+    {
+      "from": "korpis:public/fonts/RadioGrotesk-Bold.woff2",
+      "to": "archive/browser/public/fonts/RadioGrotesk-Bold.woff2",
+      "sha256": "9ed8151e98494da8d85c606b1bcc840611d551bd02d17ad7887523b6bce051f4"
+    },
+    {
+      "from": "korpis:public/fonts/RadioGrotesk-Regular.woff",
+      "to": "archive/browser/public/fonts/RadioGrotesk-Regular.woff",
+      "sha256": "a33d536cc933f43086d2a2154966575a4ba5c4ed36cf61c24999bc0b0fd104f3"
+    },
+    {
+      "from": "korpis:public/fonts/RadioGrotesk-Regular.woff2",
+      "to": "archive/browser/public/fonts/RadioGrotesk-Regular.woff2",
+      "sha256": "ca2a8e522523fb4a0ed85e16b55f41962ce1bed2591be5cdcc5f0d5a8a530628"
+    },
+    {
+      "from": "korpis:public/fonts/Serifbabe-Regular.woff",
+      "to": "archive/browser/public/fonts/Serifbabe-Regular.woff",
+      "sha256": "c6c44ceb4a3e325b961d68c39200f08f68e261cad4cc5cc16c6e871d79f4788d"
+    },
+    {
+      "from": "korpis:public/fonts/Serifbabe-Regular.woff2",
+      "to": "archive/browser/public/fonts/Serifbabe-Regular.woff2",
+      "sha256": "a11a28d3410f8be9aec42abfc0a35f7ee73c6f67c3b0cf8708c31ada69044897"
+    },
+    {
+      "from": "korpis:public/fonts/fonts/oroban-hermonthica-webfont.woff",
+      "to": "archive/browser/public/fonts/fonts/oroban-hermonthica-webfont.woff",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "from": "korpis:public/fonts/fonts/oroban-hermonthicaitalic-webfont.woff",
+      "to": "archive/browser/public/fonts/fonts/oroban-hermonthicaitalic-webfont.woff",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "from": "korpis:public/fonts/oroban-hermonthica-webfont.woff",
+      "to": "archive/browser/public/fonts/oroban-hermonthica-webfont.woff",
+      "sha256": "b249a1d6a98df9c23ab70489b95b8063d400cd03ef808340c4936dc40684fa84"
+    },
+    {
+      "from": "korpis:public/fonts/oroban-hermonthica-webfont.woff2",
+      "to": "archive/browser/public/fonts/oroban-hermonthica-webfont.woff2",
+      "sha256": "7082120252f05b0ac9b31321f9ff4603568d44a17c66feef9bdd8c46d619faa7"
+    },
+    {
+      "from": "korpis:public/fonts/oroban-hermonthicaitalic-webfont.woff",
+      "to": "archive/browser/public/fonts/oroban-hermonthicaitalic-webfont.woff",
+      "sha256": "cdf480d4d5ba582626a50916a7c0cbf9d4a5ab890af21b425e86fb89f44cfbaf"
+    },
+    {
+      "from": "korpis:public/fonts/oroban-hermonthicaitalic-webfont.woff2",
+      "to": "archive/browser/public/fonts/oroban-hermonthicaitalic-webfont.woff2",
+      "sha256": "f3087795267b3138e4b01b5c310631a92d3a186bfd17885a174fcce44ed82d25"
+    },
+    {
+      "from": "korpis:public/fonts/oroban-masuria-webfont.woff",
+      "to": "archive/browser/public/fonts/oroban-masuria-webfont.woff",
+      "sha256": "353beb40a74abd5bec49919cba1af15bed844722c84b8980c5998ac41621a0fa"
+    },
+    {
+      "from": "korpis:public/fonts/oroban-masuria-webfont.woff2",
+      "to": "archive/browser/public/fonts/oroban-masuria-webfont.woff2",
+      "sha256": "1d4d8acc4d81958a70ab96073778ba23bf2fda638b93962cc8f7611564733a54"
+    },
+    {
+      "from": "korpis:public/fonts/oroban-masuriaitalic-webfont.woff",
+      "to": "archive/browser/public/fonts/oroban-masuriaitalic-webfont.woff",
+      "sha256": "80d83b82ce88d7405b8341581787d8b2d5e678de629adfdb4b93afc1dd7c290a"
+    },
+    {
+      "from": "korpis:public/fonts/oroban-masuriaitalic-webfont.woff2",
+      "to": "archive/browser/public/fonts/oroban-masuriaitalic-webfont.woff2",
+      "sha256": "c116a757249c2b4c76f25a3b570cac66afdb9088c481983a0dd964c4cec37d2a"
+    },
+    {
+      "from": "korpis:public/fonts/soyuzgroteskbold-webfont.woff",
+      "to": "archive/browser/public/fonts/soyuzgroteskbold-webfont.woff",
+      "sha256": "1cd36781d66617007fce9cbef820b31780585a4cb9070894744fa012a86424fb"
+    },
+    {
+      "from": "korpis:public/fonts/soyuzgroteskbold-webfont.woff2",
+      "to": "archive/browser/public/fonts/soyuzgroteskbold-webfont.woff2",
+      "sha256": "fca74df83d7e89eb54c97f7412c0755879b105a1cf0a98e9241ca42d4578d614"
+    },
+    {
+      "from": "korpis:public/index.html",
+      "to": "archive/browser/public/index.html",
+      "sha256": "1c539b64fa2e9d4569b86f2f151cd6af356aeb7170b8bf11bf59dba52411e9f1"
+    },
+    {
+      "from": "korpis:public/index2.html",
+      "to": "archive/browser/public/index2.html",
+      "sha256": "81f94da21cf5fd9fa8d28521be73e5690c919e424f4a63034338e6d24757fed1"
+    },
+    {
+      "from": "korpis:public/info.svg",
+      "to": "archive/browser/public/info.svg",
+      "sha256": "3dbdf155b9b0630828f236d5d7a558dfdf77779c52c162741ad796567f716ff6"
+    },
+    {
+      "from": "korpis:public/libraries/p5.dom.js",
+      "to": "archive/browser/public/libraries/p5.dom.js",
+      "sha256": "1e10d555afee68ec34a67452325dd147e226345ae0f79901f04fc4a1a5b27305"
+    },
+    {
+      "from": "korpis:public/libraries/p5.js",
+      "to": "archive/browser/public/libraries/p5.js",
+      "sha256": "669afec9fea09644ffb501a889207f6bddb07a6a04b3df9a964ce66cba175562"
+    },
+    {
+      "from": "korpis:public/libraries/rita-full.js",
+      "to": "archive/browser/public/libraries/rita-full.js",
+      "sha256": "2e3512f6f81bf76f279b68c0027b9b37d491338bdf698ff8ea593b387f960eca"
+    },
+    {
+      "from": "korpis:public/libraries/rita.js",
+      "to": "archive/browser/public/libraries/rita.js",
+      "sha256": "7bcc9d62162cb908887062da18122743c7c0193a4948e5c7f8019511c725290e"
+    },
+    {
+      "from": "korpis:public/logo.svg",
+      "to": "archive/browser/public/logo.svg",
+      "sha256": "0d0ca74bb8ca83983109e0397b0c3fd38a9bdd1736e65960691ada2e92ade135"
+    },
+    {
+      "from": "korpis:public/script2.js",
+      "to": "archive/browser/public/script2.js",
+      "sha256": "3be24f2d79ce92a8229cc4aef289f4e33f39592d7656f7ad538de2e97408efe7"
+    },
+    {
+      "from": "korpis:public/sketch.js",
+      "to": "archive/browser/public/sketch.js",
+      "sha256": "8f940218985d343cc820dfc2981fcce516e327d00f55d614472fc75223482aba"
+    },
+    {
+      "from": "korpis:public/style.css",
+      "to": "archive/browser/public/style.css",
+      "sha256": "bcfe1c7b3bb7c0a47566cfb7c3241bc1066e8a1116d0eee07a048dce3c051698"
+    },
+    {
+      "from": "korpis:public/style2.css",
+      "to": "archive/browser/public/style2.css",
+      "sha256": "4f1ce737b9d0fe02a35817719e3398d2c345783567edcb65b2228d87cfc0b273"
+    },
+    {
+      "from": "korpis:rita/RiTa/css/bootstrap.css",
+      "to": "rita/RiTa/css/bootstrap.css",
+      "sha256": "9ef72eeca5465ca09188e3b5f62d4c65217934fb736220320567351dce12c8ac"
+    },
+    {
+      "from": "korpis:rita/RiTa/css/main.css",
+      "to": "rita/RiTa/css/main.css",
+      "sha256": "273063f197de01ff8aeb968f139395a0f190781dd8ad289e8c369fa8f149b9e8"
+    },
+    {
+      "from": "korpis:rita/RiTa/css/normalize.css",
+      "to": "rita/RiTa/css/normalize.css",
+      "sha256": "c3784df6d44781d3b83ce86ab8cdf3d423805f626e367533be3692be6c7fdb4d"
+    },
+    {
+      "from": "korpis:rita/RiTa/css/prism.css",
+      "to": "rita/RiTa/css/prism.css",
+      "sha256": "8849c9af3d0df0c9da104e59a354e1ebc8883b1c65487d13ab3a5dcda21e7d96"
+    },
+    {
+      "from": "korpis:rita/RiTa/css/style.css",
+      "to": "rita/RiTa/css/style.css",
+      "sha256": "a069bc3cdbc5dd41d40e2909057c4f47c05bfc89992c363aa8c4fc76dc3ead66"
+    },
+    {
+      "from": "korpis:rita/RiTa/css/syntax.css",
+      "to": "rita/RiTa/css/syntax.css",
+      "sha256": "1657691339f96405d15bccca807ada1bcb25381f370087979e40e9738924d20c"
+    },
+    {
+      "from": "korpis:rita/RiTa/examples/Analysis/Analysis.pde",
+      "to": "rita/RiTa/examples/Analysis/Analysis.pde",
+      "sha256": "ff41e2f3ae1ca2b729899b7a062bb19d315f29a5f2969bb8d0e39700275fb043"
+    },
+    {
+      "from": "korpis:rita/RiTa/examples/Analysis/Bubble.pde",
+      "to": "rita/RiTa/examples/Analysis/Bubble.pde",
+      "sha256": "c6d1853bc417cc63d517f8b1c128ee9f6f0433a5a804b1e7677440afd7ff995d"
+    },
+    {
+      "from": "korpis:rita/RiTa/examples/Analysis/Utils.pde",
+      "to": "rita/RiTa/examples/Analysis/Utils.pde",
+      "sha256": "d7e17575af017e4f8f433b7e36a25fb09df0b600b5c89d10f1398e72e2dc2b13"
+    },
+    {
+      "from": "korpis:rita/RiTa/examples/HaikuGrammar/HaikuGrammar.pde",
+      "to": "rita/RiTa/examples/HaikuGrammar/HaikuGrammar.pde",
+      "sha256": "b0cd3eebd8488b102d3ef701b7724c3aea99d10294171c2812c26af33fec3916"
+    },
+    {
+      "from": "korpis:rita/RiTa/examples/HaikuGrammar/data/haiku.yaml",
+      "to": "rita/RiTa/examples/HaikuGrammar/data/haiku.yaml",
+      "sha256": "839a42888c408fda9d013a0c7fa79771b7fd9927837dd961863bf45d17c29b0d"
+    },
+    {
+      "from": "korpis:rita/RiTa/examples/KWICmodel/KWICmodel.pde",
+      "to": "rita/RiTa/examples/KWICmodel/KWICmodel.pde",
+      "sha256": "a291cd94e0e98c120c637f25c34660c9d5e97792ff4d0f97b582949faeaed70f"
+    },
+    {
+      "from": "korpis:rita/RiTa/examples/KWICmodel/data/kafka.txt",
+      "to": "rita/RiTa/examples/KWICmodel/data/kafka.txt",
+      "sha256": "538f489b6515ae3d6c1bc0bae9c64770e39e405e156a375ad800635140d3da24"
+    },
+    {
+      "from": "korpis:rita/RiTa/examples/Kafgenstein/Kafgenstein.pde",
+      "to": "rita/RiTa/examples/Kafgenstein/Kafgenstein.pde",
+      "sha256": "b859f2de0522e947e00ccb4f024da3dc6a4e2ffa3b847853ceb28d7cba4674db"
+    },
+    {
+      "from": "korpis:rita/RiTa/examples/Kafgenstein/data/kafka.txt",
+      "to": "rita/RiTa/examples/Kafgenstein/data/kafka.txt",
+      "sha256": "538f489b6515ae3d6c1bc0bae9c64770e39e405e156a375ad800635140d3da24"
+    },
+    {
+      "from": "korpis:rita/RiTa/examples/Kafgenstein/data/wittgenstein.txt",
+      "to": "rita/RiTa/examples/Kafgenstein/data/wittgenstein.txt",
+      "sha256": "2d2762547fbab05ffb753a593583d1bd753960f8421d6cc83a3cb054fff7414a"
+    },
+    {
+      "from": "korpis:rita/RiTa/examples/RandomRhymes/RandomRhymes.pde",
+      "to": "rita/RiTa/examples/RandomRhymes/RandomRhymes.pde",
+      "sha256": "7be8b03c12ca7762e44e2fa8051780427feba6df9d41be91af753acf020dfc6d"
+    },
+    {
+      "from": "korpis:rita/RiTa/examples/ReplaceableWriting/ReplaceableWriting.pde",
+      "to": "rita/RiTa/examples/ReplaceableWriting/ReplaceableWriting.pde",
+      "sha256": "b65d78fd30869e7734891ff6016ec353def4a273865480f8ec738d251064aa30"
+    },
+    {
+      "from": "korpis:rita/RiTa/js/rita-full.min.js",
+      "to": "rita/RiTa/js/rita-full.min.js",
+      "sha256": "4202871df7bc1c3f2fc63447efff69db1758c62c31a46685f5af88d6e2c31442"
+    },
+    {
+      "from": "korpis:rita/RiTa/js/rita-small.js",
+      "to": "rita/RiTa/js/rita-small.js",
+      "sha256": "b25c2796fcdc9be5104623c89bf8635851e97959314e670dbc533508d7af23c0"
+    },
+    {
+      "from": "korpis:rita/RiTa/js/rita-small.min.js",
+      "to": "rita/RiTa/js/rita-small.min.js",
+      "sha256": "5cc39de7a8c81117b8a3bfa4a5fd83f457e15290547ce4c722f9179eee6f8506"
+    },
+    {
+      "from": "korpis:rita/RiTa/js/rita.min.js",
+      "to": "rita/RiTa/js/rita.min.js",
+      "sha256": "0fe26faf23392ecf8a5d430609cf1a92a73978f264e15ee14baa16ab9c927d9d"
+    },
+    {
+      "from": "korpis:rita/RiTa/library.properties",
+      "to": "rita/RiTa/library.properties",
+      "sha256": "9d7f5f7cd7a4f5ffee3d9c61df5ba43bcc1038d72036baf0fbac5923033bbaab"
+    },
+    {
+      "from": "korpis:rita/RiTa/library/rita.jar",
+      "to": "rita/RiTa/library/rita.jar",
+      "sha256": "fbbe29cd766ceb459a0eb65e584f057804c5fdd62b8f0c2a5e4e067a01af5b71"
+    },
+    {
+      "from": "korpis:rita/RiTa/library/rita.js",
+      "to": "rita/RiTa/library/rita.js",
+      "sha256": "4202871df7bc1c3f2fc63447efff69db1758c62c31a46685f5af88d6e2c31442"
+    },
+    {
+      "from": "korpis:rita/RiTa/library/rita.support.jar",
+      "to": "rita/RiTa/library/rita.support.jar",
+      "sha256": "3f7be8d2d019c7bd93c3713b4716ca7a2b2f9884ec99f6a091557209ffb20836"
+    },
+    {
+      "from": "korpis:rita/RiTa/library/snakeyaml-1.15.jar",
+      "to": "rita/RiTa/library/snakeyaml-1.15.jar",
+      "sha256": "79ea8aac6590f49ee8390c2f17ed9343079e85b44158a097b301dfee42af86ec"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/JWNLResource_en.properties",
+      "to": "rita/RiTa/src/JWNLResource_en.properties",
+      "sha256": "69707774c769ce11fe94a7841963db87cd9586033f3132a6c87ae149087afc51"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/PrincetonResource_en.properties",
+      "to": "rita/RiTa/src/PrincetonResource_en.properties",
+      "sha256": "cd88680a2f6c2aa4a19100734a0196b6eafd23e51b68a28accab291f2d0d7483"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/RiGrammar.java",
+      "to": "rita/RiTa/src/rita/RiGrammar.java",
+      "sha256": "97f5a5141ea2e5d712c79e2cec3c1dabab06adfc08a42463b8fd896c770739c8"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/RiLexicon.java",
+      "to": "rita/RiTa/src/rita/RiLexicon.java",
+      "sha256": "e80c888583e75717fab1122ed42bc9c3d2c873922b5553087f2426740a49d699"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/RiMarkov.java",
+      "to": "rita/RiTa/src/rita/RiMarkov.java",
+      "sha256": "f80ac5d2fd2c902c435b3bfc2585c87d4e5c7fe62d80c08b42e8a024368b201a"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/RiString.java",
+      "to": "rita/RiTa/src/rita/RiString.java",
+      "sha256": "d2a95a14e2c97086c31a5d1bb24fc409d8d5f28f95a2150665cf55bef45ad864"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/RiTa.java",
+      "to": "rita/RiTa/src/rita/RiTa.java",
+      "sha256": "f98f2380117c1f3f1e3c6bd430067b423793a103b8909d24fc4e9b37f09faaa7"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/RiTaEvent.java",
+      "to": "rita/RiTa/src/rita/RiTaEvent.java",
+      "sha256": "90cf51457d01d32e743b305608899ef31d29ae4c4b6519fe2f3d98d4c0b8d4d1"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/RiTaException.java",
+      "to": "rita/RiTa/src/rita/RiTaException.java",
+      "sha256": "fee81c9811b97cc8947f02dad9fe876a9b6a84a3f2035aa41f1053833fcda914"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/RiText.java",
+      "to": "rita/RiTa/src/rita/RiText.java",
+      "sha256": "3458899ca06e57ebf3b4e4f1e8be258ce58aa55f8341987ae0a31220e6f87f71"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/RiWordNet.java",
+      "to": "rita/RiTa/src/rita/RiWordNet.java",
+      "sha256": "cf0ba73069883659c9c9e290ded722e0248f02741000000bd6e6841b1d6becdf"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/docgen/DictFromCMU.java",
+      "to": "rita/RiTa/src/rita/docgen/DictFromCMU.java",
+      "sha256": "f9fc0e79fe0f306e29145bbc15ac3b6fdfcd3ba93fcd07b97f6b1066ca4b2cfb"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/docgen/DictWithoutConjugatedVerbs.java",
+      "to": "rita/RiTa/src/rita/docgen/DictWithoutConjugatedVerbs.java",
+      "sha256": "c00adabb99bba889af057e55c0e70865356fb6e3954df1004e0fedb8482e0ad6"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/docgen/DocGenerator.java",
+      "to": "rita/RiTa/src/rita/docgen/DocGenerator.java",
+      "sha256": "32a0e341894c9c75b89922d0aaefb89293ae59b15ad62991e3add69756c50edf"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/docgen/MinDictForRitaJS.java",
+      "to": "rita/RiTa/src/rita/docgen/MinDictForRitaJS.java",
+      "sha256": "3bff101441cdb874820ec32feb8c15ea53d62e0c6471cc33cffb9ff32f3048e4"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/docgen/cmudict-0.6syll",
+      "to": "rita/RiTa/src/rita/docgen/cmudict-0.6syll",
+      "sha256": "4dd10445a9d6200cee45466ad9d7574226693ac66b49e79f68675876540b4ee0"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/json/JSONArray.java",
+      "to": "rita/RiTa/src/rita/json/JSONArray.java",
+      "sha256": "398bcdb890d847ca5e91a1b3755efac5c9d0a82cc2e564ca54f2fb7c64988510"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/json/JSONException.java",
+      "to": "rita/RiTa/src/rita/json/JSONException.java",
+      "sha256": "3b2d04864fcc3bb8afe71b4734e790430327bf312484544b896ba9b990abc5e4"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/json/JSONObject.java",
+      "to": "rita/RiTa/src/rita/json/JSONObject.java",
+      "sha256": "3636d85cf3171d82d907f1f9d5b931a0a56aab181272b7b31de7f682629300a2"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/json/JSONString.java",
+      "to": "rita/RiTa/src/rita/json/JSONString.java",
+      "sha256": "63c78a18dd75bb1237393bbe8a7feb5b8b63ae3c38748850d7472610b7d9a9fc"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/json/JSONStringer.java",
+      "to": "rita/RiTa/src/rita/json/JSONStringer.java",
+      "sha256": "b576935c43d768fee56eee0a7fb07d45748c72066703d686cf0f607e57cc7eaa"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/json/JSONTokener.java",
+      "to": "rita/RiTa/src/rita/json/JSONTokener.java",
+      "sha256": "484065384c5532d82e8cfe87db343f2375735fa1d5d0495ecda932fbc1bf93e1"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/json/JSONWriter.java",
+      "to": "rita/RiTa/src/rita/json/JSONWriter.java",
+      "sha256": "fe0c56f300ccfc66e5f9e8622e5902a13a38d590acba0d5209b29df9dcc6badc"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/json/version.txt",
+      "to": "rita/RiTa/src/rita/json/version.txt",
+      "sha256": "c37e6abfdd07bbcec9bc3b6ca893168ecb745f3cf59a1a1b43f4b4d80bde2622"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/open.gif",
+      "to": "rita/RiTa/src/rita/open.gif",
+      "sha256": "605038d5d12854f195069ff73eea863b3744d78a8284b820ff0d9d8e9a49c758"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/render/Defaults.java",
+      "to": "rita/RiTa/src/rita/render/Defaults.java",
+      "sha256": "3be59e1976d4a55f129cda915e1fbb1a36279f5e8fee8b41580252f5bfce8bf5"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/render/Interpolater.java",
+      "to": "rita/RiTa/src/rita/render/Interpolater.java",
+      "sha256": "ea3f54ba47b034c8cd47425129cce2de84e793a9c9d99aa1dd69ab6454d3d4ec"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/render/InterpolatingBehavior.java",
+      "to": "rita/RiTa/src/rita/render/InterpolatingBehavior.java",
+      "sha256": "ae93583a10c9f690bfc158c3f7dfd3d0f97cae7f7957aacff9363586c3a5c171"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/render/PageLayout.java",
+      "to": "rita/RiTa/src/rita/render/PageLayout.java",
+      "sha256": "66904bf8c576a3ce0e3430fbd413af9a8e51f568b40a0547ebb868d148a91736"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/render/Rect.java",
+      "to": "rita/RiTa/src/rita/render/Rect.java",
+      "sha256": "bd5a5b2a01d17ccf45b9ea853f8d513bf72f1ea5e0b47d9f76acb08989ba6e76"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/render/RiInterpolater.java",
+      "to": "rita/RiTa/src/rita/render/RiInterpolater.java",
+      "sha256": "2358cd71a95a28a93568c3e051215f7c7ceb1b1192e95e51fb3c9bcd93a852d5"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/render/RiInterpolater2D.java",
+      "to": "rita/RiTa/src/rita/render/RiInterpolater2D.java",
+      "sha256": "67aaaf6e8a94da75eb62e8a3db046d91a1911bca50a4a66792a1573fe0acbd6e"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/render/RiInterpolater3D.java",
+      "to": "rita/RiTa/src/rita/render/RiInterpolater3D.java",
+      "sha256": "b3930421c04ac6833ea4d9c285d5a2e174fc99397f68f997337a38f3a1bf9cfe"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/render/RiInterpolater4D.java",
+      "to": "rita/RiTa/src/rita/render/RiInterpolater4D.java",
+      "sha256": "b07f967bb79b34d49eb66044ae0f05808a16da54eedbab96e807f16f6dc5939e"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/render/RiLerpBehavior.java",
+      "to": "rita/RiTa/src/rita/render/RiLerpBehavior.java",
+      "sha256": "f2987c2a316f061361e341ead33fb1e718a71fad35e81125e4cac14de44cf945"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/render/RiTextBehavior.java",
+      "to": "rita/RiTa/src/rita/render/RiTextBehavior.java",
+      "sha256": "f1fd3d0639b2a8b128afb3ae2e5416d284ee431f5d50108cfc82177754937bed"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/render/RotateZBehavior.java",
+      "to": "rita/RiTa/src/rita/render/RotateZBehavior.java",
+      "sha256": "5bd73e91e9718c537789edc8298a9344d7edddac3fa9213505016898e67b9042"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/render/ScaleBehavior.java",
+      "to": "rita/RiTa/src/rita/render/ScaleBehavior.java",
+      "sha256": "03e09eb0989172c328dd1946c37db3f8ca2ab8d1d6cfaf28a0dafd5cf91e142d"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/render/TextColorFade.java",
+      "to": "rita/RiTa/src/rita/render/TextColorFade.java",
+      "sha256": "14e83305005176156a8047e2e2d6682c42bb0c27c21594ed4e7c76105b178e32"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/render/TextMotion.java",
+      "to": "rita/RiTa/src/rita/render/TextMotion.java",
+      "sha256": "cb73b66e91813d8435d5d580fabaa0e9d1c51dd9c2677e4202f1d4fabf37cfe1"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/render/TextMotion2D.java",
+      "to": "rita/RiTa/src/rita/render/TextMotion2D.java",
+      "sha256": "e550c8797592826ecc254413b0cc80deca461a697b20d397b8ae26ad8d1122cb"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/render/TextMotion3D.java",
+      "to": "rita/RiTa/src/rita/render/TextMotion3D.java",
+      "sha256": "ac54c48db16baa255a3306560fecd88d2413080966ae8e1d5b62ad2a0da447f8"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/render/examples/KWIKmodel.java",
+      "to": "rita/RiTa/src/rita/render/examples/KWIKmodel.java",
+      "sha256": "759dab211789a293e99214ff345d6a882618d3bfd0391049441a4b768603cd92"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/rita_dict.js",
+      "to": "rita/RiTa/src/rita/rita_dict.js",
+      "sha256": "de8c986454f44252d39a8d7d7ca79716837c188f41db236bdce4be478eedc048"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/rita_lts.js",
+      "to": "rita/RiTa/src/rita/rita_lts.js",
+      "sha256": "4891cbb6c1b554fea235d93f6a8a6ec62243283f8dbdffe0b68a84c3fa64a9b9"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/save.gif",
+      "to": "rita/RiTa/src/rita/save.gif",
+      "sha256": "142321727ab0993a8344a85cbafff7ba2a292c76c17606fe5a3771487629d253"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/BehaviorListener.java",
+      "to": "rita/RiTa/src/rita/support/BehaviorListener.java",
+      "sha256": "ae89020c65b99343eff0fece9a86e5cc62cc86572a71ca2596cdc73059abc9d4"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/BrillPosTagger.java",
+      "to": "rita/RiTa/src/rita/support/BrillPosTagger.java",
+      "sha256": "26ca0dbb6d0f45f6713a857bb57bdb40ee207b5caa04451b7fad42cf5072a878"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/CompareProperties.java",
+      "to": "rita/RiTa/src/rita/support/CompareProperties.java",
+      "sha256": "ecfdbe18b3a1fb5cbbd9c3a681d835fab273c66f8495178c9982fba8e815d2bd"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/Concorder.java",
+      "to": "rita/RiTa/src/rita/support/Concorder.java",
+      "sha256": "5d65f092256754361cdb60aed22dee46787e105a09438c8384dbeede927c8575"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/Conjugator.java",
+      "to": "rita/RiTa/src/rita/support/Conjugator.java",
+      "sha256": "6290d51a216525abec93003650e855782531b0f2fdbb723926a4da51aa5a79bb"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/Constants.java",
+      "to": "rita/RiTa/src/rita/support/Constants.java",
+      "sha256": "0fd59b7f0c679a5147d4de36614e58868f3b3bf3bda84e1e0a53bb1ece0238cd"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/Definition.java",
+      "to": "rita/RiTa/src/rita/support/Definition.java",
+      "sha256": "6445579790e61f6d6a49d618e6816e9f019843c46ed76a2d5c8e4c8106085aff"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/EnglishConstants.java",
+      "to": "rita/RiTa/src/rita/support/EnglishConstants.java",
+      "sha256": "5d38e98b153b75cc54b480073562b11dab4bde196feff5851b2e9905dd09d299"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/EntityLookup.java",
+      "to": "rita/RiTa/src/rita/support/EntityLookup.java",
+      "sha256": "8884511e0ceefe959353fa5e948cc2eb77a654c232b8dc7b14050ba2472b5dfb"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/Featured.java",
+      "to": "rita/RiTa/src/rita/support/Featured.java",
+      "sha256": "a9593afe7de55e06348eb2b2ab5e776de7e44b5e006a73d8593b06c7927ba717"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/FeaturedIF.java",
+      "to": "rita/RiTa/src/rita/support/FeaturedIF.java",
+      "sha256": "c29696b1165d4b4218935155ec39d8aec74865677d2a002b37af5c9642aad833"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/FinalMap.java",
+      "to": "rita/RiTa/src/rita/support/FinalMap.java",
+      "sha256": "7470adf3981a2090fb27ac103c48da8654424892c86d981de95752563d2a1968"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/FinalSet.java",
+      "to": "rita/RiTa/src/rita/support/FinalSet.java",
+      "sha256": "cee803f2459ae3762830dc093242cb99a0391d12056be2993203876f90d1a44d"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/HistoryQueue.java",
+      "to": "rita/RiTa/src/rita/support/HistoryQueue.java",
+      "sha256": "33e9ba77b6a9c82794415f686fac70c71492b2eab6b5ffff6e08d4f8f36900e4"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/IntHashMap.java",
+      "to": "rita/RiTa/src/rita/support/IntHashMap.java",
+      "sha256": "34ebfd87207caee833a4f5b14085a25305a1087f14618fee47839b6a65b71b84"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/JSONLexicon.java",
+      "to": "rita/RiTa/src/rita/support/JSONLexicon.java",
+      "sha256": "de7c1b84ec4f107351c88551e898b8143152b3fa9a17b21374f9fe20a4d29e41"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/LancasterStemmer.java",
+      "to": "rita/RiTa/src/rita/support/LancasterStemmer.java",
+      "sha256": "920056744cde5d1330b3e2e85c8b4fb21c03046135d467117cabcfeb33e9a9bb"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/LegacyGrammar.java",
+      "to": "rita/RiTa/src/rita/support/LegacyGrammar.java",
+      "sha256": "e815b085b5a250093151e37c2d2988ab40882ab2efee781c14597d27b35e1cb9"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/LetterToSound.java",
+      "to": "rita/RiTa/src/rita/support/LetterToSound.java",
+      "sha256": "982a34f8fd6dfe4f9824656f11bd69f9d73db4e3c7bd900dd4628ff1a60eea3c"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/LoadableIF.java",
+      "to": "rita/RiTa/src/rita/support/LoadableIF.java",
+      "sha256": "8c899f00ceae8b6cffc5b1a6954df9fdc822f77d0eb2775bd8b4b3ddd5eb83d8"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/MacSpeechEngine.java",
+      "to": "rita/RiTa/src/rita/support/MacSpeechEngine.java",
+      "sha256": "a2233ab306497b64e6c4a9b88f6591c84dafe4ac83e6d8af2a8950eb5f0c131b"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/MinEditDist.java",
+      "to": "rita/RiTa/src/rita/support/MinEditDist.java",
+      "sha256": "6bffae0c5fd361fd17c655f41471dda15ef8433af0e134c6b859850b846906cc"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/PAppletIF.java",
+      "to": "rita/RiTa/src/rita/support/PAppletIF.java",
+      "sha256": "6e9ba5c3abb2e91580c4114b0ed591ce92b187ef6419170582b60473418b2c12"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/PennWordTokenizer.java",
+      "to": "rita/RiTa/src/rita/support/PennWordTokenizer.java",
+      "sha256": "83b2fcff81fdb8716bdd6bde4fd84317613939899b83aef91fcae4fd698af97d"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/Phoneme.java",
+      "to": "rita/RiTa/src/rita/support/Phoneme.java",
+      "sha256": "a54cb37ae29ab08e48945091880316ce51a51ba8ac153eafe2e080401ffc5dfe"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/PlingStemmer.java",
+      "to": "rita/RiTa/src/rita/support/PlingStemmer.java",
+      "sha256": "4abbc317619bfaac4d9903a2a4404df94875644aec9689d5a60d19b941aa7cfe"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/Pluralizer.java",
+      "to": "rita/RiTa/src/rita/support/Pluralizer.java",
+      "sha256": "75164030491be0f7e8624dd920b3e5d68bed096554bcdb6d286e592127718ff4"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/Porter2Stemmer.java",
+      "to": "rita/RiTa/src/rita/support/Porter2Stemmer.java",
+      "sha256": "b43cc4d68f8212ff76503157c943d7bd19bee51965893eac9418d5354bc78b03"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/PorterStemmer.java",
+      "to": "rita/RiTa/src/rita/support/PorterStemmer.java",
+      "sha256": "c5b1c571f713e8b3b7cd52ce21580076ea0d50dae1a917ccd2e065e42e9336a9"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/PosTagger.java",
+      "to": "rita/RiTa/src/rita/support/PosTagger.java",
+      "sha256": "6d87e575e03845de89a5fa0f093302ef1f832ecb25cad4c9fea403f4eaca464a"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/QUnitStubs.java",
+      "to": "rita/RiTa/src/rita/support/QUnitStubs.java",
+      "sha256": "a08298ae717eb4fe2e1d6f960062c6afe4e438e9e8e6b2fe2983f133b8a53af2"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/RandomIterator.java",
+      "to": "rita/RiTa/src/rita/support/RandomIterator.java",
+      "sha256": "90f897949059daa59e2a1854f30d2ee427ae9500ff11556ef51aaefc6eeb1521"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/Regex.java",
+      "to": "rita/RiTa/src/rita/support/Regex.java",
+      "sha256": "0612721859d670ea6e537fca8a3124fce2041c8723500a4063dcb8f74a8705b9"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/RegexRule.java",
+      "to": "rita/RiTa/src/rita/support/RegexRule.java",
+      "sha256": "461a8e0ca099deef466c05876962ff64c8ad6d7a3b7387a34c8989c16cda4614"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/RegexTokenizer.java",
+      "to": "rita/RiTa/src/rita/support/RegexTokenizer.java",
+      "sha256": "038cfb87fba051a1efebb5fac5ed5165898d256a1706ce3f1221c4681480dab1"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/RiDynamic.java",
+      "to": "rita/RiTa/src/rita/support/RiDynamic.java",
+      "sha256": "de5cd8cfeac3b22732a88de6b4e33b7a319aeff05acbe348d966883f95b022fb"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/RiInvocation.java",
+      "to": "rita/RiTa/src/rita/support/RiInvocation.java",
+      "sha256": "82c971499faca7bb988cf5db866aaf87697a14681bb742f807578ca3b79de6ba"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/RiPos.java",
+      "to": "rita/RiTa/src/rita/support/RiPos.java",
+      "sha256": "abe4bb9ef93a55a8b992fcc9b30e1758db7cd5ad48e1dca3db40f1bc2593b19b"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/RiProbable.java",
+      "to": "rita/RiTa/src/rita/support/RiProbable.java",
+      "sha256": "50a70503075c68c5036315fe656b9f16f08eec0ccb59339dbd9cbbfe1620344e"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/RiTimer.java",
+      "to": "rita/RiTa/src/rita/support/RiTimer.java",
+      "sha256": "b0ad5f57fab0da988fcd70a36e61d992bce648cdbd534780ef7a76742f1d15ff"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/RiTokenizer.java",
+      "to": "rita/RiTa/src/rita/support/RiTokenizer.java",
+      "sha256": "35d49b9095f09bd1f18fc7485a9cef0e9363ac05c27f0236f5d213eee44d5efe"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/RuleList.java",
+      "to": "rita/RiTa/src/rita/support/RuleList.java",
+      "sha256": "9615d5d98c812568d1647a66fe990ce0d53dba2b9306ec25a8925e072a331106"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/RuleParser.java",
+      "to": "rita/RiTa/src/rita/support/RuleParser.java",
+      "sha256": "bd98c70b2f03e65b437b12bfce3c806b63d95c5037979353007286ecdc897dba"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/SetOp.java",
+      "to": "rita/RiTa/src/rita/support/SetOp.java",
+      "sha256": "98a2863687b08e646e1e66550e8b3e4266423e505920b57c8cdbb68db8e55f31"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/Singularizer.java",
+      "to": "rita/RiTa/src/rita/support/Singularizer.java",
+      "sha256": "d08e34866e3a0c7f7b8366994ba0dbb46c909387c4565e2e4239297a236b8779"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/Splitter.java",
+      "to": "rita/RiTa/src/rita/support/Splitter.java",
+      "sha256": "e72543d1d1d3004c76a8aad93450ee323750067c58cafcefb8227b2875a3e04e"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/Stemmer.java",
+      "to": "rita/RiTa/src/rita/support/Stemmer.java",
+      "sha256": "6eb33641b2f3674af636eaf174d7ef13ca4a5abd3187d499807c4d1a8ba488cf"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/StemmerIF.java",
+      "to": "rita/RiTa/src/rita/support/StemmerIF.java",
+      "sha256": "a34d25e1cb836977c25b81154fcbb48b4ae222871003905823db0422e38cca13"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/TextNode.java",
+      "to": "rita/RiTa/src/rita/support/TextNode.java",
+      "sha256": "d181a873259f2c27c1c581528f0e1f695ddfea1e63bde84539980fa9e11a3475"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/TokenizerIF.java",
+      "to": "rita/RiTa/src/rita/support/TokenizerIF.java",
+      "sha256": "17e82798df8afd0652a1e1defc7e0912e5c3c17b78487e7abfd90f9b25b99463"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/YAMLParser.java",
+      "to": "rita/RiTa/src/rita/support/YAMLParser.java",
+      "sha256": "7b25d819bfcae6bdf657c1cc0cb60a5f88e798750970f25e5927bd6a9c664281"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/support/lancaster-rules.txt",
+      "to": "rita/RiTa/src/rita/support/lancaster-rules.txt",
+      "sha256": "f678d9fb22b783ed8d695586907876c78d1576302d22a9f6f031821b7ba69110"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/test/IsConjugatedVerbTest.java",
+      "to": "rita/RiTa/src/rita/test/IsConjugatedVerbTest.java",
+      "sha256": "ccacf3917447d0016a0ba38c807e034ee8eb9e8dc9104573a0bb3e1672339b6d"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/test/IsRhymeTest.java",
+      "to": "rita/RiTa/src/rita/test/IsRhymeTest.java",
+      "sha256": "397c2ef6e8f1517447c9922d4258bc793a71a3eda1dd100dca78a62016e1939e"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/test/KnownIssuesTest.java",
+      "to": "rita/RiTa/src/rita/test/KnownIssuesTest.java",
+      "sha256": "58333d6c97925ebdff68f7c5437f7db6ba7309d3f7573710fb769d42652e560a"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/test/MarkovTest.java",
+      "to": "rita/RiTa/src/rita/test/MarkovTest.java",
+      "sha256": "64cf136ccf27254952688cbe9e5c197e8718e0d7f237c48b2b45672904cfe71b"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/test/PhonemeTests.java",
+      "to": "rita/RiTa/src/rita/test/PhonemeTests.java",
+      "sha256": "9889d2829e156526d64c15ef990cf6924d63963b417146b34d4005128b40a6e3"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/test/RiGrammarTest.java",
+      "to": "rita/RiTa/src/rita/test/RiGrammarTest.java",
+      "sha256": "91c6a2b8313bec4d24e1b0cf004a1cf391943a5f03cc3cb145bdccfa2f723ecf"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/test/RiLexViaRiTa.java",
+      "to": "rita/RiTa/src/rita/test/RiLexViaRiTa.java",
+      "sha256": "dc293bd1461f218d093f362c8f08133ad2a7c4e78a20bd90e28ddafa2779fab7"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/test/RiLexiconClearTest.java",
+      "to": "rita/RiTa/src/rita/test/RiLexiconClearTest.java",
+      "sha256": "7e5d80be32f81c5c98b50a2b4c5967435b51f7495c5d392d023721a3e81c7eec"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/test/RiLexiconTest.java",
+      "to": "rita/RiTa/src/rita/test/RiLexiconTest.java",
+      "sha256": "a0040c63c03201f5141505e769816f6cd907aa77db2fc491e53a08c242d02973"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/test/RiMarkovTest.java",
+      "to": "rita/RiTa/src/rita/test/RiMarkovTest.java",
+      "sha256": "f667ec1855003b09e2a2b49aac2130a9af42b8131b4f0d6dc81bbfb47718f3eb"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/test/RiStringTest.java",
+      "to": "rita/RiTa/src/rita/test/RiStringTest.java",
+      "sha256": "359cedad659667dcd374dbd83ae3e36dfda4d8d26ec2792d08417826450e3d22"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/test/RiTaEventTest.java",
+      "to": "rita/RiTa/src/rita/test/RiTaEventTest.java",
+      "sha256": "65a90ce0ebbf84d3dd23cc9708e74df42e801844bc81b7a5a1e1ecb0522a0a58"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/test/RiTaTest.java",
+      "to": "rita/RiTa/src/rita/test/RiTaTest.java",
+      "sha256": "c1930be81a7fa40016c56d425d640ec2a47d767671e5d9b27ee64166ab664029"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/test/RiTextTest.java",
+      "to": "rita/RiTa/src/rita/test/RiTextTest.java",
+      "sha256": "bb7e71b0cf78820c67d92caac2e65fc919ea4f0340c591cab4e6b370967bb7bc"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/test/RiWordNetIteratorsTest.java",
+      "to": "rita/RiTa/src/rita/test/RiWordNetIteratorsTest.java",
+      "sha256": "4c462b70a8c3b17adcd1f8472e689f9c997e348ec0ea66da3a847d9836a8efe2"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/test/RiWordNetTest.java",
+      "to": "rita/RiTa/src/rita/test/RiWordNetTest.java",
+      "sha256": "77182471c9f24143cfd1ba5b413bb6fe7c2f1125a72bbf60a041a0905c33625f"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/test/TestSuite.java",
+      "to": "rita/RiTa/src/rita/test/TestSuite.java",
+      "sha256": "46d8c731f4e22716c80a0bad42c2f18d1118d5aebb457ed4717ddc15f105d817"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/RandomAccessByteArray.java",
+      "to": "rita/RiTa/src/rita/wordnet/RandomAccessByteArray.java",
+      "sha256": "b9bdc31a12ead52a150bdec098a748ac92db7801e7e8f2ea78583ffffaa80865"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/RandomAccessIF.java",
+      "to": "rita/RiTa/src/rita/wordnet/RandomAccessIF.java",
+      "sha256": "f4f711daf917248edc68c32584df4ca21ad517cfae3cc7b6fd184268b6be7841"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/RiFilter.java",
+      "to": "rita/RiTa/src/rita/wordnet/RiFilter.java",
+      "sha256": "d259379d3dd4fb71031adee280e03281b24985b38b007dd93bc1ff581dc91b22"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/RiGlossFilter.java",
+      "to": "rita/RiTa/src/rita/wordnet/RiGlossFilter.java",
+      "sha256": "7d22b13bcf00777d56b3806d8948980198e4e412b6ad2b6445d1433b059ed4d6"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/RiWordNetError.java",
+      "to": "rita/RiTa/src/rita/wordnet/RiWordNetError.java",
+      "sha256": "fcf27e5340113fdd80be9b61978d29d0e359b8c648793ec8fd992dff409f1439"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/RiWordNetIF.java",
+      "to": "rita/RiTa/src/rita/wordnet/RiWordNetIF.java",
+      "sha256": "4e9095d6c7611cae3a40e4d8b97da9d8989af7a959e5e6bc34c071c1ec55abe1"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/RiZipReader.java",
+      "to": "rita/RiTa/src/rita/wordnet/RiZipReader.java",
+      "sha256": "0db28ecb7717ca2966a813a7eecbaf3e1cfbd38b5d1b0c9c9a5c9ed316937986"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/UnicodeInputStream.java",
+      "to": "rita/RiTa/src/rita/wordnet/UnicodeInputStream.java",
+      "sha256": "b110558cc1c93b0c3d12a36fe3e0cad3900493c25d281f06224ac2520a546502"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/WordnetDictionaryFile.java",
+      "to": "rita/RiTa/src/rita/wordnet/WordnetDictionaryFile.java",
+      "sha256": "8a5291556465c3829713c87d1441ad51bdc79fd741e1f579f3ad5d0661466a61"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/WordnetDistance.java",
+      "to": "rita/RiTa/src/rita/wordnet/WordnetDistance.java",
+      "sha256": "c27b28c54bdcdbdcf908213f53fa66609666c2d640fad4b47c54db4dfa1b4c0a"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/WordnetExampleFilter.java",
+      "to": "rita/RiTa/src/rita/wordnet/WordnetExampleFilter.java",
+      "sha256": "4fad75fc49e0ebef4452a8d68a87b559c3f2b4a69b6def9bb02f1dfeaae28072"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/WordnetFilters.java",
+      "to": "rita/RiTa/src/rita/wordnet/WordnetFilters.java",
+      "sha256": "ab16d05ccca1d1571eab9f8820b5ee2c878fa104d5dfecf822b7f23aa1e5a3b9"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/WordnetGlossFilter.java",
+      "to": "rita/RiTa/src/rita/wordnet/WordnetGlossFilter.java",
+      "sha256": "0b053e0f2c7143b19e6328fe5f364857925ce9713e98a7db6926118b02b24a53"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/WordnetUtil.java",
+      "to": "rita/RiTa/src/rita/wordnet/WordnetUtil.java",
+      "sha256": "b9c5ccfda2e153806b43af73e8537d3f16eaf0601744ed83b9a34fb38c66128f"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/file_properties.xml",
+      "to": "rita/RiTa/src/rita/wordnet/file_properties.xml",
+      "sha256": "c5d4235b8234b83d473007906616818fb001062af4812249ac4109a96f29c9bf"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jawbone.license.txt",
+      "to": "rita/RiTa/src/rita/wordnet/jawbone.license.txt",
+      "sha256": "2ad0899d982de4e70b9df56ad93c9bbccee283003521200eacd4efd5364c0f4e"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jawbone/AnagramFilter.java",
+      "to": "rita/RiTa/src/rita/wordnet/jawbone/AnagramFilter.java",
+      "sha256": "903ad8537e50d0166b247fd8215c26b3d558b8c1a224af90ee735324701263e9"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jawbone/ContainsFilter.java",
+      "to": "rita/RiTa/src/rita/wordnet/jawbone/ContainsFilter.java",
+      "sha256": "fa3f9ae58f9f4e1720ee3a1504c60262357c68491644967dacecb53278b82a0b"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jawbone/EndsWithFilter.java",
+      "to": "rita/RiTa/src/rita/wordnet/jawbone/EndsWithFilter.java",
+      "sha256": "c8136268187e01fa8399e48b5d285526b5429df7d8e4ee2cac8c5440f4112fcb"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jawbone/RegexFilter.java",
+      "to": "rita/RiTa/src/rita/wordnet/jawbone/RegexFilter.java",
+      "sha256": "b185908e23aa832a00a7353b9bceb1e9d999cf887a6855ba93517c1416e8efa5"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jawbone/SimilarFilter.java",
+      "to": "rita/RiTa/src/rita/wordnet/jawbone/SimilarFilter.java",
+      "sha256": "517edc9cf945640769203fccfb995e2adae383b8dd03f85afb7ecc42b0535c50"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jawbone/SoundFilter.java",
+      "to": "rita/RiTa/src/rita/wordnet/jawbone/SoundFilter.java",
+      "sha256": "dfa84fceb87618e2bf16cdd05541fd714610f74787ecd18ec1e8e886f4b8d254"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jawbone/StartsWithFilter.java",
+      "to": "rita/RiTa/src/rita/wordnet/jawbone/StartsWithFilter.java",
+      "sha256": "a183f4d144be07161c19c199cc1bcfb6947be33e5267f09711ecbb8a70ef7ab4"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jawbone/TermFilter.java",
+      "to": "rita/RiTa/src/rita/wordnet/jawbone/TermFilter.java",
+      "sha256": "7eab9b1e9f8497a02e19e7bc4eec07a20a0209603200353d95dfcfda3acd2978"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jawbone/WildcardFilter.java",
+      "to": "rita/RiTa/src/rita/wordnet/jawbone/WildcardFilter.java",
+      "sha256": "845f7b67f674ad5d54e862dd4407e85e1af6df8b57c4187be9cc4de51b4a52f4"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl.license.txt",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl.license.txt",
+      "sha256": "b0b03e0f79059c810c016697471a4eb5f483d9dce85cfc9e4044b02f72505f88"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/JWNL.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/JWNL.java",
+      "sha256": "c1686130e414b7aee5c6b442f1c316622d67806018b2f8326af18cbc8952cacd"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/JWNLException.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/JWNLException.java",
+      "sha256": "b25213c9170354ed6f8745d82c9825000d55bfa9ae830ca9073c12cf5164533c"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/JWNLRuntimeException.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/JWNLRuntimeException.java",
+      "sha256": "fc6eb6d55345884cf5fc44532b4fb0cf99f95d7d76b2d3ab962fe7e7403e3ef9"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/dictionary/AbstractCachingDictionary.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/dictionary/AbstractCachingDictionary.java",
+      "sha256": "0885cca8ac296e6fcdb46f06d6b5c6454d25db16cfe046c33c83bc851f5d652d"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/dictionary/DatabaseBackedDictionary.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/dictionary/DatabaseBackedDictionary.java",
+      "sha256": "7db71da31bb76d596550355189a148b9277f6125995ace4a29061add08596d3e"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/dictionary/Dictionary.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/dictionary/Dictionary.java",
+      "sha256": "1a3c5a3b2fa6d439fb6f8c94b656cbe161bdb79a8145b942b642e094315a10a5"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/dictionary/FileBackedDictionary.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/dictionary/FileBackedDictionary.java",
+      "sha256": "45488bd11702e1fdb8c6111c5661ba115d0ac2b356dfaa7468ad5cf6db2d6585"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/dictionary/JWNLPosException.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/dictionary/JWNLPosException.java",
+      "sha256": "f03cb4939c9a35f6975334d5ea0822dc872f42595d3e12bdc8e695cc5edf9c4a"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/dictionary/MapBackedDictionary.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/dictionary/MapBackedDictionary.java",
+      "sha256": "8b90ccf9766d6be39d4d904bf2fda8ef829f9f2dbfbecf64ae4d31fc6491bdef"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/dictionary/MorphologicalProcessor.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/dictionary/MorphologicalProcessor.java",
+      "sha256": "576558cbab6d645234181f4577f83a91445e37e6e2246d21e0faa21af310eca1"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/dictionary/POSKey.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/dictionary/POSKey.java",
+      "sha256": "11ab8abceabfc1e229b3692b7d3a9c4af6f8c67a08c85ac8d29550ea45eeee66"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/dictionary/database/ConnectionManager.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/dictionary/database/ConnectionManager.java",
+      "sha256": "f1a2f31153b85d670acaa64f3478099f41a9403c0a26c34f8a18a38c0ae57a8b"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/dictionary/database/DatabaseManager.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/dictionary/database/DatabaseManager.java",
+      "sha256": "8e62a972a23dbf46ce6b2eb5b50c6769d98e333c63f92065a3f43db141688b70"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/dictionary/database/DatabaseManagerImpl.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/dictionary/database/DatabaseManagerImpl.java",
+      "sha256": "e85d83bc008c5d8f83c094ae3f8ed525575d5460d19a8e9b0b242b8e1081c58f"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/dictionary/database/Query.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/dictionary/database/Query.java",
+      "sha256": "414949b5d6a53a196eabfa3693c6cad5afcdada33790af1286f3a1053202d93f"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/dictionary/file/AbstractDictionaryFile.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/dictionary/file/AbstractDictionaryFile.java",
+      "sha256": "bec040c1a3bbdb0128d407fe13de9aa7347c24860b74aff8ab543035f11514ce"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/dictionary/file/DictionaryCatalog.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/dictionary/file/DictionaryCatalog.java",
+      "sha256": "2e8e57c95cc449dedad428ea34e00c827ebffc8b6fe721fa02dd6750d6104956"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/dictionary/file/DictionaryCatalogSet.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/dictionary/file/DictionaryCatalogSet.java",
+      "sha256": "6d9b818d75bd26d5f09dae519b396fadc2f1feedc5ac694b898db1ce80b87f6c"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/dictionary/file/DictionaryFile.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/dictionary/file/DictionaryFile.java",
+      "sha256": "c6a078bcec46129cb19dc2dba3608c5fd577f96d4892d75e47c032c9ad702d70"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/dictionary/file/DictionaryFileType.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/dictionary/file/DictionaryFileType.java",
+      "sha256": "5cbf317eb8c4a5e19b1d5501e1e7a681eeb58d75ebfa980193d9cb346a502488"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/dictionary/file/ObjectDictionaryFile.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/dictionary/file/ObjectDictionaryFile.java",
+      "sha256": "b76cf819be6a29c1f49459aae24aaf736deefe48248d5f827e58b044372966f8"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/dictionary/file/RandomAccessDictionaryFile.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/dictionary/file/RandomAccessDictionaryFile.java",
+      "sha256": "543c82f025e7f30ed5d30f845b18b6ce20d4b788bf3b213e4a0226b472cb7faa"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/dictionary/file_manager/FileManager.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/dictionary/file_manager/FileManager.java",
+      "sha256": "294d425b181ae3e3502237ccf1870acb3e3c02d8eb260646afefe46ecc38ad0e"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/dictionary/file_manager/FileManagerImpl.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/dictionary/file_manager/FileManagerImpl.java",
+      "sha256": "9aa9445bfa32a19d39da89bfdd43407160fc9dc5ada9ee424c8ce2c253a5420b"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/dictionary/file_manager/RemoteFileManager.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/dictionary/file_manager/RemoteFileManager.java",
+      "sha256": "a04795980422307f2607d9feb8167a5feaf95699b20400551ecb59507f5c5e7d"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/dictionary/morph/AbstractDelegatingOperation.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/dictionary/morph/AbstractDelegatingOperation.java",
+      "sha256": "87de989687a4ea180d042c445dbb71d765f86f9d4e99d9ce206ba245a5e53849"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/dictionary/morph/BaseFormSet.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/dictionary/morph/BaseFormSet.java",
+      "sha256": "ad3ae6da2052bd43dbbc6d84fd53b85d2413e10d87b9f6493d7a6eaef1933557"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/dictionary/morph/DefaultMorphologicalProcessor.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/dictionary/morph/DefaultMorphologicalProcessor.java",
+      "sha256": "de85c89defbace6ed0e903a31e7805b8737efa2b2750b0ddb12b743a5c63325e"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/dictionary/morph/DetachSuffixesOperation.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/dictionary/morph/DetachSuffixesOperation.java",
+      "sha256": "cca946c5cbb96c241db8feb022a7b4194f87960c081b8d2325098dd82cf90a27"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/dictionary/morph/LookupExceptionsOperation.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/dictionary/morph/LookupExceptionsOperation.java",
+      "sha256": "5e4db9bd9d0b3373c51ae3eb13e74c74009b6395bca079d49af21fd0f5b6dc58"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/dictionary/morph/LookupIndexWordOperation.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/dictionary/morph/LookupIndexWordOperation.java",
+      "sha256": "1eea78825dd63c24458e231e54208b008cb4b1c8c041df1ce22480393dc2295f"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/dictionary/morph/Operation.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/dictionary/morph/Operation.java",
+      "sha256": "ddcad3dbd65a94f51a3204fb242ac1fd4b44f8e5d32ca61190fbd60013cd740e"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/dictionary/morph/RemovePrepPhrasesOperation.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/dictionary/morph/RemovePrepPhrasesOperation.java",
+      "sha256": "6912dade22c12a3f65883af929eb2a6648602cb5268413d49edf81c17197e975"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/dictionary/morph/TokenizerOperation.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/dictionary/morph/TokenizerOperation.java",
+      "sha256": "d07289546d57963ffe3a65b94e562362c3d917668c09326b570e3e62e0638afb"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/dictionary/morph/Util.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/dictionary/morph/Util.java",
+      "sha256": "a0c6ab6e2ff22d55c073b099c3af34abcebcef547e3d6edb6352848765da446c"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/princeton/file/AbstractPrincetonDictionaryFile.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/princeton/file/AbstractPrincetonDictionaryFile.java",
+      "sha256": "0d33316807ff14d2167f0eb4cdc9c337ee0cb1b2924746120404d8ca37fd3a84"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/princeton/file/AbstractPrincetonRandomAccessDictionaryFile.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/princeton/file/AbstractPrincetonRandomAccessDictionaryFile.java",
+      "sha256": "1bfcbc4446c0e1eaed50b649dc756b08c9a6da086d218e7d56b07ed151c9c1ee"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/princeton/file/PrincetonChannelDictionaryFile.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/princeton/file/PrincetonChannelDictionaryFile.java",
+      "sha256": "0781b5d260ba461baffe3facaacb2d0ab406c34ba0c4aac7d6b544549fb2cd08"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/princeton/file/PrincetonObjectDictionaryFile.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/princeton/file/PrincetonObjectDictionaryFile.java",
+      "sha256": "82c3495c42ca5f3525fc762ebf2b10ea7089e03dc140f1870af0f38f8f00cab3"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/princeton/file/PrincetonRandomAccessDictionaryFile.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/princeton/file/PrincetonRandomAccessDictionaryFile.java",
+      "sha256": "5ce79cdf7fac071a2b3362458d735012e9c3050a65b5b77a822e7f39d47df85f"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/princeton/wndata/AbstractPrincetonDatabaseDictionaryElementFactory.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/princeton/wndata/AbstractPrincetonDatabaseDictionaryElementFactory.java",
+      "sha256": "71867062b635c6c32e42ea4058a09514aefbe9e9e190be7427b05f73c2f77eef"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/princeton/wndata/AbstractPrincetonFileDictionaryElementFactory.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/princeton/wndata/AbstractPrincetonFileDictionaryElementFactory.java",
+      "sha256": "c7c9c8f56d117bab492350cd8c6cbf3e17b5ece1a125ee3668aaeb179ad4b734"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/princeton/wndata/MutableVerb.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/princeton/wndata/MutableVerb.java",
+      "sha256": "1776f2e295cda535247e6ff8ddf6e0cbbc00a4700d58770c3842dec477f1bfe2"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/princeton/wndata/PrincetonWN16DatabaseDictionaryElementFactory.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/princeton/wndata/PrincetonWN16DatabaseDictionaryElementFactory.java",
+      "sha256": "196b7751a7fd51b6cd8be0645d3e5951d5308be96e646ae7073cb24b6bf58f57"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/princeton/wndata/PrincetonWN16FileDictionaryElementFactory.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/princeton/wndata/PrincetonWN16FileDictionaryElementFactory.java",
+      "sha256": "0173a95b5c12b5801947c5ad64f70c9d1ddb2a5a0cf0402e35bfda310fe6fee7"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/princeton/wndata/PrincetonWN17DatabaseDictionaryElementFactory.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/princeton/wndata/PrincetonWN17DatabaseDictionaryElementFactory.java",
+      "sha256": "867b6586b557440c337e53a1477a5821b3cda8ba36d85d850ca3497c1a04afca"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/princeton/wndata/PrincetonWN17FileDictionaryElementFactory.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/princeton/wndata/PrincetonWN17FileDictionaryElementFactory.java",
+      "sha256": "5f3c6d02f5d80230c4f0a6119742c49179c37c8e384725f1efc01028fbc724fe"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/util/DeepCloneable.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/util/DeepCloneable.java",
+      "sha256": "b23f85e59c23447fc9645782369991c9b0f98986c95a7025d5fad4be4fa02c10"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/util/Resolvable.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/util/Resolvable.java",
+      "sha256": "ff159cf87d782fc8100737d8e32db61b29f1cb5b3c2cc52d2d647d5128b966c2"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/util/ResourceBundleSet.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/util/ResourceBundleSet.java",
+      "sha256": "92e3f974694d2827982822d7c18c1865a0448c05563ae71bafb6cb1f325fe839"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/util/TokenizerParser.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/util/TokenizerParser.java",
+      "sha256": "b11089132809b150599246012acc28b86cb5a48d08b50c6afb8aff29afe04858"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/util/TypeCheckingList.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/util/TypeCheckingList.java",
+      "sha256": "cdc4b66b4da0d5dd8bedaccb5d4c7c8d8f751442a19949f3a4a9b4a20bac2803"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/util/cache/Cache.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/util/cache/Cache.java",
+      "sha256": "19262d7f648d7cbacc7bb1598040287842c7cb162556caf3727995ca20e430fd"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/util/cache/CacheSet.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/util/cache/CacheSet.java",
+      "sha256": "6d84bb0e9e8ec14aa2e819a7bc6246d39d21a9a4967a18d77421815579b53d8f"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/util/cache/LRUCache.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/util/cache/LRUCache.java",
+      "sha256": "02d6edd6c6849ae38077fd3f9f1c7972b408d4aa33bb9cee8204e82412c23a98"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/util/cache/LRUCacheSet.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/util/cache/LRUCacheSet.java",
+      "sha256": "d33a340b42284a40e599c64bb09b0ac03b2f4e8dbfd4910b206eb8ac3926f7bf"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/util/factory/AbstractValueParam.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/util/factory/AbstractValueParam.java",
+      "sha256": "ec5f5714f0edde821b5784915be484c269e1dc9731dc4eb3fac9226ad2ed5f3b"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/util/factory/Createable.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/util/factory/Createable.java",
+      "sha256": "d5b9548055881eb23377e3f6fbe307acf580cf8725515fe40abb189557cf6295"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/util/factory/Element.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/util/factory/Element.java",
+      "sha256": "a852b2a84d72e4bd008b3455ea0369c65c38d0dfc9d2e9577c2672f12558d042"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/util/factory/Installable.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/util/factory/Installable.java",
+      "sha256": "8dfeb2f562964b5f3a18c615cd97d2630a140670c9b18c12efdd5ba1dd8f9e73"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/util/factory/NameValueParam.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/util/factory/NameValueParam.java",
+      "sha256": "f688014cf24dd1ea4e984e552318dfcf3ec221c38bf001f035237398afc073f0"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/util/factory/Param.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/util/factory/Param.java",
+      "sha256": "56ff488a99776f5f68d8461108fb7837c2de77c40d2f20903a9324a8e0abfcaa"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/util/factory/ParamList.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/util/factory/ParamList.java",
+      "sha256": "9092c11e2ba855522f3964b427aef75b6516ca0a5c2273c6f18e6f87350c0329"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/util/factory/ValueParam.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/util/factory/ValueParam.java",
+      "sha256": "da3224e800ae75e0c63b27d23e83fb1174dff949ee300f159d45f6bed0ff5e6a"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/wndata/Adjective.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/wndata/Adjective.java",
+      "sha256": "a1b391196dc6f5d8100887fe9c0c0182db2dde9af19cba6a4d20df4ce641977e"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/wndata/DatabaseDictionaryElementFactory.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/wndata/DatabaseDictionaryElementFactory.java",
+      "sha256": "f4bb5358ecb4ad3a290b8a5ce1a5a7abf8167911fbe6580703049ac69a4e13ba"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/wndata/DictionaryElement.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/wndata/DictionaryElement.java",
+      "sha256": "f143ca06a1350341ec77e825f2d76f7568879bfc5c03a6c04f77bac5bfd330ba"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/wndata/DictionaryElementType.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/wndata/DictionaryElementType.java",
+      "sha256": "8a286848f91a67f5bfc1ab45f14a5fdf478bd11d5c12924f6e22469ec658f33e"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/wndata/Exc.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/wndata/Exc.java",
+      "sha256": "af50af64f910aa3f75e5824dc67c284eb338c5c8370deecbb6e5f1d20488fae4"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/wndata/FileDictionaryElementFactory.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/wndata/FileDictionaryElementFactory.java",
+      "sha256": "6c943f28eb167a2874e3e435af47a330313bdc505d1deecc4bef523426ebf6ef"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/wndata/IndexWord.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/wndata/IndexWord.java",
+      "sha256": "3d7cf98a5facb0b2d982ff3a5318bf90068208ad485c7cd6d785676103214eeb"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/wndata/IndexWordSet.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/wndata/IndexWordSet.java",
+      "sha256": "47de5ff7539d836103d1d9cdef42b49c8991ee8c885b665b16260526502620b4"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/wndata/POS.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/wndata/POS.java",
+      "sha256": "d2f1d8f874f0a6502bd7160a25ac530955f9643c494624e0109edb276dfa45f2"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/wndata/Pointer.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/wndata/Pointer.java",
+      "sha256": "8e65d4e0cfde2f2398dcbe2b5a8dea6a6823c636ee330a0dcd1e962dd16b1d22"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/wndata/PointerTarget.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/wndata/PointerTarget.java",
+      "sha256": "eb4350b8f68fa85d995a59e88a07a5ab5d11093a03b3888cfad9d968a88e5adc"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/wndata/PointerType.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/wndata/PointerType.java",
+      "sha256": "7f7992f3451d19bf1043e11d89069c848481305ac0a898546082bb7b2b39a7af"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/wndata/PointerUtils.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/wndata/PointerUtils.java",
+      "sha256": "025f3bca19c67a16032c3ab3c004ad29ba2c8892efa7158b31b79cc3df00f155"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/wndata/Synset.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/wndata/Synset.java",
+      "sha256": "c7b40eeed3565e1c46adf3ffc83bf0e754ac3e57f75462e3768d81a3296534c3"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/wndata/SynsetProxy.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/wndata/SynsetProxy.java",
+      "sha256": "d4efc39281d1cd97b3c0ed61abf1606c3368ece08095aba5934cadc1ffb09a20"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/wndata/Verb.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/wndata/Verb.java",
+      "sha256": "7cd6ab8aea9e13c21cfb620169c058cad82d986a1f9bdd5e959435255704e8b2"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/wndata/VerbFrame.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/wndata/VerbFrame.java",
+      "sha256": "bf5fe13525282aba98b0e5779daa8e4ffb3d6a03219788abd049fd2a6d8ac89a"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/wndata/Word.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/wndata/Word.java",
+      "sha256": "bbd52a14f535489ac0fecb47400b0571f2bb9eb6b67c4082d4e5f000df247649"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/wndata/list/Node.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/wndata/list/Node.java",
+      "sha256": "971d775e7285bbd56c93cf7d6df7d86ff1bb45a224aad7d398b58ae94c161d09"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/wndata/list/NodePrinter.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/wndata/list/NodePrinter.java",
+      "sha256": "75f5dfe9a91cb47cf9a793c243d3c81080c765af68715cdc27c67e5d1e8639bb"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/wndata/list/PointerTargetNode.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/wndata/list/PointerTargetNode.java",
+      "sha256": "bddd947f58f5de0abeb844f3d3a721cc920cff51293ad07e591d5d365ed4ccc1"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/wndata/list/PointerTargetNodeList.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/wndata/list/PointerTargetNodeList.java",
+      "sha256": "71ff4dcd5e74a8c768fe76eeaee35b6753533847531f5c904a1e40bffcb1ce26"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/wndata/list/PointerTargetTree.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/wndata/list/PointerTargetTree.java",
+      "sha256": "5b569cb694e7534629be98e742176b2cba44a6be1f32cc49e91a431293f921c2"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/wndata/list/PointerTargetTreeNode.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/wndata/list/PointerTargetTreeNode.java",
+      "sha256": "1f46f60a5f4cc8bbec4e3e7d896472e8683b0a9bf05f28dc25fd8ecf5e1fc4ad"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/wndata/list/PointerTargetTreeNodeList.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/wndata/list/PointerTargetTreeNodeList.java",
+      "sha256": "ee1a4b5f01ac1d82bdae475593e6d0f2189d32a9879ff95b69bce73cddb11213"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/wndata/relationship/AsymmetricRelationship.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/wndata/relationship/AsymmetricRelationship.java",
+      "sha256": "1129aa38d37d181f7a2a1e53a9f70b712b7e3f2f77763b102461a9675a8ad39d"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/wndata/relationship/Relationship.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/wndata/relationship/Relationship.java",
+      "sha256": "38776963c42aedf63a03e52840f8450c35691358e32e96eed7b25c4e550a2bc2"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/wndata/relationship/RelationshipFinder.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/wndata/relationship/RelationshipFinder.java",
+      "sha256": "eeeed9bc913b3df6211593c0b83eed2e7d72ab0d0ce246d4aef384277e213773"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/wndata/relationship/RelationshipList.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/wndata/relationship/RelationshipList.java",
+      "sha256": "5ffcb8574e9e8d11e3863cc246983e142bf806ed49c03cf97d6dcb28264770f9"
+    },
+    {
+      "from": "korpis:rita/RiTa/src/rita/wordnet/jwnl/wndata/relationship/SymmetricRelationship.java",
+      "to": "rita/RiTa/src/rita/wordnet/jwnl/wndata/relationship/SymmetricRelationship.java",
+      "sha256": "3516be8a34872306ff7ba9ed1373041db7e5050662051db7f7c8a18f9151eb1e"
+    },
+    {
+      "from": "korpis:server.js",
+      "to": "archive/browser/server.js",
+      "sha256": "a0ce59dfdec09afacf5b166f3c3bc40a6877e23b82a15800d18546594698f272"
+    }
+  ]
+}

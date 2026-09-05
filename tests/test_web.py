@@ -1,0 +1,78 @@
+import json
+import threading
+import tempfile
+from pathlib import Path
+import unittest
+from http.client import HTTPConnection
+from korpis.web import make_server
+from korpis.corpora import Library
+
+
+class StubEngine:
+    library = Library()
+    def generate(self, **kwargs):
+        if kwargs['count'] == 100:
+            raise ValueError('Too many passages.')
+        return {'lines': ['A fixture passage.']}
+
+
+class WebTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.temp = tempfile.TemporaryDirectory()
+        engine = StubEngine()
+        engine.library = Library()
+        # Keep exports in a temporary root while serving real web assets through a symlink.
+        root = Path(cls.temp.name)
+        (root / 'web').symlink_to(engine.library.root / 'web', target_is_directory=True)
+        engine.library.root = root
+        cls.server = make_server(0, engine)
+        cls.thread = threading.Thread(target=cls.server.serve_forever, daemon=True)
+        cls.thread.start()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.server.shutdown()
+        cls.server.server_close()
+        cls.thread.join()
+        cls.temp.cleanup()
+
+    def request(self, method, path, body=None, headers=None):
+        connection = HTTPConnection('127.0.0.1', self.server.server_port)
+        connection.request(method, path, body, headers or {})
+        response = connection.getresponse()
+        payload = response.read()
+        status = response.status
+        connection.close()
+        return status, payload
+
+    def test_web_assets_and_catalog(self):
+        for path in ['/', '/js/app.js', '/js/session.js', '/styles.css', '/favicon.svg']:
+            self.assertEqual(self.request('GET', path)[0], 200)
+        status, body = self.request('GET', '/api/catalog')
+        self.assertEqual(status, 200)
+        self.assertEqual(len(json.loads(body)['recipes']), 24)
+
+    def test_sources_history_and_paths_are_not_public(self):
+        for path in ['/data/texts/kafka.txt', '/archive/po/models.pkl', '/../README.md', '/.git/config', '/haiku']:
+            self.assertEqual(self.request('GET', path)[0], 404)
+
+    def test_generate_and_invalid_requests(self):
+        self.assertEqual(self.request('POST', '/api/generate', '{}')[0], 200)
+        for body in ['{', '[]', '{"count":100}', 'x' * 16385]:
+            self.assertEqual(self.request('POST', '/api/generate', body)[0], 400)
+
+    def test_reject_foreign_origins_and_hosts(self):
+        self.assertEqual(self.request('POST', '/api/generate', '{}', {'Origin': 'https://example.com'})[0], 403)
+        self.assertEqual(self.request('GET', '/api/catalog', headers={'Host': 'example.com'})[0], 403)
+
+    def test_export_preserves_bytes_and_only_exposes_generated_files(self):
+        text = 'A moon\n\nwith its own time 🌙'
+        status, body = self.request('POST', '/api/export', json.dumps({'kind': 'poem', 'text': text}))
+        self.assertEqual(status, 201)
+        path = json.loads(body)['url']
+        status, body = self.request('GET', path)
+        self.assertEqual(status, 200)
+        self.assertEqual(body.decode(), text)
+        self.assertEqual(self.request('POST', '/api/export', '{"kind":"script","text":"x"}')[0], 400)
+        self.assertEqual(self.request('GET', '/api/exports/../../README.md')[0], 404)

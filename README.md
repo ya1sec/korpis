@@ -1,98 +1,74 @@
-![KORPIS](./images/head.jpg)
+# Korpis
 
-<h3 align="center">KORPIS</h3>
-<p align="center">
-  A tool for writing poetry
-</p>
+A local writing desk for making poems from Markov-generated language.
 
-# Contents
+Generate unexpected passages, keep phrases that catch your eye, and arrange them into a poem. Edit every line, split or join blocks, move them, or let chance mix their order. New material never replaces your poem.
 
-- [Summary](#summary)
-- [Community](#community)
-- [Curriculum](#curriculum)
-- [Code of conduct](#code-of-conduct)
-- [Team](#team)
+## Run
 
-# Summary
+Requires Python 3.10+ and [uv](https://docs.astral.sh/uv/). From this repository:
 
-Korpis is a tool for writing poetry. Each icon represents a Markov model trained on different corpora. Clicking an icon will generate a paragraph of text in the style of the writers that the model is trained on. From there, the floor is yours: combine words and phrases to create poems inspired by the results.
+```sh
+uv sync --locked
+uv run korpis serve
+```
 
-The creations are a collaboration between you, an algorithm, and the authors of the original works.
+Open **http://127.0.0.1:3000**. Keep that same address and port when returning to your work. `uv run korpis serve --port 4000` selects another port, which has its own browser storage. The server binds only to your own machine.
 
-| Model |            Corpora             |
-| :---- | :----------------------------: |
-| Θ     |          FULL CORPUS           |
-| ȣ     |            MACBETH             |
-| ȣ     |        FINNEGAN'S WAKE         |
-| ȣ     |         METAMORPHOSIS          |
-| ♅     |       DANTE'S PURGATORY        |
-| ♅     |     FIRST MEN IN THE MOON      |
-| ♅     | TRACTATUS LOGICO-PHILOSOPHICUS |
-| Ϡ     |        LEAVES OF GRASS         |
-| Ϡ     |    MANIFESTO OF SURREALISM     |
-| Ϡ     | TRACTATUS LOGICO-PHILOSOPHICUS |
+Optional aliases: `npm start` launches the same Python app. Node is only needed for the JavaScript tests; the app has no Node runtime dependencies. This is a repository application: keep `data/` and `web/` alongside the editable Python installation.
 
-# Environments
+## Write
 
-## [Browser](#browser)
+1. Choose a source mixture and **Generate**.
+2. Select text within a passage and choose **Keep selection**, or use **+** to keep the whole passage.
+3. Use **Add** on a kept fragment to bring it into the poem. The fragment remains available for reuse.
+4. Rewrite a line directly. **Split** uses the cursor position; **Join** combines a line with the next. Arrow controls move whole blocks. **Mix lines** preserves every block and word.
+5. **Undo / Redo** (also Cmd/Ctrl+Z and Cmd/Ctrl+Shift+Z) covers writing and arrangement during the current session. History starts fresh after reloading.
+6. **Export poem** saves a plain-text copy in `.local/exports/` and shows a download link. **Session → Export session** saves the material, fragments, poem, and generation metadata as a portable JSON file in that same folder, with a download link. Import restores that complete session after confirmation.
 
-![browser](./images/imac.png)
+The app saves after changes to IndexedDB in this browser. It reports **Saved locally** only when the write completes. A failed save leaves the current work on screen and prompts you to export. Browser data can be cleared; exported sessions are your portable backups. Only one writing tab at a time can save on browsers supporting Web Locks. New-session and import actions ask before replacing work.
 
-## [Command Line](#command-line)
+On mobile, use **Material / Poem** to switch surfaces. The same writing tools remain available.
 
-![command line](./images/macbook.png)
+## Generate in the terminal
 
-## [Haiku Mode](#haiku-mode)
+```sh
+uv run korpis recipes
+uv run korpis generate --recipe modernists --count 6
+uv run korpis generate --recipe full --strategy sentence --state-size 2 --seed 42 --json
+```
 
-![haiku](./images/iphone1.png)
+Once installed, the `.venv/bin/korpis` executable also works when invoked by absolute path from another directory. There is no dependency on the old `po` checkout.
 
-# Browser
+## Sources and behavior
 
-![browser](./images/browser.jpg)
+The collection contains 19 recovered sources and 24 recipes. `data/manifest.json` records raw hashes, encoding, source identity where known, and unresolved edition/rights metadata. Original source bytes are preserved. The default **Original lines** setting follows the legacy Python newline approach; **Sentences** uses sentence boundaries. Context size 1–3 controls how many prior words inform the next word.
 
-The primary KORPIS experience takes place in the browser, where users are able to do the following:
+The generator uses weighted Markovify transitions with bounded walks (60 words) and attempts (40 per requested passage), with overlap checks against its inputs. The custom bounded walk changes random sampling relative to the old CLI; matching old seeds is not promised. Generated batches store their actual text, recipe snapshot, engine version, source hashes, and seed. A fragment's Origins describe the source mixture, not exact per-word attribution.
 
-- Generate text from prebuilt models
-- Write poems in the text box provided
-- Switch to haiku mode
-- Save poems to a collection
-- Tweet poems
+The small Frost collection may yield no text under default settings; try another mixture or smaller context. Empty/partial generation is handled without losing work.
 
-# Command Line
+Source editions, translations, and redistribution permissions remain unreviewed. The local HTTP server does not expose the raw collection, archive, or Git files. Review sources before making a public edition of the app.
 
-![Command Line](./images/vim.png)
+## Layout
 
-The command line environment is situated toward more technical users. Those who have a light familiarity with python and are inclined to tinker with the mechanics of KORPIS can run and manipulate the program.
+- `src/korpis/` — source registry, shared generation engine, CLI, local HTTP adapter.
+- `web/` — plain HTML/CSS/JavaScript writing interface and session model.
+- `data/` — source manifest, original text files, and weighted recipes.
+- `.local/models/` — ignored, disposable JSON caches; originals and recipes rebuild them.
+- `archive/po/` — historical Python scripts, distinct text experiments, and both saved model pickles.
+- `archive/writing/` — preserved creative documents, outside the web server.
+- `archive/browser/` — previous browser implementation, dependencies manifest, and instructions. It is a historical reference; exact runnable snapshots are in Git history.
+- `rita/`, `images/`, `fonts/` — retained legacy vendor code and visual assets; unused by the new app.
 
-At the current stage, the best use of this environment involves splitting a terminal window and writing longform pieces in vim. In future iterations, the command line application will allow users to create and save models fed by uploaded text files without needing to write any code.
+Both projects' histories are retained in this repository. Existing uncommitted browser work was checkpointed before refactoring. `docs/migration-map.json` records preserved and deduplicated files. Agent tooling and OS/cache metadata from po are recoverable through the imported history rather than copied into the new runtime.
 
-The libraries used in the python program differ slightly from those used in the javascript web app. This makes for more customizable results and a deeper experience for writing a long piece.
+## Verify
 
-The command line program currently lives in a separate [repo](https://github.com/ya1sec/po)
+```sh
+npm test
+```
 
-# Haiku Mode
+Runs Node's built-in session tests and Python's unittest suite, including loopback HTTP tests. No test framework installation is needed beyond `uv sync`. See [implementation and verification notes](docs/implementation.md), the [original audit](docs/refactor-audit.md), and the [refactor plan](docs/refactor-plan.md).
 
-![Haiku Mode](./images/iphone2.png)
-
-HAIKU MODE is a neverending app that feeds users haikus generated by the Surrealist Manifesto. Each nonrepeating word (hapax) was separated into an array determined by its estimated syllable count. The usage is simple: press + and enjoy.
-
-Visiting KORPIS on a mobile device will serve haiku mode instead of the desktop interface, as the primary usage of this application is designed to be best suited for a device that is conducive to writing and multitasking.
-
-# FUTURE
-
-Korpis is still under construction. The following features will be implemented in a future update:
-
-- Save poems to collections in the browser
-
-- Allow users to adjust the state size and number of sentences generated by each model
-
-- Create and save new models with uploaded text files
-  (both in browser and command line)
-
-- Generate text from input
-
-- Tweet poems from haiku mode
-
-#
-
-[LIVE APP](https://korpis.herokuapp.com/)
+Public hosting, custom source import, recipe editing, multiple poems per session, and a revived haiku mode are follow-up work. The remote po repository has not been archived or deleted.
