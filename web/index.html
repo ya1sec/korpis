@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="paper">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f7f6f2">
+    <meta name="theme-color" content="#c5c5c1">
     <title>Korpis — a writing desk</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/styles.css">
@@ -11,8 +11,9 @@
   <body>
     <a class="skip-link" href="#poem-title">Skip to poem</a>
     <header class="masthead">
-      <a class="wordmark" href="/" aria-label="Korpis writing desk">korpis<span aria-hidden="true">✳</span></a>
-      <p class="byline">Language by chance.<br>Poetry by you.</p>
+      <a class="wordmark" href="/" aria-label="Korpis writing desk"><svg class="brand-glyph" viewBox="0 0 5 7" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 0h1v7H0zM4 0h1v2H4zM3 2h1v1H3zM1 3h2v1H1zM3 4h1v1H3zM4 5h1v2H4z"/></svg>Korpis</a>
+      <p class="byline">Cut-up studies<br>Language / chance / composition</p>
+      <div class="header-actions"><button id="theme-toggle" aria-pressed="false" aria-label="Dark appearance">Dark</button>
       <details class="file-menu">
         <summary>Session</summary>
         <div class="menu-content">
@@ -22,6 +23,7 @@
           <p>Your work stays in this browser. Export a session to keep a portable copy.</p>
         </div>
       </details>
+      </div>
       <input id="session-file" type="file" accept=".json,application/json" hidden>
     </header>
     <main id="workspace" aria-busy="true">
@@ -31,7 +33,7 @@
       </nav>
       <div class="desk">
         <section id="material-panel" class="material panel" aria-labelledby="material-heading">
-          <div class="section-heading"><h1 id="material-heading">01 / Material</h1><span id="batch-count">No batches yet</span></div>
+          <div class="section-heading"><h1 id="material-heading">01 / Source material</h1><span id="batch-count">No batches yet</span></div>
           <div class="generator">
             <label for="recipe">Draw from</label>
             <div class="generate-row"><select id="recipe" disabled><option>Loading sources…</option></select><button id="generate" class="primary" disabled>Generate <span aria-hidden="true">↗</span></button></div>
@@ -45,11 +47,11 @@
             </details>
           </div>
           <div class="selection-bar"><span>Select a phrase to keep it.</span><button id="keep-selection" disabled>Keep selection <span aria-hidden="true">↓</span></button></div>
-          <div id="material" class="passages"><div class="empty-material"><span class="asterisk" aria-hidden="true">✳</span><h2>Begin with a little chance.</h2><p>Generate a page of unexpected language.<br>Keep whatever catches your eye.</p></div></div>
-          <details id="kept" class="kept" open><summary>Kept fragments <span id="kept-count">0</span></summary><div id="fragments"><p class="quiet">A small collection of possibilities.</p></div></details>
+          <div id="material" class="passages"><div class="empty-material"><span class="asterisk" aria-hidden="true">█</span><h2>Awaiting material_</h2><p>Generate a page of unexpected language.<br>Keep whatever catches your eye.</p></div></div>
+          <details id="kept" class="kept" open><summary>Kept fragments <span id="kept-count">0</span></summary><div id="fragments"><p class="quiet">No fragments collected.</p></div></details>
         </section>
         <section id="poem-panel" class="poem panel" aria-labelledby="poem-heading">
-          <div class="section-heading"><h2 id="poem-heading">02 / Poem</h2><span id="save-status" role="status">Opening session…</span></div>
+          <div class="section-heading"><h2 id="poem-heading">02 / Composition</h2><span id="save-status" role="status">Opening session…</span></div>
           <div class="poem-toolbar"><button id="undo" disabled>Undo</button><button id="redo" disabled>Redo</button><button id="mix" disabled>Mix lines</button><button id="export-poem" class="export-poem">Export poem ↗</button></div>
           <label class="sr-only" for="poem-title">Poem title</label><input id="poem-title" type="text" maxlength="300" placeholder="Untitled" autocomplete="off" disabled>
           <div id="blocks"></div>
@@ -59,7 +61,7 @@
         </section>
       </div>
     </main>
-    <footer><span>Cut. Keep. Compose.</span><span id="message" role="status" aria-live="polite"></span><span class="local-note">A local writing instrument</span></footer>
+    <footer><span>KORPIS / CUT-UP STUDIES</span><span id="message" role="status" aria-live="polite"></span><span class="local-note">A local writing instrument</span></footer>
     <dialog id="confirm-dialog"><form method="dialog"><h2 id="dialog-title">Start a new session?</h2><p id="dialog-description">Export this session first if you want to keep it. Your current work will be replaced.</p><div><button value="cancel">Cancel</button><button value="confirm" class="primary">Continue</button></div></form></dialog>
     <script type="module" src="/js/app.js"></script>
   </body>

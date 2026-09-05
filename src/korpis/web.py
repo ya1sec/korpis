@@ -58,6 +58,7 @@ def make_server(port=3000, engine=None):
                     self._send(404, {'error': 'Export not found.'})
                 return
             assets = {'/': 'index.html', '/styles.css': 'styles.css', '/favicon.svg': 'favicon.svg',
+                      '/fonts/departure-mono.woff2': 'fonts/departure-mono.woff2',
                       '/js/app.js': 'js/app.js', '/js/session.js': 'js/session.js', '/js/storage.js': 'js/storage.js'}
             if path not in assets:
                 self._send(404, {'error': 'Not found.'})

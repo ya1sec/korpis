@@ -47,7 +47,7 @@ class WebTests(unittest.TestCase):
         return status, payload
 
     def test_web_assets_and_catalog(self):
-        for path in ['/', '/js/app.js', '/js/session.js', '/styles.css', '/favicon.svg']:
+        for path in ['/', '/js/app.js', '/js/session.js', '/styles.css', '/favicon.svg', '/fonts/departure-mono.woff2']:
             self.assertEqual(self.request('GET', path)[0], 200)
         status, body = self.request('GET', '/api/catalog')
         self.assertEqual(status, 200)

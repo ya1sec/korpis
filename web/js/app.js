@@ -86,9 +86,9 @@ function keepRange(generationId, line, start, end) {
 function renderMaterial() {
   if (!history.session.batches.length) {
     const empty = element('div', 'empty-material');
-    const symbol = element('span', 'asterisk', '✳');
+    const symbol = element('span', 'asterisk', '█');
     symbol.setAttribute('aria-hidden', 'true');
-    empty.append(symbol, element('h2', '', 'Begin with a little chance.'), element('p', '', 'Generate a page of unexpected language. Keep whatever catches your eye.'));
+    empty.append(symbol, element('h2', '', 'Awaiting material_'), element('p', '', 'Generate a page of unexpected language. Keep whatever catches your eye.'));
     $('material').replaceChildren(empty);
     return;
   }
@@ -119,7 +119,7 @@ function renderFragments() {
     }));
     return row;
   }));
-  if (!history.session.fragments.length) $('fragments').append(element('p', 'quiet', 'A small collection of possibilities.'));
+  if (!history.session.fragments.length) $('fragments').append(element('p', 'quiet', 'No fragments collected.'));
 }
 function focusBlock(id, offset = null) {
   const node = [...document.querySelectorAll('.block-text')].find((n) => n.dataset.block === id);
@@ -331,3 +331,19 @@ async function start() {
   } catch { notify('Sources could not load. You can keep writing; reload to reconnect to the generator.'); }
 }
 start();
+
+function applyTheme(theme) {
+  const dark = theme === 'dark';
+  document.documentElement.dataset.theme = dark ? 'dark' : 'paper';
+  $('theme-toggle').textContent = dark ? 'Paper' : 'Dark';
+  $('theme-toggle').setAttribute('aria-pressed', String(dark));
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#1c1917' : '#c5c5c1';
+  requestAnimationFrame(() => document.querySelectorAll('.block-text').forEach(resizeEditor));
+}
+try { applyTheme(localStorage.getItem('korpis-appearance')); } catch { applyTheme('paper'); }
+$('theme-toggle').addEventListener('click', () => {
+  const theme = document.documentElement.dataset.theme === 'dark' ? 'paper' : 'dark';
+  applyTheme(theme);
+  try { localStorage.setItem('korpis-appearance', theme); } catch { /* Appearance still works without persistence. */ }
+});
+document.fonts.ready.then(() => document.querySelectorAll('.block-text').forEach(resizeEditor));
