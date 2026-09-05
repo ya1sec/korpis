@@ -1,0 +1,1031 @@
+{
+  "audited_on": "2026-09-05",
+  "note": "Read-only inventory before consolidation. Hashes reflect working files, not necessarily HEAD. Excludes vendored RiTa and agent tooling; includes creative and unknown text files without classifying their authorship.",
+  "repositories": {
+    "korpis": {
+      "path": "/Users/y1s/Documents/repos/korpis",
+      "head": "7c6d0e29dfb59fe8130499da9afe91b7fc195aa8",
+      "branch": "codex/canonical-refactor",
+      "status": "M package-lock.json\n M public/index.html\n M public/sketch.js\n M public/style.css\n?? AGENTS.md",
+      "files": [
+        {
+          "path": ".gitignore",
+          "bytes": 12,
+          "sha256": "dba27c31aad935787bb275c3e5e4e957708f15386de599eff1db476022cd7e4c"
+        },
+        {
+          "path": "README.md",
+          "bytes": 3488,
+          "sha256": "120346699c62cd4e186edbdf89aa2ddaadc41b037d9e3ed730ecb44efd16fba6"
+        },
+        {
+          "path": "fonts/DOT19-Regular.woff",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "fonts/DOT19-Regular.woff2",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "images/Asset 3.png",
+          "bytes": 25113,
+          "sha256": "df72695ee05bef31fa5a54dacbea2fb8398d1a86467aaf329d60f95acc73e418"
+        },
+        {
+          "path": "images/Asset 3.svg",
+          "bytes": 8302,
+          "sha256": "1afb7017efcf6475a037b278d1dfd845f00249dc5ca9b18c5fc004e54698add1"
+        },
+        {
+          "path": "images/Asset 4.png",
+          "bytes": 24206,
+          "sha256": "f6ebfe735adab713c947ab2d4ce7e0f1445b6d6db34d3bff0cda7bfe1e3c4546"
+        },
+        {
+          "path": "images/Asset 4.svg",
+          "bytes": 8432,
+          "sha256": "0ec0f8d6766188e4b62108e2ed44170f50c2b777c339e04fe890231c4710eeed"
+        },
+        {
+          "path": "images/Screen_Shot_2020-09-21_at_8.13.27_PM.png",
+          "bytes": 1225820,
+          "sha256": "7e8dbed73f85f55b6df4270c040811baed6f6157290d0317083980485fccc72d"
+        },
+        {
+          "path": "images/Screenshot 2020-09-21 190346.jpg",
+          "bytes": 226116,
+          "sha256": "1f086ac03ea5f4771aa931f033a136d8e5b169bc9b1fb1ab5fe1d4bbfcf24f68"
+        },
+        {
+          "path": "images/Screenshot 2020-09-21 200756.jpg",
+          "bytes": 398321,
+          "sha256": "293b52d918d229ed8523064038631357ad78b25062952ae8381f75938fe5b419"
+        },
+        {
+          "path": "images/browser.jpg",
+          "bytes": 225880,
+          "sha256": "9cd52bcd31abbdd834b7c58c9fd5d45d73f1c36e4438362ca90168ad6863d1b6"
+        },
+        {
+          "path": "images/head.jpg",
+          "bytes": 119928,
+          "sha256": "29ecf6e5e785f1c4070ddc45c5ca026b614dcc2e864416d7b1b235ea84f69d41"
+        },
+        {
+          "path": "images/imac.png",
+          "bytes": 5951160,
+          "sha256": "a7da1df5133a03822036286f7a47b06a392c1a3a314bbf4a38cadd6ca9abfe33"
+        },
+        {
+          "path": "images/image0 (1).png",
+          "bytes": 23197,
+          "sha256": "2965c4dd82dda55cdaa2bc67d59e4d15195503c8df2f307b46091800f3d1f3a8"
+        },
+        {
+          "path": "images/image0.png",
+          "bytes": 13187,
+          "sha256": "99f4f366f6b0183539d7e5d06fc3d461c1ea7a4ff3f2dd836117c402fdc94517"
+        },
+        {
+          "path": "images/image1.png",
+          "bytes": 25830,
+          "sha256": "f8a2c5b5e6848582cce8a794644f9499e4806c31621b88799c32b1d805d8457e"
+        },
+        {
+          "path": "images/iphone1.png",
+          "bytes": 736519,
+          "sha256": "33b7031dca4dfab5cd8f8c38bcb8ef428715c0b5e61d230d5030253c570096ed"
+        },
+        {
+          "path": "images/iphone2.png",
+          "bytes": 698682,
+          "sha256": "bbf7d5e692c9b82f08996218a08ae30c2dace826686f3df6e0e6e47d6f4e6b75"
+        },
+        {
+          "path": "images/iphone3.png",
+          "bytes": 745493,
+          "sha256": "37ae9f55fe20f9ca2643951bc1d992b9db69df5472962bc0df81534efd78e422"
+        },
+        {
+          "path": "images/macbook.png",
+          "bytes": 3226525,
+          "sha256": "f2426df8bcb317d065e0e86fbced6c0dff9e4511dfdb469e66d9c9487514ecc6"
+        },
+        {
+          "path": "images/magscan081(1).png",
+          "bytes": 47548321,
+          "sha256": "d97b4c4ecb01f3d53e8ed2131c4a020ac49f3c74314cadc9f1bc27c5884b3bc0"
+        },
+        {
+          "path": "images/magscan084(2).png",
+          "bytes": 71781725,
+          "sha256": "e22261a16f608639f9b0c9324c386f861235b88b1d13507b8d03709801ea7884"
+        },
+        {
+          "path": "images/vim.png",
+          "bytes": 1062881,
+          "sha256": "06d53340102f42c8371dd92509ef93992697a1d57c9add66105c8e0ef5305dac"
+        },
+        {
+          "path": "package-lock.json",
+          "bytes": 22253,
+          "sha256": "aa8275f9b53d0651773ce42de4275c5577afaeed9f78833cb118135e1386c66f"
+        },
+        {
+          "path": "package.json",
+          "bytes": 273,
+          "sha256": "6acbbecb392292fcc61b1bdfc48af8504e557d8c06ff320c41998c74e8e93b53"
+        },
+        {
+          "path": "public/data/blake-poems.txt",
+          "bytes": 38153,
+          "sha256": "840897a66e23a47dd1fd56b864f421b2be0af074dc081244f7995bf26939eee9"
+        },
+        {
+          "path": "public/data/bonbon.txt",
+          "bytes": 813,
+          "sha256": "df29bce3f9000ba65b6dc934b8be2064b285b8d1b485470a10fca721e309f477"
+        },
+        {
+          "path": "public/data/chesterton-thursday.txt",
+          "bytes": 320525,
+          "sha256": "8b431a2a8db84089cd6f83fa66610c3b12c04114609df6e90137c0c58f2c5493"
+        },
+        {
+          "path": "public/data/dante.txt",
+          "bytes": 203642,
+          "sha256": "d08d35b648eabe68fbe5fac8fc7e79fd4a6836385a11d24c6a96c2dad7c29396"
+        },
+        {
+          "path": "public/data/fw.txt",
+          "bytes": 1338916,
+          "sha256": "b19088a1106e0d366c01c2e351c9f41cfde9c00abbb3ad962e1f270e039bf465"
+        },
+        {
+          "path": "public/data/kafka.txt",
+          "bytes": 119196,
+          "sha256": "538f489b6515ae3d6c1bc0bae9c64770e39e405e156a375ad800635140d3da24"
+        },
+        {
+          "path": "public/data/shakespeare-caesar.txt",
+          "bytes": 112310,
+          "sha256": "7c46bd32fc84d9596bcad55b61ec3c1a390239acb190b286422855aafc2774b3"
+        },
+        {
+          "path": "public/data/shakespeare-hamlet.txt",
+          "bytes": 162881,
+          "sha256": "1eceab7027ad7e0cc25c6b6aadcb2e6bb070395cb2085f775ac732d63d5db240"
+        },
+        {
+          "path": "public/data/shakespeare-macbeth.txt",
+          "bytes": 100351,
+          "sha256": "d4a204352cfe5924cbae76f764225d120e9f7617d39cb8c949dedd3f306353ac"
+        },
+        {
+          "path": "public/data/surrealism.txt",
+          "bytes": 81156,
+          "sha256": "1814e3becfe30853615875498c6ee348750b30b018b75a18d68ed13698fbd739"
+        },
+        {
+          "path": "public/data/threenovels.txt",
+          "bytes": 1000864,
+          "sha256": "fd2b4e3bb25940fddd1a85575ed9fd5bb0ff75aa4cfd593e0bfe7aba62bb33b6"
+        },
+        {
+          "path": "public/data/wells.txt",
+          "bytes": 379122,
+          "sha256": "a494edf8c14ab24cd07352ea966083e1decd55a9d85aac35a80b9f6148673976"
+        },
+        {
+          "path": "public/data/whitman-leaves.txt",
+          "bytes": 711215,
+          "sha256": "93ebaf1dccc8f1514b4b1c2f52e64e81829113fc58cff63fb51ada0c72f99c3e"
+        },
+        {
+          "path": "public/data/wittgenstein.txt",
+          "bytes": 108656,
+          "sha256": "2d2762547fbab05ffb753a593583d1bd753960f8421d6cc83a3cb054fff7414a"
+        },
+        {
+          "path": "public/fonts.css",
+          "bytes": 5305,
+          "sha256": "930c727671bb5a5c8585f055a10152b525dac00ab5faf2afc44ca4f9225aeefa"
+        },
+        {
+          "path": "public/fonts/885868c6581f94c36b31e048170fb555.woff",
+          "bytes": 33824,
+          "sha256": "8dfdc298d776db1d042f5071135b4224864ef68c8a0b11707214b3982075c63f"
+        },
+        {
+          "path": "public/fonts/885868c6581f94c36b31e048170fb555.woff2",
+          "bytes": 26280,
+          "sha256": "611042c72258f8eacd914eac7c4425bf9f320c3e09afced67180850c5601a453"
+        },
+        {
+          "path": "public/fonts/CoFoRobert-Light.woff",
+          "bytes": 92748,
+          "sha256": "3cde8070c34eebb1a3e0dde5f78c4299c991280e2f37d270c9693c4f9871b9bf"
+        },
+        {
+          "path": "public/fonts/CoFoRobert-Light.woff2",
+          "bytes": 64404,
+          "sha256": "c9cb2df3dbc12d5ab9b9e5797c8f9587d9672104b904bfa9fd06e6552a64028c"
+        },
+        {
+          "path": "public/fonts/DOT19-Regular.woff",
+          "bytes": 15064,
+          "sha256": "7e79798a053f7f485cc74f460c21df3a1b14f136c05ad2e4bc164526a9c73a9d"
+        },
+        {
+          "path": "public/fonts/DOT19-Regular.woff2",
+          "bytes": 11652,
+          "sha256": "3c6e46bda555984f1d530d40e3cc65d99a787a5a497c35a4cb811ca917e51069"
+        },
+        {
+          "path": "public/fonts/Inferi-Light.woff",
+          "bytes": 66188,
+          "sha256": "6745ec4012a620189562307a1a7b29ad26522d50ce7467b6cd10e4365ed4b011"
+        },
+        {
+          "path": "public/fonts/Inferi-Light.woff2",
+          "bytes": 46756,
+          "sha256": "7761e50d59b492738dca71bae8caf75e85098d8b312710cce1cad64a7a6d13d8"
+        },
+        {
+          "path": "public/fonts/Inferi-LightItalic.woff",
+          "bytes": 71956,
+          "sha256": "88db9d04b3b18757a78339be571d69f419dcf4d9fac96b81deff8fc5e57ddb0d"
+        },
+        {
+          "path": "public/fonts/Inferi-LightItalic.woff2",
+          "bytes": 50588,
+          "sha256": "71514ef0ae4b8ccf33666384162a359444eb9f4dcbdf4d6e7034dee47a8fb63b"
+        },
+        {
+          "path": "public/fonts/JetBrainsMono-Regular.woff",
+          "bytes": 59368,
+          "sha256": "018579ddf1ed49dc710b4012e460bf53b50cb1c57937ad0190e049231158d4f9"
+        },
+        {
+          "path": "public/fonts/JetBrainsMono-Regular.woff2",
+          "bytes": 44688,
+          "sha256": "cb0882127079e5efeb5699b57a0e4f26699ce770592fae63186b52faf237d802"
+        },
+        {
+          "path": "public/fonts/Lars-Bold.woff",
+          "bytes": 42336,
+          "sha256": "f6482c3f83e42e4259aa023e4abf3cc2f3520379f2b8bcad0484adf099fd648a"
+        },
+        {
+          "path": "public/fonts/Lars-Bold.woff2",
+          "bytes": 36296,
+          "sha256": "da43103d7d730ced1a5544c96ee5f8e69b825549968936884da26dc0bd5150e7"
+        },
+        {
+          "path": "public/fonts/Lars-Light.woff",
+          "bytes": 43764,
+          "sha256": "a931643f07493f82553701b4f4b3fec1952a673cc5091088891bb98b750ab92a"
+        },
+        {
+          "path": "public/fonts/Lars-Light.woff2",
+          "bytes": 37280,
+          "sha256": "101e3f6c22871ed6b9195ca1c37fcada93f3abdc0c42cf38e58a5317d2b54711"
+        },
+        {
+          "path": "public/fonts/Maruder-Thin.woff",
+          "bytes": 82040,
+          "sha256": "c21a371891854c8335b5dc51a40123d9b9d371d3ee0f43a271870dad0c423612"
+        },
+        {
+          "path": "public/fonts/Maruder-Thin.woff2",
+          "bytes": 55776,
+          "sha256": "67a91c37a4a89f6d84264f3df9fe100fde536e597dda4eedd55faa273ea4c969"
+        },
+        {
+          "path": "public/fonts/NHaasGroteskDSPro-45Lt.woff",
+          "bytes": 46456,
+          "sha256": "47c9a69663d27f976b9ab49b5fa2eb848634a06f484327606ed7898fbe5f7aec"
+        },
+        {
+          "path": "public/fonts/NHaasGroteskDSPro-45Lt.woff2",
+          "bytes": 34140,
+          "sha256": "71fc9735249190d9ad838d55d2402131b6375df8dff82b2c726e1866fb21c63a"
+        },
+        {
+          "path": "public/fonts/NHaasGroteskDSPro-65Md.woff",
+          "bytes": 32132,
+          "sha256": "f88289927c992ad9f4bc7603c2bd45e9f85c04941bd7f78a1e6b813962dcbcc6"
+        },
+        {
+          "path": "public/fonts/NHaasGroteskDSPro-65Md.woff2",
+          "bytes": 22500,
+          "sha256": "04e81bfa75517620c02bf8a608ea7ea6f08a76c6c7f4d9ec6deb7918b1b3aa03"
+        },
+        {
+          "path": "public/fonts/NHaasGroteskTXPro-65Md.woff",
+          "bytes": 36320,
+          "sha256": "93ca4eca86cd76525ac0621801a0f60bf561ac67a6249d9b81593312a0622fd9"
+        },
+        {
+          "path": "public/fonts/NHaasGroteskTXPro-65Md.woff2",
+          "bytes": 25792,
+          "sha256": "673d5ce03f72def19c5916e5bc0e52454463bc6baa49b0c5b3edf2741564827c"
+        },
+        {
+          "path": "public/fonts/NimbusSanL-Bold.woff",
+          "bytes": 29092,
+          "sha256": "8c1da80e85f3108fb17c677081bebfebcd188bf18d038c9572cec8e5f682db60"
+        },
+        {
+          "path": "public/fonts/NimbusSanL-Bold.woff2",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "public/fonts/NimbusSanL-Regu.woff",
+          "bytes": 29236,
+          "sha256": "7e3c0210370f0bea07e5bb38ec4fbb33aca74c1994462eec87379e923bd400a8"
+        },
+        {
+          "path": "public/fonts/NimbusSanL-Regu.woff2",
+          "bytes": 19952,
+          "sha256": "57005eaab3e0c25236a2c815c2660c5a60931a2f94a9a396cc65b97567fa5256"
+        },
+        {
+          "path": "public/fonts/Oroban-Elegans.woff",
+          "bytes": 39468,
+          "sha256": "dbda50374e206cb7a6a6a41f798970be4328d73f2f01c12e02a2c1654c0e52a9"
+        },
+        {
+          "path": "public/fonts/Oroban-Elegans.woff2",
+          "bytes": 28620,
+          "sha256": "0d191127c7b73c855a961598de16f8615d97284fb5071e944391690f46696ae8"
+        },
+        {
+          "path": "public/fonts/Oroban-ElegansItalic.woff",
+          "bytes": 42940,
+          "sha256": "afdda63644bbfb35e2e916c102c989e7f3e46022c28dd9f936b9809f9eafc7bb"
+        },
+        {
+          "path": "public/fonts/Oroban-ElegansItalic.woff2",
+          "bytes": 31304,
+          "sha256": "69dddf0c9fa58e74602e61893dff2122ad10811a577e3f444903b4215784216e"
+        },
+        {
+          "path": "public/fonts/RadioGrotesk-Bold.woff",
+          "bytes": 21072,
+          "sha256": "35a8512c3814dbd6856395a832471ca7ba9ee0f1b5ad63e0d16bea12030cd77e"
+        },
+        {
+          "path": "public/fonts/RadioGrotesk-Bold.woff2",
+          "bytes": 15536,
+          "sha256": "9ed8151e98494da8d85c606b1bcc840611d551bd02d17ad7887523b6bce051f4"
+        },
+        {
+          "path": "public/fonts/RadioGrotesk-Regular.woff",
+          "bytes": 20772,
+          "sha256": "a33d536cc933f43086d2a2154966575a4ba5c4ed36cf61c24999bc0b0fd104f3"
+        },
+        {
+          "path": "public/fonts/RadioGrotesk-Regular.woff2",
+          "bytes": 15264,
+          "sha256": "ca2a8e522523fb4a0ed85e16b55f41962ce1bed2591be5cdcc5f0d5a8a530628"
+        },
+        {
+          "path": "public/fonts/Serifbabe-Regular.woff",
+          "bytes": 24712,
+          "sha256": "c6c44ceb4a3e325b961d68c39200f08f68e261cad4cc5cc16c6e871d79f4788d"
+        },
+        {
+          "path": "public/fonts/Serifbabe-Regular.woff2",
+          "bytes": 17824,
+          "sha256": "a11a28d3410f8be9aec42abfc0a35f7ee73c6f67c3b0cf8708c31ada69044897"
+        },
+        {
+          "path": "public/fonts/fonts/oroban-hermonthica-webfont.woff",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "public/fonts/fonts/oroban-hermonthicaitalic-webfont.woff",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "public/fonts/oroban-hermonthica-webfont.woff",
+          "bytes": 19620,
+          "sha256": "b249a1d6a98df9c23ab70489b95b8063d400cd03ef808340c4936dc40684fa84"
+        },
+        {
+          "path": "public/fonts/oroban-hermonthica-webfont.woff2",
+          "bytes": 15728,
+          "sha256": "7082120252f05b0ac9b31321f9ff4603568d44a17c66feef9bdd8c46d619faa7"
+        },
+        {
+          "path": "public/fonts/oroban-hermonthicaitalic-webfont.woff",
+          "bytes": 22392,
+          "sha256": "cdf480d4d5ba582626a50916a7c0cbf9d4a5ab890af21b425e86fb89f44cfbaf"
+        },
+        {
+          "path": "public/fonts/oroban-hermonthicaitalic-webfont.woff2",
+          "bytes": 18120,
+          "sha256": "f3087795267b3138e4b01b5c310631a92d3a186bfd17885a174fcce44ed82d25"
+        },
+        {
+          "path": "public/fonts/oroban-masuria-webfont.woff",
+          "bytes": 18452,
+          "sha256": "353beb40a74abd5bec49919cba1af15bed844722c84b8980c5998ac41621a0fa"
+        },
+        {
+          "path": "public/fonts/oroban-masuria-webfont.woff2",
+          "bytes": 14520,
+          "sha256": "1d4d8acc4d81958a70ab96073778ba23bf2fda638b93962cc8f7611564733a54"
+        },
+        {
+          "path": "public/fonts/oroban-masuriaitalic-webfont.woff",
+          "bytes": 21116,
+          "sha256": "80d83b82ce88d7405b8341581787d8b2d5e678de629adfdb4b93afc1dd7c290a"
+        },
+        {
+          "path": "public/fonts/oroban-masuriaitalic-webfont.woff2",
+          "bytes": 16844,
+          "sha256": "c116a757249c2b4c76f25a3b570cac66afdb9088c481983a0dd964c4cec37d2a"
+        },
+        {
+          "path": "public/fonts/soyuzgroteskbold-webfont.woff",
+          "bytes": 19464,
+          "sha256": "1cd36781d66617007fce9cbef820b31780585a4cb9070894744fa012a86424fb"
+        },
+        {
+          "path": "public/fonts/soyuzgroteskbold-webfont.woff2",
+          "bytes": 14812,
+          "sha256": "fca74df83d7e89eb54c97f7412c0755879b105a1cf0a98e9241ca42d4578d614"
+        },
+        {
+          "path": "public/index.html",
+          "bytes": 1000,
+          "sha256": "1c539b64fa2e9d4569b86f2f151cd6af356aeb7170b8bf11bf59dba52411e9f1"
+        },
+        {
+          "path": "public/index2.html",
+          "bytes": 3543,
+          "sha256": "81f94da21cf5fd9fa8d28521be73e5690c919e424f4a63034338e6d24757fed1"
+        },
+        {
+          "path": "public/info.svg",
+          "bytes": 1506,
+          "sha256": "3dbdf155b9b0630828f236d5d7a558dfdf77779c52c162741ad796567f716ff6"
+        },
+        {
+          "path": "public/libraries/p5.dom.js",
+          "bytes": 67370,
+          "sha256": "1e10d555afee68ec34a67452325dd147e226345ae0f79901f04fc4a1a5b27305"
+        },
+        {
+          "path": "public/libraries/p5.js",
+          "bytes": 3593000,
+          "sha256": "669afec9fea09644ffb501a889207f6bddb07a6a04b3df9a964ce66cba175562"
+        },
+        {
+          "path": "public/libraries/rita-full.js",
+          "bytes": 1603768,
+          "sha256": "2e3512f6f81bf76f279b68c0027b9b37d491338bdf698ff8ea593b387f960eca"
+        },
+        {
+          "path": "public/libraries/rita.js",
+          "bytes": 186504,
+          "sha256": "7bcc9d62162cb908887062da18122743c7c0193a4948e5c7f8019511c725290e"
+        },
+        {
+          "path": "public/logo.svg",
+          "bytes": 876,
+          "sha256": "0d0ca74bb8ca83983109e0397b0c3fd38a9bdd1736e65960691ada2e92ade135"
+        },
+        {
+          "path": "public/script2.js",
+          "bytes": 15559,
+          "sha256": "3be24f2d79ce92a8229cc4aef289f4e33f39592d7656f7ad538de2e97408efe7"
+        },
+        {
+          "path": "public/sketch.js",
+          "bytes": 7037,
+          "sha256": "8f940218985d343cc820dfc2981fcce516e327d00f55d614472fc75223482aba"
+        },
+        {
+          "path": "public/style.css",
+          "bytes": 2167,
+          "sha256": "bcfe1c7b3bb7c0a47566cfb7c3241bc1066e8a1116d0eee07a048dce3c051698"
+        },
+        {
+          "path": "public/style2.css",
+          "bytes": 5339,
+          "sha256": "4f1ce737b9d0fe02a35817719e3398d2c345783567edcb65b2228d87cfc0b273"
+        },
+        {
+          "path": "server.js",
+          "bytes": 699,
+          "sha256": "a0ce59dfdec09afacf5b166f3c3bc40a6877e23b82a15800d18546594698f272"
+        }
+      ]
+    },
+    "po": {
+      "path": "/Users/y1s/Documents/repos/po",
+      "head": "018202f40b22dd71081538665fb6b17096bec911",
+      "branch": "v2",
+      "status": "",
+      "files": [
+        {
+          "path": "CLAUDE.md",
+          "bytes": 4166,
+          "sha256": "3bd3ceb3dc525db3531fb69acba8ad3d8c36e6c83ee7acff517c1796f9e16eb5"
+        },
+        {
+          "path": "choices.py",
+          "bytes": 215,
+          "sha256": "38576cf269d118e7f1f67c5c06f3139b9b4db7d56c1adab1d76aabe2ef453cda"
+        },
+        {
+          "path": "choices.txt",
+          "bytes": 209,
+          "sha256": "ee11e0f17714ca12b1c82a63f1608126229f37370ba4d771f4c16e72637109d4"
+        },
+        {
+          "path": "corpusmaker.py",
+          "bytes": 8231,
+          "sha256": "0601dfb16afe519659de52f848ab5fba856f892beac649965aeb6fd7c3847962"
+        },
+        {
+          "path": "k2.py",
+          "bytes": 2654,
+          "sha256": "43c7028c2d199850329e55cedd6535ba432f0acf0bc443947f5cf9e8cf053ee6"
+        },
+        {
+          "path": "k3.py",
+          "bytes": 11170,
+          "sha256": "a52bcf843025816d2bf8198dac491d4d20c7cac42f89a0d35cd96203f6c47aad"
+        },
+        {
+          "path": "kf.py",
+          "bytes": 526,
+          "sha256": "9a8bf6ba473116337b5da9beac369823663292ddf02a6e8b69e2d785266de561"
+        },
+        {
+          "path": "kjson.py",
+          "bytes": 2324,
+          "sha256": "de8afa601635c0b762f91ab121519cb4fb85db84d4b78293d87ce56b8cdb3f3f"
+        },
+        {
+          "path": "korpis.py",
+          "bytes": 8231,
+          "sha256": "0601dfb16afe519659de52f848ab5fba856f892beac649965aeb6fd7c3847962"
+        },
+        {
+          "path": "kv.py",
+          "bytes": 2207,
+          "sha256": "458292856255882d89ecfa58e92f066c6b618d4f302bfd72f09e8b3f5e4e04d6"
+        },
+        {
+          "path": "models.pkl",
+          "bytes": 77071923,
+          "sha256": "bcad0c683863b6012190ac0aedf3d3172066c272b7c6ff72c43a60cc2cf3af58"
+        },
+        {
+          "path": "models.py",
+          "bytes": 1086,
+          "sha256": "2641f2ec33a26a42bca7b7fb35d039b155bdc3452b13cad8c02d0a15eacdc210"
+        },
+        {
+          "path": "mods.pkl",
+          "bytes": 77072086,
+          "sha256": "1735e54d8c88d8de8073421a0913f9d4ec3947f63ac2a130d1dc945c8c1ae1a2"
+        },
+        {
+          "path": "po.py",
+          "bytes": 3797,
+          "sha256": "5f9dcb099a4534a4d85bf7de3827d6bf80f2fc31b7a4697c8e8d2aab46e11dc6"
+        },
+        {
+          "path": "potkaaym.md",
+          "bytes": 10511,
+          "sha256": "9c2e96bf95489f04925788b2efb07861e30fd794a6d381ca2aac524bf13565c4"
+        },
+        {
+          "path": "pyproject.toml",
+          "bytes": 229,
+          "sha256": "eaa8397d06d8d78779e1fe211389a020fc7b37d39354876be85677c91f71519d"
+        },
+        {
+          "path": "repickle.py",
+          "bytes": 250,
+          "sha256": "e1f50794fb1d1d3c8a6279b1d61a05ac31201d71b9ce8693e5d61c627f0fc4ef"
+        },
+        {
+          "path": "shmarkov.py",
+          "bytes": 3074,
+          "sha256": "43483a2f7788b556ae0c00746d014668455dffc9d33e9e09c5412a4147f500aa"
+        },
+        {
+          "path": "t.txt",
+          "bytes": 3,
+          "sha256": "508de6d05fb75d0351e8ce0aa3b4b4e8bb046c99af8b3631f36e7bd3742f3a44"
+        },
+        {
+          "path": "txt/00.txt",
+          "bytes": 819871,
+          "sha256": "5424635c74d9a77742a586cc003321a8bcf74a45225943c6f9edec14a6af2f73"
+        },
+        {
+          "path": "txt/1.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "txt/13221.txt",
+          "bytes": 1639742,
+          "sha256": "f15e5a3f1fdac2025e0cd1d21d1f754dfebbf27ab1b93c748d0d3a0aa9c615ae"
+        },
+        {
+          "path": "txt/2.txt",
+          "bytes": 819871,
+          "sha256": "5424635c74d9a77742a586cc003321a8bcf74a45225943c6f9edec14a6af2f73"
+        },
+        {
+          "path": "txt/4324.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "txt/5.txt",
+          "bytes": 3,
+          "sha256": "508de6d05fb75d0351e8ce0aa3b4b4e8bb046c99af8b3631f36e7bd3742f3a44"
+        },
+        {
+          "path": "txt/7.txt",
+          "bytes": 819871,
+          "sha256": "5424635c74d9a77742a586cc003321a8bcf74a45225943c6f9edec14a6af2f73"
+        },
+        {
+          "path": "txt/901.txt",
+          "bytes": 3,
+          "sha256": "508de6d05fb75d0351e8ce0aa3b4b4e8bb046c99af8b3631f36e7bd3742f3a44"
+        },
+        {
+          "path": "txt/anothertest.txt",
+          "bytes": 819871,
+          "sha256": "ed25d12281bd1b4be0196fd4203847259ccdffe05d184a53207a29962017ca58"
+        },
+        {
+          "path": "txt/b.txt",
+          "bytes": 819871,
+          "sha256": "5424635c74d9a77742a586cc003321a8bcf74a45225943c6f9edec14a6af2f73"
+        },
+        {
+          "path": "txt/blake-poems.txt",
+          "bytes": 38153,
+          "sha256": "840897a66e23a47dd1fd56b864f421b2be0af074dc081244f7995bf26939eee9"
+        },
+        {
+          "path": "txt/bob.txt",
+          "bytes": 819871,
+          "sha256": "5424635c74d9a77742a586cc003321a8bcf74a45225943c6f9edec14a6af2f73"
+        },
+        {
+          "path": "txt/bonbon.txt",
+          "bytes": 813,
+          "sha256": "df29bce3f9000ba65b6dc934b8be2064b285b8d1b485470a10fca721e309f477"
+        },
+        {
+          "path": "txt/c.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "txt/california.txt",
+          "bytes": 175596,
+          "sha256": "a71d473b58b7398979f7b5f48973464328746f4bf190917d6ed4967136dd9d0b"
+        },
+        {
+          "path": "txt/chesterton-thursday.txt",
+          "bytes": 320525,
+          "sha256": "8b431a2a8db84089cd6f83fa66610c3b12c04114609df6e90137c0c58f2c5493"
+        },
+        {
+          "path": "txt/dante-wells-wittgenstein.txt",
+          "bytes": 691420,
+          "sha256": "5c14b1b729e8bac50d88fbccc6d5d1825728695195b3183fb8627da93ec86f96"
+        },
+        {
+          "path": "txt/dante.txt",
+          "bytes": 203642,
+          "sha256": "d08d35b648eabe68fbe5fac8fc7e79fd4a6836385a11d24c6a96c2dad7c29396"
+        },
+        {
+          "path": "txt/decline.txt",
+          "bytes": 304393,
+          "sha256": "834f8d50a2ed346871433f5b900d2f472962dcf22834dd882804eb43a6dd6b1e"
+        },
+        {
+          "path": "txt/dubliners.txt",
+          "bytes": 1520632,
+          "sha256": "c0d1e0573656fe5e43bb81de63065be69f99dee1849029c1d2d3d22b15e101e2"
+        },
+        {
+          "path": "txt/e.txt",
+          "bytes": 819871,
+          "sha256": "5424635c74d9a77742a586cc003321a8bcf74a45225943c6f9edec14a6af2f73"
+        },
+        {
+          "path": "txt/edinburgh.txt",
+          "bytes": 124262,
+          "sha256": "4f2c3cbd7e83f0a322449442511168d14088eebe8c445a1985a10c425df5c569"
+        },
+        {
+          "path": "txt/fail.txt",
+          "bytes": 52893,
+          "sha256": "ec3ed23101cdbc8778a8075332ee791714397c04482e40cc6c4c7033c5e238af"
+        },
+        {
+          "path": "txt/frost.txt",
+          "bytes": 733,
+          "sha256": "baf4f4d7a0af279787024810549397ff006d7026e99a5c413a15abd3ef8bc88a"
+        },
+        {
+          "path": "txt/fw.txt",
+          "bytes": 1338916,
+          "sha256": "b19088a1106e0d366c01c2e351c9f41cfde9c00abbb3ad962e1f270e039bf465"
+        },
+        {
+          "path": "txt/genesis.txt",
+          "bytes": 4119,
+          "sha256": "b5641552047a330ae6d21442dfffa1b3df8dd33ea7b69088e1cb98cd445afdb6"
+        },
+        {
+          "path": "txt/hello.txt",
+          "bytes": 819871,
+          "sha256": "5424635c74d9a77742a586cc003321a8bcf74a45225943c6f9edec14a6af2f73"
+        },
+        {
+          "path": "txt/honor.txt",
+          "bytes": 819871,
+          "sha256": "5424635c74d9a77742a586cc003321a8bcf74a45225943c6f9edec14a6af2f73"
+        },
+        {
+          "path": "txt/impressi.swp",
+          "bytes": 20480,
+          "sha256": "03dad6de63df6e8c687c513fe54ffe9f7452b79df5616064f01d0ef26573b5f2"
+        },
+        {
+          "path": "txt/impression of an hour",
+          "bytes": 9887,
+          "sha256": "9c29a0a4b63d463d901437aa41b8c9254813229aefb78199cfb5ae6ce61d8afb"
+        },
+        {
+          "path": "txt/kafka.txt",
+          "bytes": 119196,
+          "sha256": "538f489b6515ae3d6c1bc0bae9c64770e39e405e156a375ad800635140d3da24"
+        },
+        {
+          "path": "txt/listfile.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "txt/lo.txt",
+          "bytes": 3,
+          "sha256": "508de6d05fb75d0351e8ce0aa3b4b4e8bb046c99af8b3631f36e7bd3742f3a44"
+        },
+        {
+          "path": "txt/lol.txt",
+          "bytes": 3,
+          "sha256": "508de6d05fb75d0351e8ce0aa3b4b4e8bb046c99af8b3631f36e7bd3742f3a44"
+        },
+        {
+          "path": "txt/lot.txt",
+          "bytes": 819871,
+          "sha256": "5424635c74d9a77742a586cc003321a8bcf74a45225943c6f9edec14a6af2f73"
+        },
+        {
+          "path": "txt/parasite.txt",
+          "bytes": 95018,
+          "sha256": "72e31b5444f670dac9e3c732aaa8d080ebd67258dd28e193d3b787f050bcd3c2"
+        },
+        {
+          "path": "txt/poems",
+          "bytes": 14768,
+          "sha256": "6e23b54270794a61d2c0cbeffa14190b3a218bc347532525b3d1ccde4e607f0d"
+        },
+        {
+          "path": "txt/poets.txt",
+          "bytes": 1398263,
+          "sha256": "7a0f835f21977892e6eb2ac01bd7d24d646795649678b8d088106e7a768c5b54"
+        },
+        {
+          "path": "txt/sea_rose.txt",
+          "bytes": 357,
+          "sha256": "72340c616ea61e765596f23476ea70c2775c5a60be32f02e0edf47d1b6aec8cd"
+        },
+        {
+          "path": "txt/shakespeare-caesar.txt",
+          "bytes": 112310,
+          "sha256": "7c46bd32fc84d9596bcad55b61ec3c1a390239acb190b286422855aafc2774b3"
+        },
+        {
+          "path": "txt/shakespeare-hamlet.txt",
+          "bytes": 162881,
+          "sha256": "1eceab7027ad7e0cc25c6b6aadcb2e6bb070395cb2085f775ac732d63d5db240"
+        },
+        {
+          "path": "txt/shakespeare-macbeth.txt",
+          "bytes": 100351,
+          "sha256": "d4a204352cfe5924cbae76f764225d120e9f7617d39cb8c949dedd3f306353ac"
+        },
+        {
+          "path": "txt/shakey.txt",
+          "bytes": 375542,
+          "sha256": "df8364d85f5f80adba315a406d967324195ae34ca8444853b81dbfef78681050"
+        },
+        {
+          "path": "txt/test.txt",
+          "bytes": 3,
+          "sha256": "508de6d05fb75d0351e8ce0aa3b4b4e8bb046c99af8b3631f36e7bd3742f3a44"
+        },
+        {
+          "path": "txt/threenovels.txt",
+          "bytes": 1000864,
+          "sha256": "fd2b4e3bb25940fddd1a85575ed9fd5bb0ff75aa4cfd593e0bfe7aba62bb33b6"
+        },
+        {
+          "path": "txt/tim.txt",
+          "bytes": 3,
+          "sha256": "508de6d05fb75d0351e8ce0aa3b4b4e8bb046c99af8b3631f36e7bd3742f3a44"
+        },
+        {
+          "path": "txt/to9.txt",
+          "bytes": 3,
+          "sha256": "508de6d05fb75d0351e8ce0aa3b4b4e8bb046c99af8b3631f36e7bd3742f3a44"
+        },
+        {
+          "path": "txt/tom.txt",
+          "bytes": 819871,
+          "sha256": "5424635c74d9a77742a586cc003321a8bcf74a45225943c6f9edec14a6af2f73"
+        },
+        {
+          "path": "txt/too.txt",
+          "bytes": 819871,
+          "sha256": "5424635c74d9a77742a586cc003321a8bcf74a45225943c6f9edec14a6af2f73"
+        },
+        {
+          "path": "txt/toy.txt",
+          "bytes": 3,
+          "sha256": "508de6d05fb75d0351e8ce0aa3b4b4e8bb046c99af8b3631f36e7bd3742f3a44"
+        },
+        {
+          "path": "txt/ty.txt",
+          "bytes": 1458112,
+          "sha256": "7b01973d0fa5b42834f8a80c37ecac1bec8680adbfa31c2d8e33f79d973534d5"
+        },
+        {
+          "path": "txt/unknown.txt",
+          "bytes": 4500383,
+          "sha256": "e1e4fc218a72a7342dcb69bc100edceeef1659e219aec93c220eb56907b237b6"
+        },
+        {
+          "path": "txt/unknown_shakespeare_witt.txt",
+          "bytes": 4709390,
+          "sha256": "aa72987fdc734566f9220291d303363b774344835fa765ac84890912288ccde0"
+        },
+        {
+          "path": "txt/wells.txt",
+          "bytes": 379122,
+          "sha256": "a494edf8c14ab24cd07352ea966083e1decd55a9d85aac35a80b9f6148673976"
+        },
+        {
+          "path": "txt/whitman-leaves.txt",
+          "bytes": 711215,
+          "sha256": "93ebaf1dccc8f1514b4b1c2f52e64e81829113fc58cff63fb51ada0c72f99c3e"
+        },
+        {
+          "path": "txt/will.txt",
+          "bytes": 350132,
+          "sha256": "aeaf9cdcdbef02a0aa779f58481964bce60d234548c0330f6a21490b927c8984"
+        },
+        {
+          "path": "txt/wits.txt",
+          "bytes": 819871,
+          "sha256": "5424635c74d9a77742a586cc003321a8bcf74a45225943c6f9edec14a6af2f73"
+        },
+        {
+          "path": "txt/wits2.txt",
+          "bytes": 232918,
+          "sha256": "f26eec510fd92e88bb7b12f13bb5b4301f5f104d6fae981ef3efd44097e132b1"
+        },
+        {
+          "path": "txt/wittgenstein.txt",
+          "bytes": 108656,
+          "sha256": "2d2762547fbab05ffb753a593583d1bd753960f8421d6cc83a3cb054fff7414a"
+        },
+        {
+          "path": "txtcombine.py",
+          "bytes": 513,
+          "sha256": "de68a846dfd2487a5c43dd70f56964a15db05f756372b36c3f3590df7302176c"
+        },
+        {
+          "path": "unused.py",
+          "bytes": 4055,
+          "sha256": "f08d40651b73ccf1d0b7649846124fb0ea8addb43ae688de2b9833e7919cb9ac"
+        },
+        {
+          "path": "uv.lock",
+          "bytes": 15593,
+          "sha256": "531988e99150d580d25c192b02605b9d259bac512bdef8f45d5f39708fe856a7"
+        }
+      ]
+    }
+  },
+  "exact_corpus_matches": [
+    {
+      "korpis": "public/data/blake-poems.txt",
+      "po": [
+        "txt/blake-poems.txt"
+      ]
+    },
+    {
+      "korpis": "public/data/bonbon.txt",
+      "po": [
+        "txt/bonbon.txt"
+      ]
+    },
+    {
+      "korpis": "public/data/chesterton-thursday.txt",
+      "po": [
+        "txt/chesterton-thursday.txt"
+      ]
+    },
+    {
+      "korpis": "public/data/dante.txt",
+      "po": [
+        "txt/dante.txt"
+      ]
+    },
+    {
+      "korpis": "public/data/fw.txt",
+      "po": [
+        "txt/fw.txt"
+      ]
+    },
+    {
+      "korpis": "public/data/kafka.txt",
+      "po": [
+        "txt/kafka.txt"
+      ]
+    },
+    {
+      "korpis": "public/data/shakespeare-caesar.txt",
+      "po": [
+        "txt/shakespeare-caesar.txt"
+      ]
+    },
+    {
+      "korpis": "public/data/shakespeare-hamlet.txt",
+      "po": [
+        "txt/shakespeare-hamlet.txt"
+      ]
+    },
+    {
+      "korpis": "public/data/shakespeare-macbeth.txt",
+      "po": [
+        "txt/shakespeare-macbeth.txt"
+      ]
+    },
+    {
+      "korpis": "public/data/surrealism.txt",
+      "po": []
+    },
+    {
+      "korpis": "public/data/threenovels.txt",
+      "po": [
+        "txt/threenovels.txt"
+      ]
+    },
+    {
+      "korpis": "public/data/wells.txt",
+      "po": [
+        "txt/wells.txt"
+      ]
+    },
+    {
+      "korpis": "public/data/whitman-leaves.txt",
+      "po": [
+        "txt/whitman-leaves.txt"
+      ]
+    },
+    {
+      "korpis": "public/data/wittgenstein.txt",
+      "po": [
+        "txt/wittgenstein.txt"
+      ]
+    }
+  ]
+}

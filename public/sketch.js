@@ -1,244 +1,234 @@
-// var input;
-// ȱ ȣ ☧ ⱷ ♅  Θ ɠ фȴ Ϡ Ϙ
-var button;
-var lines,
-  markov,
-  larkov,
-  tarkov,
-  sarkov,
-  macbeth,
-  finnegan,
-  whitman,
-  chesterton,
-  kafka,
-  wittgenstein,
-  dante,
-  wells,
-  beckett,
-  x = 160,
-  y = 240;
+const CORPORA = [
+  { id: "macbeth", label: "MACBETH", path: "./data/shakespeare-macbeth.txt" },
+  { id: "hamlet", label: "HAMLET", path: "./data/shakespeare-hamlet.txt" },
+  { id: "caesar", label: "JULIUS CAESAR", path: "./data/shakespeare-caesar.txt" },
+  { id: "finnegan", label: "FINNEGANS WAKE", path: "./data/fw.txt" },
+  { id: "whitman", label: "LEAVES OF GRASS", path: "./data/whitman-leaves.txt" },
+  { id: "wittgenstein", label: "TRACTATUS", path: "./data/wittgenstein.txt" },
+  { id: "dante", label: "PURGATORIO", path: "./data/dante.txt" },
+  { id: "wells", label: "FIRST MEN IN THE MOON", path: "./data/wells.txt" },
+  { id: "beckett", label: "THREE NOVELS", path: "./data/threenovels.txt" },
+  { id: "chesterton", label: "CHESTERTON", path: "./data/chesterton-thursday.txt" },
+  { id: "kafka", label: "METAMORPHOSIS", path: "./data/kafka.txt" },
+  { id: "blake", label: "BLAKE", path: "./data/blake-poems.txt" },
+  { id: "surrealism", label: "SURREALIST MANIFESTO", path: "./data/surrealism.txt" },
+  { id: "bonbon", label: "BONBON", path: "./data/bonbon.txt" }
+];
 
-var res = document.getElementsByClassName("output");
-res.contentEditable = true;
+const TARGET_LINES = 18;
+const MIN_CHUNK_WORDS = 6;
+const MAX_CHUNK_WORDS = 18;
+const REARRANGE_MIN = 3;
+const REARRANGE_MAX = 11;
 
-function preload() {
-  macbeth = loadStrings("./data/shakespeare-macbeth.txt");
-  finnegan = loadStrings("./data/fw.txt");
-  whitman = loadStrings("./data/whitman-leaves.txt");
-  chesterton = loadStrings("./data/chesterton-thursday.txt");
-  kafka = loadStrings("./data/kafka.txt");
-  wittgenstein = loadStrings("./data/wittgenstein.txt");
-  dante = loadStrings("./data/dante.txt");
-  wells = loadStrings("./data/wells.txt");
-  beckett = loadStrings("./data/threenovels.txt");
-  surrealism = loadStrings("./data/surrealism.txt");
+const poemEl = document.getElementById("poem");
+const statusEl = document.getElementById("copyStatus");
+const generateBtn = document.getElementById("generateBtn");
+const rearrangeBtn = document.getElementById("rearrangeBtn");
+
+let corpusData = [];
+let currentFragments = [];
+let copyTimeout;
+
+setButtonState(true, true, "Loading …", "Loading …");
+
+loadCorpora()
+  .then(() => {
+    setButtonState(false, true, "Fill Page", "Rearrange");
+  })
+  .catch((err) => {
+    console.error(err);
+    setPlaceholder("FAILED TO LOAD CORPORA. REFRESH TO TRY AGAIN.");
+  });
+
+generateBtn.addEventListener("click", () => {
+  if (!corpusData.length) return;
+  currentFragments = buildFullPage();
+  renderPoem();
+  setButtonState(false, false, "Fill Page", "Rearrange");
+});
+
+rearrangeBtn.addEventListener("click", () => {
+  if (!currentFragments.length) return;
+  currentFragments = rearrangeFragments(currentFragments);
+  renderPoem();
+});
+
+poemEl.addEventListener("click", () => {
+  if (!currentFragments.length) return;
+  copyPoem();
+});
+
+function setButtonState(generateDisabled, rearrangeDisabled, genLabel, rearrangeLabel) {
+  generateBtn.disabled = generateDisabled;
+  rearrangeBtn.disabled = rearrangeDisabled;
+  if (genLabel) generateBtn.textContent = genLabel;
+  if (rearrangeLabel) rearrangeBtn.textContent = rearrangeLabel;
 }
 
-function setup() {
-  noCanvas();
-  // input = createInput("It was a dark and stormy night.");
-  // button = createA("#", "Θ").addClass(
-  //   "gen f3 no-underline white bg-animate hover-pink inline-flex items-center pa3 bb--dashed  ml4"
-  // );
-  // button2 = createA("#", "ȣ").addClass(
-  //   "gen f3 no-underline white bg-animate hover-green inline-flex items-center pa3 bb--dashed  ml4"
-  // );
-  // button3 = createA("#", "♅").addClass(
-  //   "gen f3 no-underline white bg-animate hover-yellow inline-flex items-center pa3 bb--dashed ml4"
-  // );
-  // button4 = createA("#", "Ϡ").addClass(
-  //   "gen f3 no-underline white bg-animate hover-red inline-flex items-center pa3 bb--dashed ml4 mr4"
-  // );
-
-  // button = createA("#", "Θ").addClass(
-  //   "f3 db no-underline bg-animate white link hover-pink"
-  // );
-  // button2 = createA("#", "ȣ").addClass(
-  //   "f3 db no-underline bg-animate white link hover-green"
-  // );
-  // button3 = createA("#", "♅").addClass(
-  //   "f3 db no-underline bg-animate white link hover-yellow"
-  // );
-  // button4 = createA("#", "Ϡ").addClass(
-  //   "f3 db no-underline bg-animate white link hover-red"
-  // );
-  // button.parent("sidebar-logos");
-  // button2.parent("sidebar-logos");
-  // button3.parent("sidebar-logos");
-  // button4.parent("sidebar-logos");
-  // // button = select("#button");
-  // // input.changed(generateComboOne);
-  // button.mousePressed(generateComboOne);
-  // button2.mousePressed(generateComboTwo);
-  // button3.mousePressed(generateComboThree);
-  // button4.mousePressed(generateComboFour);
-  // input.size(300);
+async function loadCorpora() {
+  const loaders = CORPORA.map(async (corpus) => {
+    const response = await fetch(corpus.path);
+    if (!response.ok) {
+      throw new Error(`Failed to load ${corpus.path}`);
+    }
+    const text = (await response.text()).replace(/\r/g, " ");
+    const words = text.split(/\s+/).filter(Boolean);
+    corpusData.push({ ...corpus, words });
+  });
+  await Promise.all(loaders);
 }
 
-function generateComboOne() {
-  // var s = input.value();
-  // var rs = new RiString(s);
-  // var words = rs.words();
-  // console.log(words);
-  markov = new RiMarkov(3);
-  // larkov = new RiMarkov(2);
-  markov.loadText(macbeth.join(" "));
-  markov.loadText(finnegan.join(" "));
-  markov.loadText(whitman.join(" "));
-  markov.loadText(kafka.join(" "));
-  markov.loadText(wittgenstein.join(" "));
-  markov.loadText(dante.join(" "));
-  markov.loadText(wells.join(" "));
-  markov.loadText(beckett.join(" "));
-  markov.loadText(chesterton.join(" "));
-  markov.loadText(surrealism.join(" "));
-  var output = markov.generateSentences(10);
-  console.log(output);
-  var l = createP("Θ ").addClass(
-    "output bg-animate hover-bg-pink hover-black f3"
+function buildFullPage() {
+  const fragments = [];
+  corpusData.forEach((corpus) => {
+    const fragment = createFragmentFromCorpus(corpus);
+    if (fragment.tokens.length) {
+      fragments.push(fragment);
+    }
+  });
+
+  while (fragments.length < TARGET_LINES) {
+    const randomCorpus = corpusData[Math.floor(Math.random() * corpusData.length)];
+    const fragment = createFragmentFromCorpus(randomCorpus);
+    if (fragment.tokens.length) {
+      fragments.push(fragment);
+    }
+  }
+
+  return fragments.slice(0, TARGET_LINES);
+}
+
+function createFragmentFromCorpus(corpus) {
+  const maxChunk = Math.min(MAX_CHUNK_WORDS, corpus.words.length);
+  const minChunk = Math.min(MIN_CHUNK_WORDS, maxChunk || MIN_CHUNK_WORDS);
+  const chunkLength = randomInt(minChunk, maxChunk || minChunk);
+  const maxStart = Math.max(0, corpus.words.length - chunkLength);
+  const startIndex = randomInt(0, maxStart || 0);
+  const slice = corpus.words.slice(startIndex, startIndex + chunkLength);
+  const tokens = slice.map((word) => ({
+    value: tidyWord(word),
+    sourceId: corpus.id,
+    sourceLabel: corpus.label
+  }));
+  return { tokens };
+}
+
+function rearrangeFragments(fragments) {
+  const pool = fragments.flatMap((fragment) =>
+    fragment.tokens.map((token) => ({ ...token }))
   );
-  for (i = 0; i < output.length; i++) {
-    var p = createP(output[i]).addClass(
-      "bg-animate hover-black generated-text inferi"
-    );
-    p.attribute("contenteditable", true);
-    l.parent("container-div");
-    p.parent(l);
-    var objDiv = document.getElementById("container-div");
-    objDiv.scrollTop = objDiv.scrollHeight;
+  shuffle(pool);
+
+  const rearranged = [];
+  let index = 0;
+  while (index < pool.length && rearranged.length < TARGET_LINES) {
+    const chunkLength = randomInt(REARRANGE_MIN, REARRANGE_MAX);
+    const chunk = pool.slice(index, index + chunkLength);
+    if (chunk.length) {
+      rearranged.push({ tokens: chunk });
+    }
+    index += chunkLength;
+  }
+
+  if (!rearranged.length) {
+    return fragments;
+  }
+
+  return rearranged;
+}
+
+function renderPoem() {
+  if (!currentFragments.length) {
+    setPlaceholder('PRESS "FILL PAGE" TO GENERATE.');
+    return;
+  }
+
+  const html = currentFragments
+    .map((fragment) => {
+      const text = fragment.tokens.map((token) => token.value).join(" ");
+      const sources = formatSources(fragment.tokens);
+      return `
+        <div class="poem-line">
+          <div class="source-tag">${escapeHtml(sources)}</div>
+          <div class="line-text">${escapeHtml(text)}</div>
+        </div>
+      `;
+    })
+    .join("\n");
+
+  poemEl.innerHTML = html;
+}
+
+async function copyPoem() {
+  const text = currentFragments
+    .map((fragment) => fragment.tokens.map((token) => token.value).join(" "))
+    .join("\n");
+
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      fallbackCopy(text);
+    }
+    flashStatus("POEM COPIED");
+  } catch (err) {
+    console.error(err);
+    flashStatus("COPY FAILED");
   }
 }
 
-function generateComboTwo() {
-  // var s = input.value();
-  // var rs = new RiString(s);
-  // var words = rs.words();
-  // console.log(words);
-  larkov = new RiMarkov(3);
-  // larkov = new RiMarkov(2);
-  larkov.loadText(macbeth.join(" "));
-  larkov.loadText(finnegan.join(" "));
-  larkov.loadText(kafka.join(" "));
-  larkov.loadText(beckett.join(" "));
-  var output = larkov.generateSentences(10);
-  var l = createP("ȣ ").addClass(
-    "output bg-animate hover-bg-green hover-black f3 "
-  );
-  for (i = 0; i < output.length; i++) {
-    var p = createP(output[i]).addClass(
-      "bg-animate hover-black generated-text inferi"
-    );
-    p.attribute("contenteditable", true);
-    l.parent("container-div");
-    p.parent(l);
+function fallbackCopy(text) {
+  const textarea = document.createElement("textarea");
+  textarea.value = text;
+  textarea.style.position = "fixed";
+  textarea.style.opacity = "0";
+  document.body.appendChild(textarea);
+  textarea.select();
+  document.execCommand("copy");
+  document.body.removeChild(textarea);
+}
+
+function flashStatus(message) {
+  statusEl.textContent = message;
+  statusEl.classList.add("visible");
+  clearTimeout(copyTimeout);
+  copyTimeout = setTimeout(() => {
+    statusEl.classList.remove("visible");
+  }, 1500);
+}
+
+function formatSources(tokens) {
+  const unique = Array.from(new Set(tokens.map((token) => token.sourceLabel)));
+  return unique.join(" / ");
+}
+
+function tidyWord(word) {
+  return word.replace(/\s+/g, " ").trim();
+}
+
+function randomInt(min, max) {
+  const low = Math.ceil(min);
+  const high = Math.floor(max);
+  return Math.floor(Math.random() * (high - low + 1)) + low;
+}
+
+function shuffle(array) {
+  for (let i = array.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
   }
-  // NOTE delete button
-  // var deleteBtn = createA("#", "x").addClass(
-  //   "f6 db no-underline bg-animate red link hover-red"
-  // );
-  // deleteBtn.parent(p);
-  // button = createButton("?").addClass("gen");
-  // button.mousePressed(generateComboOne);
 }
 
-function generateComboThree() {
-  // var s = input.value();
-  // var rs = new RiString(s);
-  // var words = rs.words();
-  // console.log(words);
-  tarkov = new RiMarkov(3);
-  // larkov = new RiMarkov(2);
-  tarkov.loadText(wittgenstein.join(" "));
-  tarkov.loadText(dante.join(" "));
-  tarkov.loadText(wells.join(" "));
-  var output = tarkov.generateSentences(10);
-  var l = createP("♅ ").addClass(
-    "output bg-animate hover-bg-yellow hover-black f3 "
-  );
-  for (i = 0; i < output.length; i++) {
-    var p = createP(output[i]).addClass(
-      "bg-animate hover-black generated-text inferi"
-    );
-    p.attribute("contenteditable", true);
-    l.parent("container-div");
-    p.parent(l);
-  }
-  // button = createButton("?").addClass("gen");
-  // button.mousePressed(generateComboOne);
+function escapeHtml(str) {
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
-function generateComboFour() {
-  // var s = input.value();
-  // var rs = new RiString(s);
-  // var words = rs.words();
-  // console.log(words);
-  sarkov = new RiMarkov(3);
-  // larkov = new RiMarkov(2);
-  sarkov.loadText(surrealism.join(" "));
-  sarkov.loadText(whitman.join(" "));
-  sarkov.loadText(wittgenstein.join(" "));
-  var output = sarkov.generateSentences(10);
-  var l = createP("Ϡ ").addClass(
-    "output bg-animate hover-bg-red hover-black f3 "
-  );
-  for (i = 0; i < output.length; i++) {
-    var p = createP(output[i]).addClass(
-      "bg-animate hover-black generated-text inferi"
-    );
-    p.attribute("contenteditable", true);
-    l.parent("container-div");
-    p.parent(l);
-  }
-  // button = createButton("?").addClass("gen");
-  // button.mousePressed(generateComboOne);
-}
-
-// var lines,
-//   markov,
-//   macbeth,
-//   finnegan,
-//   x = 160,
-//   y = 240;
-
-// function preload() {
-//   macbeth = loadStrings("data/shakespeare-macbeth.txt");
-//   finnegan = loadStrings("data/fw.txt");
-// }
-
-// function setup() {
-//   createCanvas(500, 500);
-//   textFont("times", 16);
-//   textAlign(LEFT);
-
-//   lines = ["click to (re)generate!"];
-
-//   // create a markov model w' n=4
-//   markov = new RiMarkov(4);
-
-//   // load text into the model
-//   markov.loadText(macbeth.join(" "));
-//   markov.loadText(finnegan.join(" "));
-
-//   drawText();
-// }
-
-// function drawText() {
-//   background(250);
-//   text(lines.join(" "), x, y, 400, 400);
-// }
-
-// function mouseClicked() {
-//   x = y = 50;
-//   lines = markov.generateSentences(10);
-//   drawText();
-// }
-
-function showInfo() {
-  $(".info-div").removeClass("hide");
-  // $(".output").addClass("hide");
-}
-
-function hideInfo() {
-  $(".info-div").addClass("hide");
-  // $(".output").removeClass("hide");
+function setPlaceholder(text) {
+  poemEl.innerHTML = `<div class="placeholder">${escapeHtml(text)}</div>`;
 }
