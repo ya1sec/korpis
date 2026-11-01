@@ -47,7 +47,7 @@ class WebTests(unittest.TestCase):
         return status, payload
 
     def test_web_assets_and_catalog(self):
-        for path in ['/', '/js/app.js', '/js/session.js', '/styles.css', '/favicon.svg', '/fonts/departure-mono.woff2']:
+        for path in ['/', '/js/app.js', '/js/session.js', '/js/colors.js', '/styles.css', '/favicon.svg', '/fonts/departure-mono.woff2']:
             self.assertEqual(self.request('GET', path)[0], 200)
         status, body = self.request('GET', '/api/catalog')
         self.assertEqual(status, 200)
@@ -76,3 +76,19 @@ class WebTests(unittest.TestCase):
         self.assertEqual(body.decode(), text)
         self.assertEqual(self.request('POST', '/api/export', '{"kind":"script","text":"x"}')[0], 400)
         self.assertEqual(self.request('GET', '/api/exports/../../README.md')[0], 404)
+
+    def test_spatial_session_export_preserves_layout(self):
+        session = {'version': 2, 'blocks': [{'text': 'a word', 'x': 123.25, 'y': 456.5, 'tone': 11}]}
+        text = json.dumps(session)
+        status, body = self.request('POST', '/api/export', json.dumps({'kind': 'session', 'text': text}))
+        self.assertEqual(status, 201)
+        self.assertEqual(self.request('GET', json.loads(body)['url'])[1].decode(), text)
+
+    def test_phrase_api_is_bounded_and_local_only(self):
+        status, body = self.request('POST', '/api/matches', json.dumps({'text': 'three small words'}))
+        self.assertEqual(status, 200)
+        self.assertEqual(json.loads(body)['matches'], [])
+        for value in [None, 'x' * 2001, 'word ' * 121]:
+            self.assertEqual(self.request('POST', '/api/matches', json.dumps({'text': value}))[0], 400)
+        self.assertEqual(self.request('POST', '/api/matches', '{}', {'Origin': 'https://example.com'})[0], 403)
+        self.assertEqual(self.request('GET', '/api/matches')[0], 404)

@@ -2,17 +2,20 @@
 import json
 import mimetypes
 import re
+import sqlite3
 import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit
 
 from .generation import Engine
+from .phrases import PhraseIndex
 
 MAX_BODY = 16_384
 
 
 def make_server(port=3000, engine=None):
     engine = engine or Engine()
+    phrases = PhraseIndex(engine.library)
     web_root = engine.library.root / 'web'
     export_root = engine.library.root / '.local' / 'exports'
 
@@ -59,7 +62,7 @@ def make_server(port=3000, engine=None):
                 return
             assets = {'/': 'index.html', '/styles.css': 'styles.css', '/favicon.svg': 'favicon.svg',
                       '/fonts/departure-mono.woff2': 'fonts/departure-mono.woff2',
-                      '/js/app.js': 'js/app.js', '/js/session.js': 'js/session.js', '/js/storage.js': 'js/storage.js'}
+                      '/js/colors.js': 'js/colors.js', '/js/app.js': 'js/app.js', '/js/session.js': 'js/session.js', '/js/storage.js': 'js/storage.js'}
             if path not in assets:
                 self._send(404, {'error': 'Not found.'})
                 return
@@ -69,7 +72,7 @@ def make_server(port=3000, engine=None):
         def do_POST(self):
             if not self._local():
                 return
-            if self.path not in ('/api/generate', '/api/export'):
+            if self.path not in ('/api/generate', '/api/export', '/api/matches'):
                 self._send(404, {'error': 'Not found.'})
                 return
             try:
@@ -80,13 +83,16 @@ def make_server(port=3000, engine=None):
                 body = json.loads(self.rfile.read(size))
                 if not isinstance(body, dict):
                     raise ValueError('Expected an object.')
+                if self.path == '/api/matches':
+                    self._send(200, phrases.lookup(body.get('text')))
+                    return
                 if self.path == '/api/export':
                     kind, text = body.get('kind'), body.get('text')
                     if kind not in ('poem', 'session') or not isinstance(text, str) or len(text.encode()) > 8_000_000:
                         raise ValueError('Invalid export.')
                     if kind == 'session':
                         parsed = json.loads(text)
-                        if not isinstance(parsed, dict) or parsed.get('version') != 1:
+                        if not isinstance(parsed, dict) or parsed.get('version') not in (1, 2):
                             raise ValueError('Invalid session export.')
                     extension = 'txt' if kind == 'poem' else 'json'
                     filename = f'{uuid.uuid4().hex}.{extension}'
@@ -97,6 +103,11 @@ def make_server(port=3000, engine=None):
                 result = engine.generate(recipe_id=body.get('recipe', 'modernists'), count=body.get('count', 6),
                                          strategy=body.get('strategy', 'newline'), state_size=body.get('stateSize', 2),
                                          seed=body.get('seed'))
+                if body.get('matchPhrases') is True:
+                    try:
+                        result['phraseMatches'] = [phrases.lookup(line) for line in result['lines']]
+                    except (OSError, ValueError, sqlite3.DatabaseError):
+                        result['matchMessage'] = 'Phrase matching is unavailable; generated material is still here.'
                 self._send(200, result)
             except (ValueError, KeyError, TypeError, UnicodeError) as error:
                 self._send(400, {'error': str(error)})

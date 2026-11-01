@@ -49,7 +49,8 @@ class Engine:
             parts = [cls(text, state_size=state_size) for text in texts]
             if any(not part.chain.model for part in parts):
                 raise ValueError('This source has too little usable text for these settings.')
-            model = markovify.combine(parts, [source['weight'] for source in recipe['sources']])
+            weights = self._weights(parts, recipe)
+            model = markovify.combine(parts, weights)
             try:
                 self.cache_dir.mkdir(parents=True, exist_ok=True)
                 temp = path.with_suffix(f'.{uuid.uuid4().hex}.tmp')
@@ -62,6 +63,17 @@ class Engine:
         while len(self.memory) > 3:
             self.memory.popitem(last=False)
         return model, signature
+
+    @staticmethod
+    def _weights(parts, recipe):
+        weights = [source['weight'] for source in recipe['sources']]
+        if recipe.get('balancing') == 'equal-transition-mass-v1':
+            masses = [sum(sum(options.values()) for options in part.chain.model.values()) for part in parts]
+            # Normalize total transition counts, not original text or parsed lines.
+            # The common scale keeps values numerically comfortable without changing ratios.
+            scale = sum(masses) / len(masses)
+            return [weight * scale / mass for weight, mass in zip(weights, masses)]
+        return weights
 
     @staticmethod
     def _walk(model, rng, max_words):

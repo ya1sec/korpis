@@ -34,6 +34,16 @@ class EngineTests(unittest.TestCase):
         self.assertEqual(random.getstate(), state)
         self.assertEqual(len(list((self.root / '.local/models').glob('*.json'))), 1)
 
+    def test_balanced_model_seed_and_json_cache_are_deterministic(self):
+        recipe = self.engine.library.recipes['poem']
+        recipe['balancing'] = 'equal-transition-mass-v1'
+        first = self.engine.generate('poem', count=3, seed=41)
+        second_engine = Engine(self.engine.library)
+        second = second_engine.generate('poem', count=3, seed=41)
+        self.assertEqual(first['lines'], second['lines'])
+        self.assertEqual(first['signature'], second['signature'])
+        self.assertEqual(first['signature']['recipe']['balancing'], 'equal-transition-mass-v1')
+
     def test_failure_is_bounded_and_returns_partial_result(self):
         with patch.object(self.engine, '_walk', return_value=None) as walk:
             result = self.engine.generate('poem', count=2)
@@ -67,6 +77,22 @@ class EngineTests(unittest.TestCase):
             p.write_text('broken')
         result = Engine(Library(self.root)).generate('poem', count=1)
         self.assertTrue(result['lines'])
+
+    def test_full_recipe_includes_every_source_and_balances_transition_mass(self):
+        library = Library()
+        full = library.recipes['full']
+        self.assertEqual({s['id'] for s in full['sources']}, set(library.corpora))
+        self.assertEqual(len(full['sources']), 19)
+        self.assertEqual(full['balancing'], 'equal-transition-mass-v1')
+        class Part:
+            def __init__(self, count):
+                self.chain = type('Chain', (), {'model': {('start',): {'end': count}}})()
+        parts = [Part(10), Part(10000)]
+        balanced = {'sources': [{'weight': 1}, {'weight': 1}], 'balancing': full['balancing']}
+        weights = Engine._weights(parts, balanced)
+        self.assertAlmostEqual(weights[0] * 10, weights[1] * 10000)
+        self.assertEqual(Engine._weights(parts, {'sources': [{'weight': 2}, {'weight': 3}]}), [2, 3])
+        self.assertEqual(library.recipes['modernists']['sources'], [{'id': 'kafka', 'weight': 1}, {'id': 'macbeth', 'weight': 1.5}, {'id': 'beckett', 'weight': 1}])
 
     def test_walk_cannot_loop_forever(self):
         class Cyclic:

@@ -6,24 +6,28 @@
       "name": "Full corpus",
       "sources": [
         {
-          "id": "kafka",
-          "weight": 1.5
+          "id": "macbeth",
+          "weight": 1
+        },
+        {
+          "id": "hamlet",
+          "weight": 1
+        },
+        {
+          "id": "caesar",
+          "weight": 1
         },
         {
           "id": "joyce",
           "weight": 1
         },
         {
-          "id": "macbeth",
+          "id": "whitman",
           "weight": 1
         },
         {
-          "id": "beckett",
-          "weight": 1.5
-        },
-        {
           "id": "wittgenstein",
-          "weight": 1.5
+          "weight": 1
         },
         {
           "id": "dante",
@@ -32,11 +36,56 @@
         {
           "id": "wells",
           "weight": 1
+        },
+        {
+          "id": "beckett",
+          "weight": 1
+        },
+        {
+          "id": "chesterton",
+          "weight": 1
+        },
+        {
+          "id": "kafka",
+          "weight": 1
+        },
+        {
+          "id": "blake",
+          "weight": 1
+        },
+        {
+          "id": "surrealism",
+          "weight": 1
+        },
+        {
+          "id": "bonbon",
+          "weight": 1
+        },
+        {
+          "id": "frost",
+          "weight": 1
+        },
+        {
+          "id": "wits2",
+          "weight": 1
+        },
+        {
+          "id": "parasite",
+          "weight": 1
+        },
+        {
+          "id": "california",
+          "weight": 1
+        },
+        {
+          "id": "fail",
+          "weight": 1
         }
       ],
       "strategy": "newline",
       "stateSize": 2,
-      "origin": "Recovered historical recipe; see refactor-audit.md"
+      "origin": "All registered sources; equal total transition mass per source, independent of text length.",
+      "balancing": "equal-transition-mass-v1"
     },
     {
       "id": "modernists",

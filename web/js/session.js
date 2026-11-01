@@ -10,13 +10,17 @@ export function validateSession(value) {
   const text = (s, limit = 20000) => typeof s === 'string' && s.length <= limit;
   const id = (s) => text(s, 100) && s.length > 0;
   const unique = (rows) => new Set(rows.map((row) => row.id)).size === rows.length;
-  if (!value || value.version !== 1 || !id(value.id) || !text(value.title, 300) || !text(value.updatedAt, 100)) fail();
+  if (!value || ![1, 2].includes(value.version) || !id(value.id) || !text(value.title, 300) || !text(value.updatedAt, 100)) fail();
   if (!['batches', 'fragments', 'blocks'].every((key) => Array.isArray(value[key]) && value[key].length <= 2000)) fail();
   if (new TextEncoder().encode(JSON.stringify(value)).length > MAX_SESSION_BYTES || ![value.batches, value.fragments, value.blocks].every(unique)) fail();
   const generations = new Map();
   for (const batch of value.batches) {
     if (!batch || !id(batch.id) || !batch.recipe || !text(batch.recipe.name, 300) || !Array.isArray(batch.lines) || batch.lines.length > 12 || !batch.lines.every((line) => text(line))) fail();
     if (!Array.isArray(batch.recipe.sources) || batch.recipe.sources.length > 50 || !batch.recipe.sources.every((s) => s && id(s.id) && Number.isFinite(s.weight) && s.weight > 0)) fail();
+    if (batch.phraseMatches !== undefined) {
+      if (!Array.isArray(batch.phraseMatches) || batch.phraseMatches.length !== batch.lines.length) fail();
+      batch.phraseMatches.forEach((report, index) => validateMatchReport(report, batch.lines[index]));
+    }
     generations.set(batch.id, batch);
   }
   const fragments = new Set();
@@ -30,6 +34,11 @@ export function validateSession(value) {
   }
   for (const block of value.blocks) {
     if (!block || !id(block.id) || !text(block.text) || !Array.isArray(block.ancestry) || block.ancestry.length > 2000 || !block.ancestry.every((x) => fragments.has(x))) fail();
+  }
+  if (value.version === 2) {
+    for (const block of value.blocks) {
+      if (!Number.isFinite(block.x) || !Number.isFinite(block.y) || block.x < 0 || block.x > 700 || block.y < 0 || block.y > 100_000_000 || !Number.isInteger(block.tone) || block.tone < 0 || block.tone > 11) fail();
+    }
   }
   return clone(value);
 }
@@ -91,5 +100,58 @@ export function mixBlocks(session, rng = Math.random) {
 }
 export function poemText(session) {
   const title = session.title.trim();
-  return (title ? title + '\n\n' : '') + session.blocks.map((b) => b.text).join('\n');
+  return (title ? title + '\n\n' : '') + (session.version === 2 ? spatialText(session.blocks) : session.blocks.map((b) => b.text).join('\n'));
+}
+
+// A fixed coordinate system makes layouts portable across viewport sizes.
+// Legacy blocks stay intact: migration never tokenizes or rewrites user text.
+export function spatialSession(value) {
+  const session = validateSession(value);
+  if (session.version === 2) return session;
+  session.version = 2;
+  let y = 48;
+  for (const block of session.blocks) {
+    Object.assign(block, { x: 40, y, tone: 0 });
+    y += 40 + Math.ceil(block.text.length / 45) * 30;
+  }
+  return validateSession(session);
+}
+export function words(text) {
+  return [...text.matchAll(/\S+/gu)].map((match) => ({ text: match[0], start: match.index, end: match.index + match[0].length }));
+}
+export function placeWord(session, source, x, y, tone = 0) {
+  const fragment = keep(session, source.generationId, source.line, source.start, source.end);
+  if (!fragment) return;
+  const block = { id: newId(), text: fragment.text, ancestry: [fragment.id], x, y, tone };
+  session.blocks.push(block);
+  return block.id;
+}
+
+function spatialText(blocks) {
+  const rows = [];
+  for (const block of blocks.slice().sort((a, b) => a.y - b.y || a.x - b.x)) {
+    let row = rows.at(-1);
+    if (!row || Math.abs(row.y - block.y) > 12) { row = { y: block.y, blocks: [] }; rows.push(row); }
+    row.blocks.push(block);
+  }
+  return rows.map((row) => row.blocks.sort((a, b) => a.x - b.x).map((b) => b.text).join(' ')).join('\n');
+}
+
+export function moveCutouts(session, ids, dx, dy) {
+  const selected = session.blocks.filter((b) => ids.has(b.id));
+  if (!selected.length) return;
+  const x = Math.max(-Math.min(...selected.map((b) => b.x)), Math.min(700 - Math.max(...selected.map((b) => b.x)), dx));
+  const y = Math.max(-Math.min(...selected.map((b) => b.y)), Math.min(100_000_000 - Math.max(...selected.map((b) => b.y)), dy));
+  for (const block of selected) { block.x += x; block.y += y; }
+}
+
+export function validateMatchReport(report, text) {
+  const fail = () => { throw new Error('Invalid phrase-match metadata.'); };
+  const string = (value, max) => typeof value === 'string' && value.length <= max;
+  const offset = (value, max) => Number.isInteger(value) && value >= 0 && value <= max;
+  if (!report || report.version !== 1 || report.text !== text || report.policy !== 'ordered-words-nfkc-casefold-v1' || report.offsetUnit !== 'utf16' || !/^[a-f0-9]{64}$/.test(report.collectionKey) || report.minimumWords !== 4 || !string(report.text, 4000) || !Array.isArray(report.matches) || report.matches.length > 60 || typeof report.limited !== 'boolean') fail();
+  for (const match of report.matches) {
+    if (!match || !string(match.sourceId, 100) || !string(match.title, 300) || (match.author !== null && !string(match.author, 300)) || !/^[a-f0-9]{64}$/.test(match.sourceHash) || !/^[a-f0-9]{64}$/.test(match.decodedHash) || !['exact', 'normalized'].includes(match.kind) || !Number.isInteger(match.wordCount) || match.wordCount < 4 || match.wordCount > 120 || !offset(match.start, text.length) || !offset(match.end, text.length) || match.end <= match.start || !offset(match.sourceStart, 100_000_000) || !offset(match.sourceEnd, 100_000_000) || match.sourceEnd <= match.sourceStart || !string(match.excerpt, 5000) || !offset(match.highlightStart, match.excerpt.length) || !offset(match.highlightEnd, match.excerpt.length) || match.highlightEnd <= match.highlightStart) fail();
+  }
+  return report;
 }

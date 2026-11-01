@@ -19,16 +19,29 @@ Optional aliases: `npm start` launches the same Python app. Node is only needed 
 
 ## Write
 
-1. Choose a source mixture and **Generate**.
-2. Select text within a passage and choose **Keep selection**, or use **+** to keep the whole passage.
-3. Use **Add** on a kept fragment to bring it into the poem. The fragment remains available for reuse.
-4. Rewrite a line directly. **Split** uses the cursor position; **Join** combines a line with the next. Arrow controls move whole blocks. **Mix lines** preserves every block and word.
-5. **Undo / Redo** (also Cmd/Ctrl+Z and Cmd/Ctrl+Shift+Z) covers writing and arrangement during the current session. History starts fresh after reloading.
-6. **Export poem** saves a plain-text copy in `.local/exports/` and shows a download link. **Session → Export session** saves the material, fragments, poem, and generation metadata as a portable JSON file in that same folder, with a download link. Import restores that complete session after confirmation.
+1. Open **korpis / material** to choose a source mixture and generate passages. The panel closes when new material arrives.
+2. Drag any source word to the poem canvas. This copies the word; the source stays reusable. Click a word and then the canvas (or press Enter) as an alternative to dragging.
+3. Drag a rectangle from empty canvas space to select several words, then drag any selected word to copy or move the whole group. Relative positions are preserved. Shift-click or Shift-Space adds individual words to a selection. On touch screens, first choose **Select an area** in either panel; it returns to normal dragging after that selection.
+4. Open **poem / tools** to title the poem, write a cutout, edit a selected word, change its ink, or remove a selection. Arrow keys move selected words; Shift moves further. Double-click a cutout or use its faint pen icon to type directly in place. Enter commits, Shift+Enter adds a line, Escape cancels, and clicking away commits. The nearby X removes a word or selected group; removal is undoable. Enter also edits the focused cutout.
+5. **Undo / Redo** (also Cmd/Ctrl+Z and Cmd/Ctrl+Shift+Z) covers writing, group copies, and arrangement during the current session. History starts fresh after reloading.
+6. The small punctuation tray stays available on the poem canvas. Drag a mark to copy it, or click a mark and then the canvas (Enter places it without dragging). Placed punctuation moves and edits like other cutouts and has no invented source ancestry.
+7. **Export text** saves a plain-text reading of the spatial arrangement in `.local/exports/`. **Export session** in the material panel preserves exact placement, material, ancestry, and ink choices as portable JSON. Import restores that session after confirmation.
+
+Version 2 sessions add spatial coordinates and ink choices to poem blocks. Version 1 sessions migrate in memory with each original block intact, preserving its text, IDs, and ancestry. Opening a legacy session alone does not overwrite it; the next successful edit saves the migrated layout. Previously kept fragments remain available in the material panel. Text export approximates reading order; session export preserves the full layout.
 
 The app saves after changes to IndexedDB in this browser. It reports **Saved locally** only when the write completes. A failed save leaves the current work on screen and prompts you to export. Browser data can be cleared; exported sessions are your portable backups. Only one writing tab at a time can save on browsers supporting Web Locks. New-session and import actions ask before replacing work.
 
-On mobile, use **Material / Poem** to switch surfaces. The same writing tools remain available.
+On mobile, the two canvases stack vertically and scroll independently. Both tool panels start collapsed. The cutout palette computes sRGB contrast and adjusts foreground colors to meet at least 4.5:1 while keeping the colored paper backgrounds.
+
+## Optional phrase matching
+
+Enable **Show phrase matches** in the material panel for subtle “also appears in…” links beneath passages. Inspect opens bounded excerpts from matching originals with the phrase highlighted. A magnifying-glass action checks the current text of a poem cutout or selection. Editing a cutout never reuses an old match as a claim about its new wording.
+
+Matches require at least four consecutive word tokens, with longer spans preferred and distinct matching sources retained. Normalized lookup folds Unicode compatibility forms, case, and curly apostrophes, and ignores punctuation/spacing between tokens; it does not reorder words or stem them. “Exact” compares characters within the marked span against decoded source text after the library's existing CRLF/CR-to-LF normalization. Source and query offsets use UTF-16 code units; source offsets refer to this decoded text, not raw file bytes. Results include raw and decoded source hashes. These are shared-text observations, not causal attribution.
+
+The local SQLite index is disposable and ignored under `.local/phrases/`, keyed by source hashes, encodings, and matching policy. Queries are bounded to 2,000 Unicode characters / 120 words, 256 candidates per source, and 60 displayed matches. Indexing is limited to two million tokens, and excerpts include at most 140 context characters on each side. Limited searches say so. Raw sources and archives are not served. New batches generated with matching enabled save their match snapshots; older batches are checked on demand, and inspection rechecks the current text. Matching starts off and its preference stays in this browser.
+
+**Full corpus** now includes all 19 registered sources. It normalizes each source model's total transition mass before combination, with equal nominal source weights, so a larger file does not dominate solely because it contains more transitions. This does not promise equal word-by-word output shares. The balancing policy is recorded in the recipe/signature and cache key; other recipes retain their previous weights. Raw source bytes and preprocessing are unchanged.
 
 ## Generate in the terminal
 
@@ -44,7 +57,7 @@ Once installed, the `.venv/bin/korpis` executable also works when invoked by abs
 
 The collection contains 19 recovered sources and 24 recipes. `data/manifest.json` records raw hashes, encoding, source identity where known, and unresolved edition/rights metadata. Original source bytes are preserved. The default **Original lines** setting follows the legacy Python newline approach; **Sentences** uses sentence boundaries. Context size 1–3 controls how many prior words inform the next word.
 
-The generator uses weighted Markovify transitions with bounded walks (60 words) and attempts (40 per requested passage), with overlap checks against its inputs. The custom bounded walk changes random sampling relative to the old CLI; matching old seeds is not promised. Generated batches store their actual text, recipe snapshot, engine version, source hashes, and seed. A fragment's Origins describe the source mixture, not exact per-word attribution.
+The generator uses weighted Markovify transitions with bounded walks (60 words) and attempts (40 per requested passage), with overlap checks against its inputs. The custom bounded walk changes random sampling relative to the old CLI; matching old seeds is not promised. Generated batches store their actual text, recipe snapshot, engine version, source hashes, and seed. Fragment ancestry records the source mixture, not exact per-word attribution.
 
 The small Frost collection may yield no text under default settings; try another mixture or smaller context. Empty/partial generation is handled without losing work.
 
