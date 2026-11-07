@@ -485,7 +485,7 @@ $('color-word').addEventListener('click', () => change((s) => { for (const b of 
 
 $('generate').addEventListener('click', async () => {
   if (busy || !ready) return;
-  busy = true; $('generate').disabled = true; $('generate').textContent = 'Drawing…';
+  busy = true; $('generate').setAttribute('aria-busy', 'true'); $('generate').disabled = true; $('generate').textContent = 'Drawing…';
   notify('Drawing from your sources…');
   const sessionId = history.session.id;
   const epoch = sessionEpoch;
@@ -499,7 +499,7 @@ $('generate').addEventListener('click', async () => {
     if (batch.lines.length) change((s) => { s.batches.push(batch); });
     notify(batch.matchMessage || batch.message || 'Fresh material. Drag a word onto the sheet, or click one to place it.');
   } catch (error) { notify(error.message || 'Could not reach the generator. Your poem is unchanged.'); }
-  finally { busy = false; $('generate').disabled = false; $('generate').textContent = 'Generate'; }
+  finally { busy = false; $('generate').removeAttribute('aria-busy'); $('generate').disabled = false; $('generate').textContent = 'Generate'; }
 });
 $('recipe').addEventListener('change', renderSources);
 $('poem-title').addEventListener('input', () => change((s) => { s.title = $('poem-title').value; }, { render: false, group: 'title' }));

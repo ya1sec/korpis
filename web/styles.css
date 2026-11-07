@@ -231,3 +231,88 @@ footer { bottom: 56px; }
 @media (max-width: 700px) { .generate-trigger { top: 12px; right: 12px; } }
 @media (pointer: coarse) { .generate-trigger { min-height: 44px; } }
 @media print { .generate-trigger { display: none; } }
+
+/* Quiet, tactile controls around an otherwise unaltered writing surface. */
+:root {
+  --control-ease: cubic-bezier(.2, 0, 0, 1);
+  --control-shadow: 0 0 0 1px #1616160d, 0 1px 2px #16161606, 0 3px 8px #16161604;
+  --panel-shadow: 0 0 0 1px #1616160d, 0 4px 12px #16161606, 0 16px 40px #1616160a;
+}
+h1, h2, h3 { text-wrap: balance; }
+.help, .settings p, dialog p { text-wrap: pretty; }
+.panel-heading, .batch-label, #context-remove::after { font-variant-numeric: tabular-nums; }
+.control-panel > summary, .generate-trigger, #place-word {
+  border-color: transparent;
+  box-shadow: var(--control-shadow);
+  border-radius: 6px;
+  min-height: 44px;
+  background: #fffffff5;
+}
+.control-panel > summary { display: flex; align-items: center; gap: 4px; }
+.control-panel > summary::after, .control-panel[open] > summary::after { content: none; }
+.panel-indicator { position: relative; display: inline-grid; place-items: center; width: 14px; height: 14px; margin-left: 16px; font: 16px/1 Arial, sans-serif; }
+.panel-indicator > span { grid-area: 1 / 1; transition: opacity 180ms var(--control-ease), scale 180ms var(--control-ease), filter 180ms var(--control-ease); }
+.indicator-close, .control-panel[open] .indicator-open { opacity: 0; scale: .25; filter: blur(4px); }
+.indicator-open, .control-panel[open] .indicator-close { opacity: 1; scale: 1; filter: blur(0); }
+.control-content { border: 0; border-radius: 8px; box-shadow: var(--panel-shadow); padding: 20px; overscroll-behavior: contain; }
+.control-content select { min-height: 40px; border-radius: 4px; border-color: #dededb; }
+.control-content .settings > summary { min-height: 40px; display: list-item; padding-block: 13px; }
+.control-content button { min-width: 40px; }
+.control-content .help { color: #686865; }
+.match-toggle { min-height: 40px; cursor: pointer; margin-block: 6px; }
+.match-toggle input { accent-color: #262626; margin: 0; width: 15px; height: 15px; flex-shrink: 0; }
+.area-select[aria-pressed="true"] { background: #eeeeeb; box-shadow: inset 0 0 0 1px #16161620; }
+.control-panel > summary, .generate-trigger, .control-content button, .cutout-tools button, .dialog-actions button, #close-matches, #place-word {
+  transition: scale 140ms var(--control-ease), background-color 140ms var(--control-ease), box-shadow 140ms var(--control-ease), color 140ms var(--control-ease);
+}
+.control-panel > summary:active, .generate-trigger:active:not(:disabled), .control-content button:active:not(:disabled), .cutout-tools button:active:not(:disabled), .dialog-actions button:active:not(:disabled), #close-matches:active, #place-word:active { scale: .96; }
+@media (hover: hover) {
+  .control-panel > summary:hover, .generate-trigger:hover:not(:disabled) { background: #f7f7f5; box-shadow: 0 0 0 1px #16161618, 0 2px 6px #16161608; }
+}
+.generate-trigger { width: 112px; white-space: nowrap; }
+.generate-trigger[aria-busy="true"] { cursor: progress; color: #62625f; background: #f5f5f2; }
+button:disabled { color: #92928c; }
+#poem-title { transition: box-shadow 140ms var(--control-ease); }
+#poem-title:hover { box-shadow: 0 1px #16161620; }
+.cutout-tools { padding: 2px; gap: 0; border: 0; border-radius: 6px; background: #fffffff5; box-shadow: var(--control-shadow); }
+.cutout-tools button { width: 40px; min-height: 40px; border-radius: 4px; padding: 10px; }
+.cutout-tools svg { flex-shrink: 0; opacity: .55; transition: opacity 140ms var(--control-ease); }
+#context-remove::after { position: absolute; right: 3px; bottom: 3px; }
+#context-remove { position: relative; }
+#punctuation-tray { padding: 4px; border: 0; border-radius: 8px; box-shadow: var(--control-shadow); }
+.punctuation-mark { width: 40px; height: 40px; flex: 0 0 40px; border-radius: 4px; color: #555550; transition: background-color 140ms var(--control-ease), color 140ms var(--control-ease); }
+.punctuation-mark:hover:not(:disabled) { color: #161616; background: #f0f0ed; }
+.punctuation-mark:active { cursor: grabbing; }
+/* Spatial words never scale or ease position: the pointer owns their movement. */
+.source-word:focus-visible, .cutout:focus-visible { outline: 2px solid #2b35c9; outline-offset: 3px; }
+.match-hint { min-height: 40px; padding-block: 10px; margin-block: -15px 8px; }
+dialog, #match-dialog { border: 0; border-radius: 8px; box-shadow: var(--panel-shadow); }
+dialog::backdrop { background: #ffffffb8; backdrop-filter: blur(2px); }
+.dialog-actions button, #close-matches { min-height: 40px; min-width: 64px; border-radius: 4px; }
+footer { bottom: 72px; }
+/* Native details semantics stay intact; unsupported browsers open instantly. */
+@supports (transition-behavior: allow-discrete) and selector(details::details-content) {
+  .control-panel::details-content { opacity: 0; transform: translateY(-4px); transition: content-visibility 160ms allow-discrete, opacity 160ms var(--control-ease), transform 160ms var(--control-ease); }
+  .control-panel[open]::details-content { opacity: 1; transform: translateY(0); }
+}
+@media (min-width: 701px) and (max-width: 1100px), (max-width: 540px) {
+  #punctuation-tray { display: grid; grid-template-columns: repeat(6, 40px); }
+  footer { bottom: 110px; }
+}
+@media (max-width: 700px) {
+  .passages { padding-top: 82px; }
+  .control-content { max-height: calc(50dvh - 80px); }
+  .poem-controls .control-content { max-height: max(120px, calc(50dvh - 180px)); }
+}
+@media (max-width: 359px) {
+  .material-controls > summary { padding-inline: 10px; }
+  .material-controls .panel-indicator { margin-left: 6px; }
+  .generate-trigger { width: 96px; min-width: 96px; padding-inline: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .control-panel > summary, .generate-trigger, .control-content button, .cutout-tools button, .cutout-tools svg, .panel-indicator > span, .punctuation-mark, .dialog-actions button, #close-matches, #place-word, #poem-title { transition: none; }
+  .control-panel > summary:active, button:active:not(:disabled) { scale: 1; }
+  .control-panel::details-content { transition: none; transform: none; }
+  .panel-indicator > span { filter: none; }
+  dialog::backdrop { backdrop-filter: none; }
+}
