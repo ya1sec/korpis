@@ -19,7 +19,7 @@
             <div class="panel-heading"><span>Generate material</span><span id="batch-count">0 / batches</span></div>
             <div class="generator">
               <label class="sr-only" for="recipe">Source mixture</label>
-              <div class="generate-row"><select id="recipe" disabled><option>Loading sources…</option></select><button id="generate" class="primary" disabled>Generate</button></div>
+              <div class="generate-row"><select id="recipe" disabled><option>Loading sources…</option></select></div>
               <details class="settings"><summary>Sources & settings</summary>
                 <p id="sources"></p>
                 <div class="settings-grid">
@@ -37,6 +37,7 @@
             <p class="help">Session exports preserve placement, sources, and text.</p>
           </div>
         </details>
+        <button id="generate" class="generate-trigger" type="button" disabled>Generate</button>
         <input id="session-file" type="file" accept=".json,application/json" hidden>
         <div id="material" class="passages" aria-label="Source word canvas"></div>
       </section>

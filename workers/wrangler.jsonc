@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "korpis-generator-preview",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-03-07",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": true,
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1
+  },
+  "r2_buckets": [
+    {
+      "binding": "MODELS",
+      "bucket_name": "korpis-models-preview"
+    }
+  ],
+  "vars": {
+    "MODEL_MANIFEST": "models/v1/manifest.44c61a1d5e835b6940a1e2761082cbcf183f751f4c3bda16d48d0949fe7add6a.json"
+  }
+}

@@ -119,7 +119,7 @@ dialog textarea { width: 100%; padding: 12px; border: 1px solid #ccc; resize: ve
 }
 /* The canvases own the screen; tools appear only when requested. */
 body { overflow: hidden; }
-.desk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); height: 100dvh; margin: 0; max-width: none; }
+.desk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); height: 100dvh; margin: 0; max-width: none; }
 .material-panel, .poem-panel { min-width: 0; padding: 0; position: relative; height: 100%; border: 0; }
 .material-panel { border-right: 1px solid #ededed; }
 .poem-panel { overflow: auto; overscroll-behavior: contain; }
@@ -225,3 +225,9 @@ footer { bottom: 56px; }
 .cutout-tools button:hover svg, .cutout-tools button:focus-visible svg { opacity: .95; }
 #context-remove::after { content: attr(data-count); font: 8px monospace; }
 @media (pointer: coarse) { .cutout-tools button { width: 38px; min-height: 38px; } }
+
+/* Generation stays within reach while the source canvas scrolls. */
+.generate-trigger { position: fixed; top: 18px; right: calc(50% + 20px); z-index: 21; min-width: 92px; min-height: 40px; padding: 10px 16px; border: 1px solid #e8e8e8; border-radius: 4px; background: #fffffff5; }
+@media (max-width: 700px) { .generate-trigger { top: 12px; right: 12px; } }
+@media (pointer: coarse) { .generate-trigger { min-height: 44px; } }
+@media print { .generate-trigger { display: none; } }
