@@ -4,7 +4,8 @@ import tempfile
 from pathlib import Path
 import unittest
 from http.client import HTTPConnection
-from korpis.web import make_server
+from korpis.web import WEB_ASSETS, make_server
+from korpis.pool_build import copy_web_assets
 from korpis.corpora import Library
 
 
@@ -56,6 +57,21 @@ class WebTests(unittest.TestCase):
     def test_sources_history_and_paths_are_not_public(self):
         for path in ['/data/texts/kafka.txt', '/archive/po/models.pkl', '/../README.md', '/.git/config', '/haiku']:
             self.assertEqual(self.request('GET', path)[0], 404)
+
+    def test_public_build_only_copies_web_assets(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / 'web'
+            output = Path(directory) / 'public'
+            for name in [*WEB_ASSETS.values(), '.env', 'js/.dev.vars', 'models.pkl']:
+                file = source / name
+                file.parent.mkdir(parents=True, exist_ok=True)
+                file.write_text('fixture')
+            copy_web_assets(source, output)
+            copied = {str(f.relative_to(output)) for f in output.rglob('*') if f.is_file()}
+            self.assertEqual(copied, set(WEB_ASSETS.values()))
+            (output / '.env').write_text('stale fixture')
+            with self.assertRaisesRegex(ValueError, 'Unexpected public asset'):
+                copy_web_assets(source, output)
 
     def test_generate_and_invalid_requests(self):
         self.assertEqual(self.request('POST', '/api/generate', '{}')[0], 200)

@@ -2,19 +2,19 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f7f6f1">
     <title>Korpis — word collage</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/styles.css">
   </head>
   <body>
     <a class="skip-link" href="#desk-sheet">Skip to poem</a>
-    <main id="workspace" aria-busy="true" class="desk">
+    <main id="workspace" aria-busy="true" class="desk empty-tray">
       <section class="material-panel" aria-labelledby="material-heading">
         <h1 id="material-heading" class="sr-only">Generated material</h1>
         <details id="material-controls" class="control-panel material-controls">
-          <summary>korpis <span>/ material</span><span class="panel-indicator" aria-hidden="true"><span class="indicator-open">+</span><span class="indicator-close">−</span></span></summary>
+          <summary aria-label="Korpis material and session settings"><img src="/favicon.svg" width="24" height="24" alt=""><span class="material-label">Material</span><span class="panel-indicator" aria-hidden="true"><span class="indicator-open">+</span><span class="indicator-close">−</span></span></summary>
           <div class="control-content">
             <div class="panel-heading"><span>Generate material</span><span id="batch-count">0 / batches</span></div>
             <div class="generator">
@@ -31,42 +31,84 @@
             </div>
             <label class="match-toggle"><input id="show-matches" type="checkbox"> Show phrase matches</label>
             <button class="area-select" aria-pressed="false">Select an area</button>
-            <p class="help">Drag empty space around words, then drag the selection to the poem. Shift-click or Shift-Space adds individual words.</p>
+            <p class="help desktop-help">Drag empty space around words, then drag the selection to the poem. Shift-click or Shift-Space adds individual words.</p>
+            <p class="help mobile-only">Swipe sideways for more words. Drag up to place a copy, or tap a word and then the page.</p>
             <details id="kept" hidden><summary>Kept material</summary><div id="fragments"></div></details>
             <div class="session-actions"><button id="export-session">Export session</button><button id="import-session">Import…</button><button id="new-session">New…</button></div>
             <p class="help">Session exports preserve placement, sources, and text.</p>
           </div>
         </details>
-        <button id="generate" class="generate-trigger" type="button" disabled>Generate</button>
+        <div class="tray-bar">
+          <div class="mobile-only tray-pages">
+            <button id="previous-page" aria-label="Previous words" disabled><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+            <span id="tray-count" aria-live="polite"></span>
+            <button id="next-page" aria-label="Next words" disabled><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+          </div>
+          <button class="mobile-only" id="tray-grip" aria-controls="material" aria-label="Expand word tray" aria-expanded="true"></button>
+          <button id="generate" class="generate-trigger" type="button" aria-controls="material" disabled>
+            <svg class="generate-object word-bag" viewBox="0 0 216 216" aria-hidden="true" fill="#355c78">
+              <g class="bag-art">
+                <g class="bag-symbols"></g>
+                <text x="78" y="78">\<tspan x="132">/</tspan></text>
+                <text x="84" y="88">\______/</text>
+                <text x="72" y="98">--(======)--</text>
+                <text x="66" y="108">.-'<tspan x="132">'-.</tspan></text>
+                <text x="60" y="118">/<tspan x="150">\</tspan></text>
+                <text x="54" y="128">/<tspan x="156">\</tspan></text>
+                <text x="48" y="138">|<tspan x="162">|</tspan></text>
+                <text x="48" y="148">|<tspan x="162">|</tspan></text>
+                <text x="48" y="158">|<tspan x="96" fill="#916a19">WORDS</tspan><tspan x="162">|</tspan></text>
+                <text x="48" y="168">|<tspan x="162">|</tspan></text>
+                <text x="48" y="178">|<tspan x="162">|</tspan></text>
+                <text x="54" y="188">\<tspan x="156">/</tspan></text>
+                <text x="60" y="198">'.<tspan x="144">.'</tspan></text>
+                <text x="72" y="208">'----------'</text>
+              </g>
+              <path class="bag-icon" fill="none" stroke="currentColor" stroke-width="12" d="M67 24l19 38h44l19-38M64 64h88M85 68c-80 47-69 126 23 126s103-79 23-126"/>
+            </svg>
+            <span id="generate-label">Generate</span>
+          </button>
+        </div>
         <input id="session-file" type="file" accept=".json,application/json" hidden>
         <div id="material" class="passages" aria-label="Source word canvas"></div>
       </section>
       <section class="poem-panel" aria-labelledby="poem-heading">
         <h2 id="poem-heading" class="sr-only">Poem canvas</h2>
         <details id="poem-controls" class="control-panel poem-controls">
-          <summary>poem <span>/ tools</span><span class="panel-indicator" aria-hidden="true"><span class="indicator-open">+</span><span class="indicator-close">−</span></span></summary>
+          <summary aria-label="Poem tools"><span class="poem-label">Poem tools</span><span class="panel-indicator" aria-hidden="true"><span class="indicator-open">+</span><span class="indicator-close">−</span></span><svg class="mobile-only" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.2m6.7 0h.2m6.7 0h.2"/></svg></summary>
           <div class="control-content">
             <div class="panel-heading"><span id="word-count">0 / cutouts</span><span id="save-status" role="status">Opening session…</span></div>
             <label class="sr-only" for="poem-title">Poem title</label><input id="poem-title" type="text" maxlength="300" placeholder="Untitled" autocomplete="off" disabled>
             <div class="poem-toolbar"><button id="undo" disabled>Undo</button><button id="redo" disabled>Redo</button><button id="add-word" disabled>Write a cutout</button></div>
             <div class="selection-tools"><span id="selection-label">Select a cutout to edit it</span><div><button id="edit-word" disabled>Edit</button><button id="color-word" disabled>Ink</button><button id="remove-word" disabled>Remove</button></div></div>
             <button class="area-select" aria-pressed="false">Select an area</button><button id="export-poem">Export text</button>
-            <p class="help">Drag empty space to select. Arrow keys move the selection; Shift moves further. Enter edits a word. Changes save locally.</p>
+            <p class="help mobile-only">Drag to move a cutout. Tap it to remove it. Undo brings it back.</p>
+            <p class="help desktop-help">Drag empty space to select. Arrow keys move the selection; Shift moves further. Enter edits a word. Changes save locally.</p>
           </div>
         </details>
         <button id="place-word" hidden>Place word</button>
         <div id="desk-sheet" tabindex="-1" aria-label="Freeform poem canvas">
           <div id="blocks"></div>
-          <div id="poem-hint"><p>Place a word anywhere.</p></div>
+          <div id="poem-hint"><p>Pull or press the bag for words.</p><p>Drag them here to make a poem.</p></div>
         </div>
       </section>
     </main>
+    <div class="mobile-only quick-tools" role="group" aria-label="Poem shortcuts">
+      <button id="quick-undo" aria-label="Undo" disabled><svg viewBox="0 0 24 24"><path d="M8 4 3 9l5 5M3 9h11a6 6 0 0 1 0 12h-3"/></svg></button>
+      <button id="quick-redo" aria-label="Redo" disabled><svg viewBox="0 0 24 24"><path d="M16 4l5 5-5 5m5-5H10a6 6 0 0 0 0 12h3"/></svg></button>
+    </div>
     <div id="cutout-tools" class="cutout-tools" role="group" aria-label="Cutout actions" hidden>
       <button id="context-edit" type="button" aria-label="Edit cutout" title="Edit cutout"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12.5 3.5 4 4M3 17l4.5-1 10-10a1.4 1.4 0 0 0 0-2l-1-1a1.4 1.4 0 0 0-2 0l-10 10L3 17Z"/></svg></button>
       <button id="context-inspect" type="button" aria-label="Inspect phrase matches" title="Inspect phrase matches" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5"/><path d="m12.5 12.5 4 4"/></svg></button>
       <button id="context-remove" type="button" aria-label="Remove cutout" title="Remove cutout"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
     </div>
-    <div id="punctuation-tray" role="group" aria-label="Reusable punctuation"></div>
+    <div class="desk-utilities">
+      <button type="button" id="clear-material" aria-controls="material" hidden>Clear material</button>
+      <details id="punctuation">
+        <summary aria-controls="punctuation-tray">Punctuation <span aria-hidden="true">+</span></summary>
+        <div id="punctuation-tray" role="group" aria-label="Reusable punctuation"></div>
+      </details>
+    </div>
     <footer><span id="message" role="status" aria-live="polite">Drag words across. Drag empty space to select.</span></footer>
     <dialog id="confirm-dialog"><form method="dialog"><h2 id="dialog-title">Start a new session?</h2><p>Export this session first if you want to keep it. Your current work will be replaced.</p><div class="dialog-actions"><button value="cancel">Cancel</button><button value="confirm" class="primary">Continue</button></div></form></dialog>
     <dialog id="match-dialog" aria-labelledby="match-title"><h2 id="match-title">Also appears in</h2><p class="match-explanation">Ordered phrases of at least four words in the local collection. This is a text match, not proof of where generated words came from.</p><div id="match-results"></div><button id="close-matches" type="button">Close</button></dialog>

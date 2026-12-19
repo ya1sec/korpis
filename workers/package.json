@@ -9,7 +9,11 @@
     "test": "node --test tests/*.test.mjs",
     "bench": "node scripts/benchmark.mjs",
     "dev": "wrangler dev",
-    "seed:local": "node scripts/seed-local.mjs"
+    "seed:local": "node scripts/seed-local.mjs",
+    "build:public": "wrangler deploy --config wrangler.public.jsonc --dry-run --outdir ../.local/public-dist",
+    "dev:public": "wrangler dev --config wrangler.public.jsonc",
+    "deploy:public": "wrangler deploy --config wrangler.public.jsonc",
+    "test:public": "node --test tests/public.test.mjs"
   },
   "devDependencies": {
     "miniflare": "5.20261104.0-beta",

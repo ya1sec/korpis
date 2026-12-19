@@ -1,5 +1,5 @@
 import { PALETTE } from './colors.js';
-import { History, emptySession, newId, clone, poemText, validateSession, spatialSession, words, placeWord, moveCutouts, validateMatchReport, MAX_SESSION_BYTES } from './session.js';
+import { History, emptySession, newId, clone, clearMaterial, poemText, validateSession, spatialSession, words, placeWord, moveCutouts, validateMatchReport, MAX_SESSION_BYTES } from './session.js';
 import { loadSession, saveSession } from './storage.js';
 
 PALETTE.forEach((pair, index) => { document.documentElement.style.setProperty(`--ink-${index}`, pair.foreground); });
@@ -32,7 +32,14 @@ const matchCache = new Map();
 const pendingMatches = new Map();
 let pending = null;
 let drag = null;
-const notify = (text) => { $('message').textContent = text; };
+let noticeTimer;
+function notify(text, quiet = false) {
+  $('message').textContent = text;
+  const footer = $('message').parentElement;
+  footer.classList.toggle('notice', !quiet);
+  clearTimeout(noticeTimer);
+  noticeTimer = setTimeout(() => footer.classList.remove('notice'), 3500);
+}
 function element(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -77,14 +84,23 @@ function change(edit, { render = true, group = null } = {}) {
 function renderStatus() {
   $('undo').disabled = !ready || !history.past.length;
   $('redo').disabled = !ready || !history.future.length;
+  $('quick-undo').disabled = $('undo').disabled;
+  $('quick-redo').disabled = $('redo').disabled;
+  $('add-word').disabled = !ready || mobile.matches;
+  $('poem-title').disabled = !ready || mobile.matches;
   $('poem-hint').hidden = history.session.blocks.length > 0;
+  const empty = !history.session.batches.length;
+  $('poem-hint').firstElementChild.textContent = empty ? `Pull or press the ${orbTrial ? 'orb' : 'bag'} for words.` : 'Drag a word here.';
+  $('poem-hint').lastElementChild.textContent = empty ? 'Drag them here to make a poem.'
+    : mobile.matches ? 'Or tap a word, then tap the page.' : 'Or click a word, then click the page.';
+  $('clear-material').hidden = empty;
   $('batch-count').textContent = `${history.session.batches.length} / batches`;
   $('word-count').textContent = `${history.session.blocks.length} / cutouts`;
   const block = history.session.blocks.find((b) => b.id === selected);
-  $('edit-word').disabled = !block || selectedBlocks.size > 1;
+  $('edit-word').disabled = mobile.matches || !block || selectedBlocks.size > 1;
   $('remove-word').disabled = !block;
   $('color-word').disabled = !block;
-  $('selection-label').textContent = selectedBlocks.size > 1 ? `${selectedBlocks.size} cutouts selected` : block ? `Selected: ${block.text.slice(0, 36)}` : 'Select a cutout to edit it';
+  $('selection-label').textContent = selectedBlocks.size > 1 ? `${selectedBlocks.size} cutouts selected` : block ? `Selected: ${block.text.slice(0, 36)}` : mobile.matches ? 'Tap a cutout to select it' : 'Select a cutout to edit it';
   updateContextTools();
 }
 function renderSources() {
@@ -94,6 +110,137 @@ function renderSources() {
     return `${c?.title || s.id}${c?.author ? ' — ' + c.author : ''} (${s.weight}×)`;
   }).join(' · ') : 'Sources unavailable.';
 }
+// Keep the original passage nodes, offsets and match hints. On a phone CSS
+// flows them into horizontal pages, leaving vertical gestures for lifting.
+const mobile = matchMedia('(max-width: 700px), (max-height: 500px) and (pointer: coarse)');
+const tray = $('material');
+const grip = $('tray-grip');
+let trayPage = 0;
+let trayAnchor = null;
+let trayResize = null;
+let traySwipe = null;
+function pageCount() {
+  return Math.max(1, Math.round(tray.scrollWidth / (tray.clientWidth || 1)));
+}
+function showTrayPage(index, remember = true) {
+  if (!mobile.matches || !tray.clientHeight) return;
+  const total = pageCount();
+  trayPage = Math.max(0, Math.min(index, total - 1));
+  tray.scrollLeft = trayPage * tray.clientWidth;
+  const label = history.session.batches.length ? `${trayPage + 1} / ${total}` : '';
+  $('tray-count').parentElement.hidden = !label;
+  if ($('tray-count').textContent !== label) $('tray-count').textContent = label;
+  $('previous-page').disabled = !trayPage;
+  $('next-page').disabled = trayPage >= total - 1;
+  if (!remember) return;
+  const edge = tray.getBoundingClientRect().left;
+  const first = [...tray.querySelectorAll('.source-word')].find(n => n.getBoundingClientRect().left >= edge - 1);
+  trayAnchor = first?.dataset.sourceKey;
+}
+function reflowTray() {
+  if (!mobile.matches || !tray.clientHeight) return;
+  const anchor = trayAnchor && [...tray.querySelectorAll('.source-word')].find(n => n.dataset.sourceKey === trayAnchor);
+  const offset = anchor && anchor.getBoundingClientRect().left - tray.getBoundingClientRect().left + tray.scrollLeft;
+  showTrayPage(anchor ? Math.floor((offset + 1) / tray.clientWidth) : 0, !anchor);
+}
+function sizeTray(size) {
+  cancelPlacement();
+  $('workspace').dataset.tray = size;
+  selectedSources.clear();
+  for (const n of tray.querySelectorAll('.selected')) { n.classList.remove('selected'); n.setAttribute('aria-pressed', 'false'); }
+  grip.setAttribute('aria-expanded', String(size !== 'closed'));
+  grip.setAttribute('aria-label', size === 'closed' ? 'Open word tray' : size === 'expanded' ? 'Collapse word tray' : 'Expand word tray');
+  reflowTray();
+  updateContextTools();
+}
+function pageBy(delta) {
+  if ($('workspace').dataset.tray === 'closed') sizeTray('normal');
+  cancelPlacement();
+  selectedSources.clear();
+  paintSelection();
+  showTrayPage(trayPage + delta);
+}
+$('previous-page').onclick = () => pageBy(-1);
+$('next-page').onclick = () => pageBy(1);
+grip.onclick = () => {
+  const current = $('workspace').dataset.tray;
+  sizeTray(current === 'expanded' ? 'closed' : current === 'closed' ? 'normal' : 'expanded');
+};
+grip.onpointerdown = event => {
+  if (!event.isPrimary || event.button !== 0) return;
+  grip.setPointerCapture(event.pointerId);
+  trayResize = event.clientY;
+};
+grip.onpointercancel = () => { trayResize = null; };
+grip.onpointerup = event => {
+  if (trayResize === null) return;
+  const dy = event.clientY - trayResize;
+  trayResize = null;
+  if (Math.abs(dy) < 12) return;
+  suppressClick(grip);
+  sizeTray(dy < 0 ? 'expanded' : 'closed');
+};
+tray.addEventListener('pointerdown', event => {
+  if (!mobile.matches || !event.isPrimary || areaMode || event.button !== 0 || event.target.closest('.match-hint')) return;
+  if (!event.target.closest('.source-word')) tray.setPointerCapture(event.pointerId);
+  traySwipe = { id: event.pointerId, x: event.clientX, y: event.clientY, active: false };
+});
+function swipeTray(event) {
+  if (traySwipe?.id !== event.pointerId || drag?.moved) return false;
+  const dx = event.clientX - traySwipe.x, dy = event.clientY - traySwipe.y;
+  if (!traySwipe.active && Math.abs(dx) >= 7 && Math.abs(dx) > Math.abs(dy) * 2.4) traySwipe.active = true;
+  if (!traySwipe.active) return false;
+  // An initially sideways reach can still turn into an upward drag.
+  if (drag && dy < -25 && Math.abs(dx) < Math.abs(dy) * 2.4) {
+    tray.scrollLeft = trayPage * tray.clientWidth;
+    traySwipe = null;
+    return false;
+  }
+  tray.scrollLeft = trayPage * tray.clientWidth - dx;
+  return true;
+}
+tray.addEventListener('focusin', event => {
+  if (!mobile.matches || !event.target.matches(':focus-visible') || !tray.clientWidth) return;
+  const offset = event.target.getBoundingClientRect().left - tray.getBoundingClientRect().left + tray.scrollLeft;
+  showTrayPage(Math.floor((offset + 1) / tray.clientWidth));
+});
+new ResizeObserver(reflowTray).observe(tray);
+mobile.addEventListener('change', () => {
+  if (mobile.matches && inlineEdit) finishInlineEdit(true);
+  cancelPlacement();
+  tray.scrollLeft = tray.scrollTop = 0;
+  reflowTray();
+  if (ready) { renderBlocks(); renderStatus(); }
+});
+for (const id of ['undo', 'redo']) {
+  $('quick-' + id).onclick = () => $(id).click();
+}
+function dragPosition(event, current) {
+  const rect = $('desk-sheet').getBoundingClientRect();
+  const panel = document.querySelector('.poem-panel').getBoundingClientRect();
+  const x = event.clientX, y = event.clientY;
+  const top = Math.max(rect.top, panel.top), bottom = Math.min(rect.bottom, panel.bottom);
+  const inside = x >= rect.left && x <= rect.right && y >= top && y <= bottom;
+  let left = x - current.offsetX, up = y - current.offsetY;
+  if (inside && mobile.matches) {
+    left = Math.max(rect.left, Math.min(rect.right - current.width, left));
+    up = Math.max(top, Math.min(bottom - current.height, up));
+  }
+  return { inside, left, top: up };
+}
+function clearDrag() {
+  if (drag) {
+    drag.ghost?.remove();
+    for (const item of drag.items) item.node.classList.remove('lifting');
+    drag = null;
+  }
+  if (traySwipe?.active) showTrayPage(trayPage);
+  traySwipe = null;
+  $('desk-sheet').classList.remove('drag-target');
+}
+window.addEventListener('blur', clearDrag);
+document.addEventListener('pointerdown', event => { if (!event.isPrimary) clearDrag(); }, true);
+
 function chooseSource(source, tone, node = null, event = null) {
   if (!ready) return;
   if (event?.shiftKey && node) {
@@ -107,44 +254,47 @@ function chooseSource(source, tone, node = null, event = null) {
   $('desk-sheet').classList.add('placing');
   $('place-word').hidden = false;
   $('place-word').textContent = pending.items.length > 1 ? `Place ${pending.items.length} words` : 'Place word';
+  if (mobile.matches) {
+    const label = pending.items.length > 1 ? pending.items.length + ' words' : node?.textContent.slice(0, 20) || 'word';
+    $('place-word').textContent = `Tap the page for “${label}” · ×`;
+  }
   $('place-word').focus({ preventScroll: true });
   notify('Click the poem canvas to place a copy, or press Enter. Escape cancels.');
 }
 function renderMaterial() {
   matchObserver.disconnect();
   sourceData.clear();
-  if (!history.session.batches.length) {
-    const empty = element('div', 'empty-material');
-    empty.append(element('span', 'empty-number', '01'), element('p', '', 'A poem starts\nwith borrowed words.'), element('small', '', 'Generate a passage. Take it apart.'));
-    $('material').replaceChildren(empty);
-  } else {
-    $('material').replaceChildren(...history.session.batches.slice().reverse().map((batch, reverseIndex) => {
-      const article = element('article', 'batch');
-      article.append(element('p', 'batch-label', `${String(history.session.batches.length - reverseIndex).padStart(2, '0')} — ${batch.recipe.name}`));
-      batch.lines.forEach((line, index) => {
-        const passage = element('p', 'passage');
-        let cursor = 0;
-        words(line).forEach((word, wordIndex) => {
-          passage.append(document.createTextNode(line.slice(cursor, word.start)));
-          const source = { generationId: batch.id, line: index, start: word.start, end: word.end };
-          const tone = (wordIndex * 5 + index + history.session.batches.length - 1 - reverseIndex) % 12;
-          const node = button(word.text, `Copy “${word.text}” to poem. Shift-click to select.`, (event) => chooseSource(source, tone, node, event), `source-word tone-${tone}`);
-          node.dataset.sourceKey = `${batch.id}:${index}:${wordIndex}`;
-          sourceData.set(node.dataset.sourceKey, { source, tone });
-          node.classList.toggle('selected', selectedSources.has(node.dataset.sourceKey));
-          node.setAttribute('aria-pressed', String(selectedSources.has(node.dataset.sourceKey)));
-          node.addEventListener('keydown', (event) => { if (event.key === ' ' && event.shiftKey) { event.preventDefault(); chooseSource(source, tone, node, event); } });
-          node.addEventListener('pointerdown', (event) => beginDrag(event, node, { source, tone }));
-          passage.append(node);
-          cursor = word.end;
-        });
-        passage.append(document.createTextNode(line.slice(cursor)));
-        article.append(passage);
-        if (matchEnabled) attachMatchHint(article, line, batch.phraseMatches?.[index]);
+  cancelPull();
+  finishSpill();
+  $('workspace').classList.toggle('empty-tray', !history.session.batches.length);
+  generatorArt.sync();
+  $('material').replaceChildren(...history.session.batches.slice().reverse().map((batch, reverseIndex) => {
+    const article = element('article', 'batch');
+    article.append(element('p', 'batch-label', `${String(history.session.batches.length - reverseIndex).padStart(2, '0')} — ${batch.recipe.name}`));
+    batch.lines.forEach((line, index) => {
+      const passage = element('p', 'passage');
+      let cursor = 0;
+      words(line).forEach((word, wordIndex) => {
+        passage.append(document.createTextNode(line.slice(cursor, word.start)));
+        const source = { generationId: batch.id, line: index, start: word.start, end: word.end };
+        const tone = (wordIndex * 5 + index + history.session.batches.length - 1 - reverseIndex) % 12;
+        const node = button(word.text, `Copy “${word.text}” to poem. Shift-click to select.`, (event) => chooseSource(source, tone, node, event), `source-word tone-${tone}`);
+        node.dataset.sourceKey = `${batch.id}:${index}:${wordIndex}`;
+        sourceData.set(node.dataset.sourceKey, { source, tone });
+        node.classList.toggle('selected', selectedSources.has(node.dataset.sourceKey));
+        node.setAttribute('aria-pressed', String(selectedSources.has(node.dataset.sourceKey)));
+        node.addEventListener('keydown', (event) => { if (event.key === ' ' && event.shiftKey) { event.preventDefault(); chooseSource(source, tone, node, event); } });
+        node.addEventListener('pointerdown', (event) => beginDrag(event, node, { source, tone }));
+        passage.append(node);
+        cursor = word.end;
       });
-      return article;
-    }));
-  }
+      passage.append(document.createTextNode(line.slice(cursor)));
+      article.append(passage);
+      if (matchEnabled) attachMatchHint(article, line, batch.phraseMatches?.[index]);
+    });
+    return article;
+  }));
+  reflowTray();
   // Previously kept material remains available even when it was never added.
   $('fragments').replaceChildren(...history.session.fragments.filter((f) => !history.session.blocks.some((b) => b.ancestry.includes(f.id))).map((fragment) => {
     return button(fragment.text, `Reuse kept fragment: ${fragment.text}`, () => chooseSource({ generationId: fragment.generationId, line: fragment.line, start: fragment.start, end: fragment.end }, 0), 'kept-fragment');
@@ -159,7 +309,8 @@ function renderBlocks() {
   if (inlineEdit) return;
   $('poem-title').value = history.session.title;
   $('blocks').replaceChildren(...history.session.blocks.map((block) => {
-    const node = button(block.text || '…', `${block.text || 'Empty cutout'}. Arrow keys move; Enter edits.`, (event) => {
+    const instructions = mobile.matches ? 'Drag to move. Tap to select.' : 'Arrow keys move. Enter edits.';
+    const node = button(block.text || '…', `${block.text || 'Empty cutout'}. ${instructions}`, (event) => {
       if (event.shiftKey) { if (selectedBlocks.has(block.id)) selectedBlocks.delete(block.id); else selectedBlocks.add(block.id); }
       else selectedBlocks = new Set([block.id]);
       selected = selectedBlocks.values().next().value || null; paintSelection(); renderStatus(); focusCutout(block.id);
@@ -177,14 +328,14 @@ function renderBlocks() {
     node.addEventListener('focus', () => { hoveredCutout = block.id; contextDismissed = false; updateContextTools(); });
     node.addEventListener('blur', leaveContextTools);
     node.addEventListener('pointerdown', (event) => beginDrag(event, node, { id: block.id }));
-    node.addEventListener('dblclick', () => openEditor(block.id));
+    if (!mobile.matches) node.addEventListener('dblclick', () => openEditor(block.id));
     node.addEventListener('keydown', (event) => {
       if (event.key === 'Tab' && !event.shiftKey) {
         hoveredCutout = block.id; contextDismissed = false; updateContextTools();
         if (!$('cutout-tools').hidden) { event.preventDefault(); ($('context-edit').hidden ? $('context-remove') : $('context-edit')).focus(); }
       }
       if (event.key === ' ' && event.shiftKey) { event.preventDefault(); if (selectedBlocks.has(block.id)) selectedBlocks.delete(block.id); else selectedBlocks.add(block.id); selected = selectedBlocks.values().next().value || null; paintSelection(); renderStatus(); return; }
-      if (event.key === 'Enter') { event.preventDefault(); openEditor(block.id); }
+      if (!mobile.matches && event.key === 'Enter') { event.preventDefault(); openEditor(block.id); }
       if (event.key === 'Delete' || event.key === 'Backspace') { event.preventDefault(); removeWord(block.id); }
       const direction = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key];
       if (!direction) return;
@@ -205,8 +356,8 @@ function renderBlocks() {
 }
 function fitSheet() {
   // Wrapped legacy passages and long edits must remain fully visible.
-  const bottom = [...document.querySelectorAll('.cutout')].reduce((max, node) => Math.max(max, node.offsetTop + node.offsetHeight + 80), 760);
-  $('desk-sheet').style.minHeight = `${bottom}px`;
+  const bottom = [...document.querySelectorAll('.cutout')].reduce((max, node) => Math.max(max, node.offsetTop + node.offsetHeight + 80), mobile.matches ? 0 : 760);
+  $('desk-sheet').style.minHeight = `max(100%, ${bottom}px)`;
 }
 window.addEventListener('resize', fitSheet);
 function renderAll() {
@@ -235,7 +386,7 @@ function updateContextTools() {
   if (rect.bottom <= panel.top || rect.top >= panel.bottom) { tools.hidden = true; return; }
   contextTarget = id;
   const count = selectedBlocks.has(id) ? selectedBlocks.size : 1;
-  $('context-edit').hidden = count > 1;
+  $('context-edit').hidden = mobile.matches || count > 1;
   $('context-inspect').hidden = !matchEnabled || words(inspectText(id)).length < 4;
   $('context-remove').dataset.count = count > 1 ? String(count) : '';
   $('context-remove').title = count > 1 ? `Remove ${count} selected cutouts` : 'Remove cutout';
@@ -264,18 +415,20 @@ window.addEventListener('resize', updateContextTools);
 function groupPayload(node, payload) {
   if (payload.literal) {
     const rect = node.getBoundingClientRect();
-    return { source: true, left: rect.left, top: rect.top, width: rect.width, items: [{ ...payload, node, dx: 0, dy: 0 }] };
+    return { source: true, left: rect.left, top: rect.top, width: rect.width, height: rect.height, items: [{ ...payload, node, dx: 0, dy: 0 }] };
   }
   const isSource = Boolean(payload.source);
   const key = isSource ? node.dataset.sourceKey : payload.id;
   const selection = isSource ? selectedSources : selectedBlocks;
-  const keys = selection.has(key) ? selection : new Set([key]);
-  const nodes = [...document.querySelectorAll(isSource ? '.source-word' : '.cutout')].filter((item) => keys.has(isSource ? item.dataset.sourceKey : item.dataset.block));
+  const nodes = selection.has(key) && selection.size > 1
+    ? [...document.querySelectorAll(isSource ? '.source-word' : '.cutout')].filter(item => selection.has(isSource ? item.dataset.sourceKey : item.dataset.block))
+    : [node];
   const boxes = nodes.map((item) => item.getBoundingClientRect());
   const left = Math.min(...boxes.map((r) => r.left)), top = Math.min(...boxes.map((r) => r.top));
   return {
     source: isSource, left, top,
     width: Math.max(...boxes.map((r) => r.right)) - left,
+    height: Math.max(...boxes.map((r) => r.bottom)) - top,
     items: nodes.map((item, index) => ({
       ...(isSource ? sourceData.get(item.dataset.sourceKey) : { id: item.dataset.block, tone: history.session.blocks.find((b) => b.id === item.dataset.block).tone }),
       node: item, dx: boxes[index].left - left, dy: boxes[index].top - top,
@@ -299,25 +452,37 @@ function placePending(position = { x: 50, y: 100 }) {
   });
   cancelPlacement();
   focusCutout(selected);
-  notify(`${items.length === 1 ? 'Word' : items.length + ' words'} copied. Drag or use arrow keys to move the selection.`);
+  if (mobile.matches) { contextDismissed = true; updateContextTools(); }
+  notify(`${items.length === 1 ? 'Word' : items.length + ' words'} copied. Drag or use arrow keys to move the selection.`, true);
 }
 function cancelPlacement() {
   pending = null; $('place-word').hidden = true; $('desk-sheet').classList.remove('placing');
-  if (drag) { drag.ghost?.remove(); drag = null; }
+  clearDrag();
   if (marquee) { marquee.box.remove(); marquee = null; }
-  $('desk-sheet').classList.remove('drag-target');
 }
 function beginDrag(event, node, payload) {
-  if (!ready || inlineEdit || event.button !== 0 || event.shiftKey || areaMode) return;
+  if (!ready || inlineEdit || event.button !== 0 || !event.isPrimary || event.shiftKey || areaMode) return;
   const group = groupPayload(node, payload);
   drag = { ...group, node, pointerId: event.pointerId, startX: event.clientX, startY: event.clientY, offsetX: event.clientX - group.left, offsetY: event.clientY - group.top, moved: false };
+  if (mobile.matches && event.pointerType === 'touch') {
+    const rect = node.getBoundingClientRect();
+    if (payload.literal) {
+      drag.width = 30; drag.height = 30; drag.offsetX = 15;
+    }
+    drag.offsetY = rect.top - group.top + (payload.literal ? 30 : rect.height) + 21;
+  }
   node.setPointerCapture(event.pointerId);
   $('cutout-tools').hidden = true;
 }
 function suppressClick(node) {
-  const suppress = (event) => { event.preventDefault(); event.stopImmediatePropagation(); };
+  const suppress = (event) => {
+    if (!event.detail) return; // Keyboard activation is independent of the gesture.
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  };
   node.addEventListener('click', suppress, { once: true, capture: true });
-  setTimeout(() => node.removeEventListener('click', suppress, true), 0);
+  node.addEventListener('pointerdown', () => node.removeEventListener('click', suppress, true), { once: true });
+  setTimeout(() => node.removeEventListener('click', suppress, true), 350);
 }
 function beginMarquee(event, source) {
   if (!ready || inlineEdit || event.button !== 0 || event.target.closest('details, input, textarea, a') || (!areaMode && event.target.closest('button')) || pending || (event.pointerType === 'touch' && !areaMode)) return;
@@ -349,25 +514,43 @@ document.addEventListener('pointermove', (event) => {
     paintSelection(); renderStatus();
     return;
   }
+  if (swipeTray(event)) return;
   if (!drag || event.pointerId !== drag.pointerId) return;
-  if (!drag.moved && Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) < 5) return;
+  if (!drag.moved && Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) < (mobile.matches ? 7 : 5)) return;
   event.preventDefault();
   if (!drag.moved) {
+    pending = null;
+    $('place-word').hidden = true;
+    $('desk-sheet').classList.remove('placing');
     drag.moved = true;
     drag.ghost = element('div', 'drag-group');
     drag.ghost.setAttribute('aria-hidden', 'true');
     for (const item of drag.items) {
       const copy = element('span', `drag-piece tone-${item.tone}`, item.node.textContent);
-      Object.assign(copy.style, { left: `${item.dx}px`, top: `${item.dy}px`, width: `${item.node.getBoundingClientRect().width}px` });
+      Object.assign(copy.style, { left: `${item.dx}px`, top: `${item.dy}px`, width: `${item.literal ? drag.width : item.node.getBoundingClientRect().width}px` });
+      if (mobile.matches) item.node.classList.add('lifting');
       drag.ghost.append(copy);
     }
     document.body.append(drag.ghost);
     $('desk-sheet').classList.add('drag-target');
   }
-  drag.ghost.style.left = `${event.clientX - drag.offsetX}px`;
-  drag.ghost.style.top = `${event.clientY - drag.offsetY}px`;
+  const point = dragPosition(event, drag);
+  drag.ghost.style.left = `${point.left}px`;
+  drag.ghost.style.top = `${point.top}px`;
 });
 function endPointer(event, cancelled = false) {
+  if (traySwipe?.id === event.pointerId) {
+    const swipe = traySwipe;
+    traySwipe = null;
+    if (swipe.active) {
+      if (drag) suppressClick(drag.node);
+      clearDrag();
+      const dx = event.clientX - swipe.x;
+      if (!cancelled && Math.abs(dx) > 32) pageBy(dx < 0 ? 1 : -1);
+      else showTrayPage(trayPage);
+      return;
+    }
+  }
   if (marquee && marquee.pointerId === event.pointerId) {
     const current = marquee; marquee = null; current.box.remove();
     if (cancelled) {
@@ -385,15 +568,18 @@ function endPointer(event, cancelled = false) {
     return;
   }
   if (!drag || event.pointerId !== drag.pointerId) return;
-  const current = drag; drag = null;
-  current.ghost?.remove(); $('desk-sheet').classList.remove('drag-target');
+  const current = drag;
+  clearDrag();
   if (!current.moved || cancelled) { updateContextTools(); return; }
   suppressClick(current.node);
-  const rect = $('desk-sheet').getBoundingClientRect();
-  const panel = document.querySelector('.poem-panel').getBoundingClientRect();
-  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < Math.max(rect.top, panel.top) || event.clientY > Math.min(rect.bottom, panel.bottom)) { notify('Drop on the poem canvas to place the selection.'); return; }
-  const position = positionAt(event.clientX, event.clientY, current.offsetX, current.offsetY, current.width);
-  if (current.source) { pending = current; placePending(position); }
+  const point = dragPosition(event, current);
+  if (!point.inside) { notify('Drop on the poem canvas to place the selection.', mobile.matches); return; }
+  const position = positionAt(point.left, point.top, 0, 0, current.width);
+  if (current.source) {
+    if (current.items[0].literal) $('punctuation').open = false;
+    pending = current;
+    placePending(position);
+  }
   else {
     selectedBlocks = new Set(current.items.map((item) => item.id));
     selected = current.items[0].id;
@@ -406,9 +592,19 @@ function endPointer(event, cancelled = false) {
 document.addEventListener('pointerup', (event) => endPointer(event));
 document.addEventListener('pointercancel', (event) => endPointer(event, true));
 $('desk-sheet').addEventListener('click', (event) => {
-  if (pending && !event.target.closest('.cutout')) placePending(positionAt(event.clientX, event.clientY, 0, 0, pending.width));
+  if (event.target.closest('.cutout')) return;
+  if (pending) {
+    if (mobile.matches && pending.height) {
+      const width = pending.items[0].literal ? 30 : pending.width;
+      const height = pending.items[0].literal ? 30 : pending.height;
+      const point = dragPosition(event, { width, height, offsetX: width / 2, offsetY: height / 2 });
+      placePending(positionAt(point.left, point.top, 0, 0, width));
+    } else placePending(positionAt(event.clientX, event.clientY, 0, 0, pending.width));
+  } else if (mobile.matches) {
+    hoveredCutout = selected = null; selectedBlocks.clear(); paintSelection(); renderStatus();
+  }
 });
-$('place-word').addEventListener('click', () => placePending());
+$('place-word').addEventListener('click', () => mobile.matches ? cancelPlacement() : placePending());
 for (const node of document.querySelectorAll('.area-select')) node.addEventListener('click', () => {
   areaMode = !areaMode;
   document.body.classList.toggle('area-mode', areaMode);
@@ -420,10 +616,11 @@ for (const panel of document.querySelectorAll('.control-panel')) panel.querySele
   if (!panel.open) for (const other of document.querySelectorAll('.control-panel')) if (other !== panel) other.open = false;
 });
 document.addEventListener('pointerdown', (event) => {
+  if (!event.target.closest('#punctuation')) $('punctuation').open = false;
   if (!event.target.closest('.control-panel')) for (const panel of document.querySelectorAll('.control-panel')) panel.open = false;
 });
 function openEditor(id = null) {
-  if (!ready) return;
+  if (!ready || mobile.matches) return;
   if (inlineEdit) finishInlineEdit(true);
   selected = id; selectedBlocks = new Set(id ? [id] : []);
   const block = history.session.blocks.find((b) => b.id === id);
@@ -457,7 +654,7 @@ function openEditor(id = null) {
   });
   resize(); editor.focus(); editor.setSelectionRange(editor.value.length, editor.value.length);
   editor.scrollIntoView({ block: 'nearest' });
-  notify('Edit in place. Enter saves · Shift+Enter adds a line · Escape cancels.');
+  notify('Edit in place. Enter saves · Shift+Enter adds a line · Escape cancels.', true);
 }
 function finishInlineEdit(commit) {
   if (!inlineEdit) return;
@@ -483,10 +680,395 @@ $('edit-word').addEventListener('click', () => openEditor(selected));
 $('remove-word').addEventListener('click', () => removeWord(selected));
 $('color-word').addEventListener('click', () => change((s) => { for (const b of s.blocks) if (selectedBlocks.has(b.id)) b.tone = (b.tone + 1) % 12; }));
 
-$('generate').addEventListener('click', async () => {
+const generate = $('generate');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+// The visual trial is URL-only. Both objects share generation and session data.
+const orbTrial = new URLSearchParams(location.search).get('generator') === 'orb';
+const orb = orbTrial ? createWordOrb() : null;
+if (orb) {
+  generate.querySelector('.word-bag').replaceWith(orb.node);
+  generate.classList.add('orb-trigger');
+} else {
+  generate.classList.add('bag-trigger');
+}
+const generatorObject = generate.querySelector('.generate-object');
+const bagBeat = 1000 / 12;
+const generatorArt = orb ?? createWordsBag();
+
+function createWordsBag() {
+  // ASCII Motion, WORDS bag study v2. Static rows are in index.html. Only
+  // the ten columns above the opening change. Each triplet is column, row,
+  // glyph (h, s and o distinguish alternate colors of #, ; and .).
+  const frames = [
+    '', '', '46:56@66:',
+    '45:55#65:', '55:65h75:36:46@56:', '55:65*75:36:46#56:',
+    '54:64*74:25:35h45:', '64.74+84.25:35*45:36:46@56:', '24:34*44:64.74+84.36:46#56:',
+    '63o73s83o14.24+34.26:36h46:56@66:', '63o73;83o14.24+34.25:35*45:46:56#66:', '83:14o24s34o25:35*45:55h65:36:46@56:',
+    '13o23;33o83.15.25+35:45#55:65*75:', '13:83o15.25+35:45h55:65*75:', '13.34:44*54:64+74.15o25s35o36:46@56:',
+    '13o04o14;24o34:44*54:64+74.36:46#56:', '33.43+53.14:64o74s84o35:45h55:46:56@66:', '33.43+53.14.64o74;84o35:45*55:46:56#66:',
+    '23o33s43o14o34:44*54:74:45:55h65:', '22o32;42o34.44+54.74.45:55*65:36:46@56:', '32:34.44+54.74o45:55*65:36:46#56:',
+    '32.33o43s53o44.54+64.35:45h55:46:56@66:', '32o33o43;53o44.54+64.25:35*45:55#65:', '43:44o54s64o25:35*45:55h65:46:56@66:',
+    '43.24.34+44:54*64:45:55#65:', '43o53:24.34+44:54*64:45:55h65:', '43.53+63.14o24s34o44:54*64:46:56@66:',
+    '43.53+63.14o24;34o44:54*64:46:56#66:', '42o52s62o43.53+63.24:46:56@66h76:', '42o52;62o23.43.53+63.45:55#65*75:',
+    '52:23o43o53s63o45:55h65*75:', '51.42o52;62o44:54*64:55.65+75.36:46@56:', '51o52:44:54*64:35:45#55:65.75+85.',
+    '52.43.53+63.35:45h55:65o75s85o46:56@66:', '52o43.53+63.34:44*54:64o74;84o46:56#66:', '42o52s62o24:34*44:74:45:55h65:36:46@56:',
+    '42o52;62o24.34+44.84.35:45#55*65:', '52:23.33+43.44:54*64:84o35:45h55:', '51.23o33s43o34:44*54+64.46:56@66:',
+    '61o23o33;43o34:44*54:64+74.46:56#66:', '23:33.43+53.54o64s74o55:65h75:36:46@56:', '22.33.43+53.63;73o55:65*75:36:46#56:',
+    '22o32o42s52o63:54:64*74:25:35h45:', '32o42;52o63.64.74+84.25:35*45:46:56@66:', '42:63o14:24*34:64.74+84.46:56#66:',
+    '42.14.24+34.64o74s84o55:65h75:36:46@56:', '41o73o83;93o14.24+34.55:65*75:36:46#56:', '83:04o14s24o25:35h45:55:65*75:36:46@56:',
+    '03o13;23o83.54.64+74.25:35*45#55:', '13:83o64.74+84.25:35*45h55:', '03.24.34+44*54:64o74s84o46:56@66:',
+    '03o14.24+34:44*54:64o74;84o45:55#65:', '73:14o24s34.44+54.45:55h65:36:46@56:', '33.43+53.83.14o24;34o44:54*64:35:45#55:',
+    '33o43s53o83o24:44:54*64:35:45h55:', '13.33o43;53+63.34:44*54:36:46@56:', '42:13o43.53+63.34:44*54:35:45#55:',
+    '42.52s62o33.43+53.35:45h55:46:56@66:', '42o52;62o33.43+53.35:45*55#65:', '22o32s42o52:34:44*54:45:55h65:46:56@66:',
+    ''
+  ];
+  const pink = '#dda3c1', green = '#6d9b69', gold = '#916a19';
+  const colors = { '@': pink, '#': pink, h: green, '*': green, '+': gold, s: gold, o: '#e47769' };
+  const symbols = generatorObject.querySelector('.bag-symbols');
+  function show(frame) {
+    const cells = [];
+    for (let i = 0; i < frame.length; i += 3) {
+      const glyph = frame[i + 2];
+      const cell = document.createElementNS(generatorObject.namespaceURI, 'text');
+      cell.setAttribute('x', 78 + 6 * Number(frame[i]));
+      cell.setAttribute('y', 8 + 10 * Number(frame[i + 1]));
+      if (colors[glyph]) cell.setAttribute('fill', colors[glyph]);
+      cell.textContent = ({ h: '#', s: ';', o: '.' })[glyph] ?? glyph;
+      cells.push(cell);
+    }
+    symbols.replaceChildren(...cells);
+  }
+
+  let timer;
+  function sync() {
+    clearInterval(timer);
+    if (history.session.batches.length || document.hidden) return;
+    if (reducedMotion.matches) {
+      show(frames[12]);
+      return;
+    }
+    let index = 0;
+    show(frames[index]);
+    timer = setInterval(() => {
+      index = (index + 1) % frames.length;
+      show(frames[index]);
+    }, bagBeat);
+  }
+  document.addEventListener('visibilitychange', sync);
+  reducedMotion.addEventListener('change', sync);
+  return { sync };
+}
+
+function createWordOrb() {
+  const node = element('span', 'generate-object word-orb');
+  node.setAttribute('aria-hidden', 'true');
+  const surface = element('canvas');
+  surface.width = surface.height = 384;
+  const ctx = surface.getContext('2d');
+  node.append(surface);
+  // A decorative phrase, never added to session data. Only the server's words
+  // leave the orb. Fade the phrase away as those words emerge.
+  const phrase = element('span', 'orb-phrase');
+  const words = ['a', 'little', 'light', 'between', 'us'].map(word => element('span', '', word));
+  phrase.append(...words);
+  node.append(phrase);
+
+  const hover = matchMedia('(hover: hover) and (pointer: fine)');
+  let frame, last = 0, time = 0, heat = 0, x = 0, y = 0;
+  let goalX = 0, goalY = 0;
+  function point(dx, dy) {
+    const scale = 1 / Math.max(60, Math.hypot(dx, dy));
+    goalX = dx * scale;
+    goalY = dy * scale;
+  }
+  generate.addEventListener('pointermove', event => {
+    if (event.buttons || !hover.matches || reducedMotion.matches || !frame) return;
+    const r = node.getBoundingClientRect();
+    point(event.clientX - r.left - r.width / 2, event.clientY - r.top - r.height / 2);
+  });
+  generate.addEventListener('pointerleave', () => { if (!pull) point(0, 0); });
+
+  function paint(t) {
+    if (!ctx) return;
+    // Interfering waves move around the perimeter at different rates. Push the
+    // near edge toward the pointer and stretch the far side on a long pull.
+    const path = new Path2D();
+    for (let i = 0; i < 112; i++) {
+      const a = i * Math.PI / 56;
+      const u = Math.cos(a), v = Math.sin(a);
+      const along = u * x + v * y;
+      const radius = 148 + 10 * Math.sin(2 * a + 1.27 * t)
+        + 10 * Math.sin(3 * a - 1.51 * t + .8)
+        + 6 * Math.cos(4 * a + 1.8 * t + Math.sin(t))
+        + 4 * Math.sin(5 * a - 2.17 * t)
+        + 12 * along + 12 * heat * (2 * along * along - 1);
+      // Ease the longest lobes back inside the drawing surface.
+      const r = radius < 174 ? radius : 174 + 17 * Math.tanh((radius - 174) / 17);
+      path.lineTo(r * u, r * v);
+    }
+    path.closePath();
+    ctx.clearRect(0, 0, 384, 384);
+    ctx.save();
+    ctx.translate(192, 192);
+    // Nested, slightly offset contours diffuse the edge inward. The center
+    // stays dense while the outside takes on a warmer tint during a press.
+    const offsetX = 23 * Math.cos(t), offsetY = 23 * Math.sin(t);
+    for (let i = 0; i < 40; i++) {
+      const depth = i / 40;
+      const scale = 1 - depth * .58;
+      const warmth = heat * (1 - depth * .4);
+      ctx.fillStyle = `rgba(${112 + 151 * warmth}, ${113 + 9 * warmth + 95 * heat * Math.exp(-12 * depth)}, ${118 - 48 * warmth}, .095)`;
+      ctx.save();
+      ctx.translate(depth * offsetX, depth * offsetY);
+      ctx.scale(scale, scale);
+      ctx.fill(path);
+      ctx.restore();
+    }
+    ctx.restore();
+    words.forEach((word, i) => {
+      const wave = t * .72 + i * 1.7;
+      const dx = 4 * Math.sin(wave) + x * (i - 1);
+      const dy = 1.4 * Math.cos(wave) + y * (i - 1);
+      word.style.transform = `translate(${dx}cqw, ${dy}cqw) rotate(${5 * Math.sin(wave + t * .3)}deg)`;
+    });
+  }
+
+  function tick(now) {
+    if (now - last >= 1000 / 40) {
+      const dt = Math.min((now - last) / 1000, .06);
+      last = now;
+      const held = Boolean(pull) || generate.classList.contains('drawing');
+      heat += (Number(held) - heat) * (1 - Math.exp(-dt * (held ? 5 : 3)));
+      x += (goalX - x) * (1 - Math.exp(-dt * 10));
+      y += (goalY - y) * (1 - Math.exp(-dt * 10));
+      time += dt * (1 + heat * .6);
+      paint(time);
+    }
+    frame = requestAnimationFrame(tick);
+  }
+
+  function sync() {
+    cancelAnimationFrame(frame);
+    frame = null;
+    if (history.session.batches.length || document.hidden) {
+      x = y = heat = 0;
+      point(0, 0);
+      return;
+    }
+    if (reducedMotion.matches) {
+      x = y = heat = 0;
+      point(0, 0);
+      paint(0);
+    } else {
+      last = performance.now();
+      paint(time);
+      frame = requestAnimationFrame(tick);
+    }
+  }
+  document.addEventListener('visibilitychange', sync);
+  reducedMotion.addEventListener('change', sync);
+  return { node, point, sync };
+}
+
+// Capture on the button so a release beyond its bounds still counts. Small
+// movements stay native taps. Returning inside the threshold cancels a pull.
+let pull = null;
+const pullThreshold = 42;
+generate.addEventListener('pointerdown', (event) => {
+  if (busy || !event.isPrimary || event.button !== 0 || history.session.batches.length) return;
+  generate.setPointerCapture(event.pointerId);
+  pull = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false };
+});
+generate.addEventListener('pointermove', (event) => {
+  if (pull?.id !== event.pointerId) return;
+  const dx = event.clientX - pull.x, dy = event.clientY - pull.y;
+  const distance = Math.hypot(dx, dy);
+  if (!pull.moved && distance < 8) return;
+  pull.moved = true;
+  if (pull.armed !== (distance >= pullThreshold)) {
+    pull.armed = distance >= pullThreshold;
+    generate.classList.add('pulling');
+    generate.classList.toggle('armed', pull.armed);
+    $('generate-label').textContent = pull.armed ? 'Release' : 'Pull…';
+  }
+  if (reducedMotion.matches) return;
+  const resistance = 1 / (1 + distance / 130);
+  orb?.point(dx, dy);
+  generatorObject.style.translate = `${dx * resistance}px ${dy * resistance}px`;
+});
+function cancelPull() {
+  if (!pull) return;
+  pull = null;
+  generate.classList.remove('pulling', 'armed');
+  generatorObject.style.removeProperty('translate');
+  orb?.point(0, 0);
+  $('generate-label').textContent = 'Generate';
+}
+generate.addEventListener('pointerup', (event) => {
+  if (pull?.id !== event.pointerId) return;
+  if (!pull.moved) { cancelPull(); return; }
+  const release = pull.armed && Math.hypot(event.clientX - pull.x, event.clientY - pull.y) >= pullThreshold;
+  // A captured pointerup may also produce a click, even after a fast response.
+  suppressClick(generate);
+  const offset = generatorObject.style.translate;
+  cancelPull();
+  if (release) drawMaterial(true, offset);
+});
+generate.addEventListener('lostpointercapture', cancelPull);
+generate.addEventListener('pointercancel', cancelPull);
+window.addEventListener('blur', cancelPull);
+window.addEventListener('resize', cancelPull);
+reducedMotion.addEventListener('change', () => {
+  cancelPull();
+  generatorObject.style.removeProperty('translate');
+  finishSpill();
+});
+
+let spill = null;
+function finishSpill() {
+  if (!spill) return;
+  tray.classList.remove('spilling');
+  tray.style.removeProperty('--reveal-in');
+  spill.layer.remove();
+  for (const animation of spill.animations) animation.cancel();
+  spill = null;
+}
+// A new gesture always gets the real, stationary buttons immediately.
+for (const type of ['pointerdown', 'keydown', 'wheel', 'resize']) {
+  window.addEventListener(type, finishSpill, { capture: true, passive: true });
+}
+
+function spillWords(start, first) {
+  const bounds = tray.getBoundingClientRect();
+  const dock = generatorObject.getBoundingClientRect();
+  if (!bounds.height) return;
+  // Send a handful of visible cutouts to their real destinations, alternating
+  // left and right so consecutive words have room to separate.
+  const targets = [];
+  for (const word of tray.firstElementChild.querySelectorAll('.source-word')) {
+    const rect = word.getBoundingClientRect();
+    if (rect.left >= bounds.right || rect.top >= bounds.bottom) break;
+    targets.push({ word, rect });
+    if (targets.length === (first ? 10 : 5)) break;
+  }
+  if (!targets.length) return;
+  targets.sort((a, b) => a.rect.left - b.rect.left);
+  // Avoid overlaying text from several rows in the same flight path.
+  for (let i = targets.length - 1; i > 0; i--) {
+    if (targets[i].rect.left < targets[i - 1].rect.right) targets.splice(i - 1, 1);
+  }
+
+  // Temporary, non-interactive copies can fly outside the scrolling tray.
+  const layer = element('div', 'spill');
+  layer.setAttribute('aria-hidden', 'true');
+  document.body.append(layer);
+  const animations = [];
+  spill = { layer, animations };
+  const animate = (node, frames, duration, delay = 0, fill = 'both') => {
+    const animation = node.animate(frames, { duration, delay, fill });
+    animations.push(animation);
+    return animation;
+  };
+  const study = first && !orbTrial;
+  const maxSize = mobile.matches ? (study ? 144 : 108) : (study ? 120 : 84);
+  const size = first ? Math.min(maxSize, start.width * .8) : 30;
+  const x = first ? bounds.left + bounds.width / 2 : dock.left + dock.width / 2;
+  const aboveTray = study ? Math.max(size / 2, bounds.top - size / 2 - 80) : bounds.top - size - 60;
+  const y = first ? (mobile.matches ? aboveTray : 63) : dock.top + dock.height / 2;
+  const tilt = orbTrial ? 24 : first ? 0 : -130;
+  const pour = orbTrial ? (first ? 250 : 100) : (first ? 3 : 1) * bagBeat;
+  const fall = first ? 500 : 250;
+  const stagger = orbTrial ? (first ? 80 : 50) : bagBeat;
+  const last = pour + stagger * (targets.length - 1);
+  const copy = generatorObject.cloneNode(true);
+  if (!first) copy.classList.add('compact');
+  if (orb && first) {
+    // cloneNode copies the canvas element but not its pixels.
+    copy.querySelector('canvas').getContext('2d')?.drawImage(generatorObject.querySelector('canvas'), 0, 0);
+  }
+  copy.style.width = size + 'px';
+  layer.append(copy);
+  const pose = (cx, cy, rotation, scale) =>
+    `translate(${cx - size / 2}px, ${cy - size / 2}px) rotate(${rotation}deg) scale(${scale})`;
+  const at = rect => pose(rect.left + rect.width / 2, rect.top + rect.height / 2, 0, rect.width / size);
+  const ease = 'cubic-bezier(0.23, 1, 0.32, 1)';
+  const duration = last + fall;
+  animate(generatorObject, [{ opacity: 0 }, { opacity: 0 }], duration);
+  animate(copy, [
+    { transform: at(start), easing: ease },
+    { transform: pose(x, y, tilt, 1), offset: pour / duration },
+    { transform: pose(x, y - 6, study ? 0 : tilt + (orbTrial ? 20 : -14), orbTrial ? .82 : 1), offset: last / duration, easing: ease },
+    { transform: pose(dock.left + dock.width / 2, dock.top + dock.height / 2, 9, dock.width / size * 1.12),
+      offset: (last + duration) / (2 * duration), easing: ease },
+    { transform: pose(dock.left + dock.width / 2, dock.top + dock.height / 2, -3, dock.width / size * .97),
+      offset: 1 - 100 / duration, easing: ease },
+    { transform: at(dock) },
+  ], duration);
+  if (first && orb) {
+    animate(copy.querySelector('.orb-phrase'), [{ opacity: 1 }, { opacity: 0 }], 160, pour - 160);
+    animate(copy.querySelector('canvas'), [{ opacity: 1 }, { opacity: 0 }], 250, last);
+    animate(generatorObject, [{ opacity: 0 }, { opacity: 1 }], 160, last + 90, 'forwards');
+  } else if (first) {
+    // The three-beat tip hands off to one cutout per beat, then the
+    // small toolbar icon replaces the ASCII art.
+    animate(copy.querySelector('.bag-art'), [
+      { transform: 'rotate(-4deg) translateY(-3%)', easing: ease },
+      { transform: 'rotate(-155deg) translateY(-14%)', offset: pour / last },
+      { transform: 'rotate(-169deg) translateY(-14%)' },
+    ], last);
+    animate(copy.querySelector('.bag-symbols'), [
+      { transform: 'translateY(0)', opacity: 1 },
+      { transform: 'translateY(-22%)', opacity: 0 },
+    ], bagBeat * 2);
+    animate(copy, [{ opacity: 1 }, { opacity: 0 }], bagBeat * 2, last + bagBeat, 'forwards');
+    animate(generatorObject, [{ opacity: 0 }, { opacity: 1 }], bagBeat, last + bagBeat * 2, 'forwards');
+  }
+
+  // Crossfade the monochrome words into the real cutouts only after landing.
+  const reveal = orbTrial ? duration : duration - 160;
+  tray.style.setProperty('--reveal-in', reveal + 'ms');
+  tray.classList.add('spilling');
+  if (first) animate($('poem-hint'), [{ opacity: 0 }, { opacity: 1 }], 160, last);
+  let lastFlight;
+  for (let delay = pour; targets.length; delay += stagger) {
+    const { word, rect } = targets.length % 2 ? targets.pop() : targets.shift();
+    const style = orbTrial ? 'orb-word' : 'tone-' + sourceData.get(word.dataset.sourceKey).tone;
+    const paper = element('span', 'drag-piece ' + style, word.textContent);
+    paper.style.width = rect.width + 'px';
+    layer.append(paper);
+    const dx = x - (orbTrial ? 0 : size * .16) - rect.width / 2 - rect.left;
+    const dy = y + size * (study ? .48 : orbTrial ? .36 : .24) - rect.height / 2 - rect.top;
+    const angle = (dx < 0 ? 1 : -1) * (orbTrial ? 12 : 18 + targets.length % 5 * 9);
+    // The paper fans out, then falls under gravity and straightens on landing.
+    const frames = Array.from({ length: 9 }, (_, step) => {
+      const t = step / 8;
+      const left = rect.left + dx * (1 - t) ** 2;
+      const descent = orbTrial ? t * (.5 + t / 2) : t * t;
+      const top = rect.top + dy * (1 - descent);
+      const transform = `translate(${left}px, ${top}px) rotate(${angle * (1 - t)}deg)`;
+      return { transform, opacity: Math.min(1, t * (orbTrial ? 3 : 8)) };
+    });
+    lastFlight = animate(paper, frames, fall, delay);
+    if (orbTrial) lastFlight = animate(paper, [{ opacity: 1 }, { opacity: 0 }], 160, reveal, 'forwards');
+  }
+  lastFlight.onfinish = () => {
+    if (spill?.layer === layer) finishSpill();
+  };
+}
+
+generate.addEventListener('click', (event) => drawMaterial(event.detail > 0));
+async function drawMaterial(motion, offset = '') {
   if (busy || !ready) return;
-  busy = true; $('generate').setAttribute('aria-busy', 'true'); $('generate').disabled = true; $('generate').textContent = 'Drawing…';
-  notify('Drawing from your sources…');
+  finishSpill();
+  busy = true;
+  cancelPull();
+  if (offset) generatorObject.style.translate = offset;
+  generate.classList.toggle('drawing', motion);
+  $('clear-material').disabled = true;
+  generate.setAttribute('aria-busy', 'true');
+  generate.setAttribute('aria-disabled', 'true');
+  $('generate-label').textContent = 'Drawing…';
+  notify('Drawing from your sources…', orbTrial);
   const sessionId = history.session.id;
   const epoch = sessionEpoch;
   try {
@@ -496,10 +1078,46 @@ $('generate').addEventListener('click', async () => {
     if (!response.ok) throw new Error(batch.error || 'Generation failed. Try again.');
     if (history.session.id !== sessionId || epoch !== sessionEpoch) return;
     $('material-controls').open = false;
-    if (batch.lines.length) change((s) => { s.batches.push(batch); });
-    notify(batch.matchMessage || batch.message || 'Fresh material. Drag a word onto the sheet, or click one to place it.');
+    if (batch.generationMode === 'prepared-pool-v1') { batch.poolBatchId = batch.id; batch.id = newId(); batch.createdAt = new Date().toISOString(); }
+    if (batch.lines.length) {
+      if (mobile.matches) {
+        if ($('workspace').dataset.tray === 'closed') sizeTray('normal');
+        cancelPlacement();
+        trayAnchor = null;
+        selectedSources.clear();
+      }
+      const start = generatorObject.getBoundingClientRect();
+      const previous = history.session;
+      generatorObject.style.removeProperty('translate');
+      generate.classList.remove('drawing');
+      $('generate-label').textContent = 'Generate';
+      change((s) => { s.batches.push(batch); });
+      if (previous === history.session) return;
+      tray.scrollTop = 0;
+      if (motion && !reducedMotion.matches && generatorObject.animate) spillWords(start, !previous.batches.length);
+    }
+    notify(batch.matchMessage || batch.message || 'Fresh material. Drag a word onto the page.', !batch.message && !batch.matchMessage);
   } catch (error) { notify(error.message || 'Could not reach the generator. Your poem is unchanged.'); }
-  finally { busy = false; $('generate').removeAttribute('aria-busy'); $('generate').disabled = false; $('generate').textContent = 'Generate'; }
+  finally {
+    busy = false;
+    generatorObject.style.removeProperty('translate');
+    $('clear-material').disabled = false;
+    generate.classList.remove('drawing');
+    generate.removeAttribute('aria-busy');
+    generate.removeAttribute('aria-disabled');
+    $('generate-label').textContent = 'Generate';
+  }
+}
+$('clear-material').addEventListener('click', () => {
+  if (!ready || busy || !history.session.batches.length) return;
+  cancelPlacement();
+  selectedSources.clear();
+  trayAnchor = null;
+  change(clearMaterial);
+  if (history.session.batches.length) return;
+  if ($('workspace').dataset.tray === 'closed') sizeTray('normal');
+  generate.focus({ preventScroll: true });
+  notify('Material cleared. Undo to bring it back.');
 });
 $('recipe').addEventListener('change', renderSources);
 $('poem-title').addEventListener('input', () => change((s) => { s.title = $('poem-title').value; }, { render: false, group: 'title' }));
@@ -511,6 +1129,11 @@ $('undo').addEventListener('click', () => travel('undo'));
 $('redo').addEventListener('click', () => travel('redo'));
 document.addEventListener('keydown', (event) => {
   if (event.target.closest('textarea, input, [contenteditable]')) return;
+  if (event.key === 'Escape' && $('punctuation').open) {
+    $('punctuation').open = false;
+    $('punctuation').querySelector('summary').focus();
+    return;
+  }
   if (event.key === 'Escape') { hoveredCutout = null; contextDismissed = true; $('cutout-tools').hidden = true; cancelPlacement(); for (const panel of document.querySelectorAll('.control-panel')) { if (panel.open) { panel.open = false; panel.querySelector('summary').focus(); } } }
   if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'z' && !$('confirm-dialog').open && !inlineEdit) {
     event.preventDefault(); travel(event.shiftKey ? 'redo' : 'undo');
@@ -518,6 +1141,14 @@ document.addEventListener('keydown', (event) => {
 });
 async function exportFile(kind) {
   const text = kind === 'poem' ? poemText(history.session) : JSON.stringify(history.session);
+  if (catalog.deployment?.export === 'browser') {
+    const url = URL.createObjectURL(new Blob([text], { type: kind === 'poem' ? 'text/plain' : 'application/json' }));
+    const link = element('a', 'download-link', 'Download ' + kind);
+    link.href = url; link.download = kind === 'poem' ? 'korpis-poem.txt' : 'korpis-session.json';
+    notify('Your download is ready. '); $('message').append(link); link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 300000);
+    return;
+  }
   try {
     const response = await fetch('/api/export', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind, text }) });
     const result = await response.json();
@@ -578,7 +1209,6 @@ async function start() {
   catch { $('save-status').textContent = 'Recovery unavailable'; notify('Could not read your saved session. Reload to retry; existing browser data has not been overwritten.'); return; }
   ready = true;
   renderAll();
-  $('poem-title').disabled = false; $('add-word').disabled = false;
   $('save-status').textContent = loaded ? 'Saved locally' : 'Ready to write';
   $('workspace').setAttribute('aria-busy', 'false');
   try {
@@ -586,7 +1216,8 @@ async function start() {
     if (!response.ok) throw new Error();
     catalog = await response.json();
     $('recipe').replaceChildren(...catalog.recipes.map((recipe) => { const option = element('option', '', recipe.name); option.value = recipe.id; return option; }));
-    $('recipe').value = 'modernists'; $('recipe').disabled = false; $('generate').disabled = false; renderSources();
+    $('recipe').value = catalog.deployment ? 'full' : 'modernists';
+    if (catalog.deployment) notify('Draw from a prepared passage pool. Source matches cover original passages. Your writing stays in this browser.', true); $('recipe').disabled = false; $('generate').disabled = false; renderSources();
   } catch { notify('Sources could not load. You can keep writing; reload to reconnect to the generator.'); }
 }
 
@@ -596,18 +1227,30 @@ for (const [mark, name] of punctuation) {
   const node = button(mark, `Place ${name.toLowerCase()}`, () => {
     if (!ready) return;
     pending = groupPayload(node, { literal: mark, tone: 4 });
-    $('place-word').hidden = false; $('place-word').textContent = `Place ${mark}`;
+    $('punctuation').open = false;
+    $('place-word').hidden = false; $('place-word').textContent = mobile.matches ? `Tap to place ${mark} · Cancel ×` : `Place ${mark}`;
     $('desk-sheet').classList.add('placing'); $('place-word').focus({ preventScroll: true });
-    notify('Click the poem canvas, or press Enter, to place punctuation.');
+    notify(mobile.matches ? 'Tap the page to place punctuation.' : 'Click the poem canvas, or press Enter, to place punctuation.');
   }, 'punctuation-mark');
   node.addEventListener('pointerdown', (event) => beginDrag(event, node, { literal: mark, tone: 4 }));
   $('punctuation-tray').append(node);
 }
 
+$('punctuation').addEventListener('focusout', (event) => {
+  if (event.relatedTarget && !$('punctuation').contains(event.relatedTarget)) $('punctuation').open = false;
+});
+
 const matchTargets = new WeakMap();
 let matchQueue = [];
 let activeLookups = 0;
 async function lookupPhrase(text, refresh = false) {
+  if (catalog.deployment?.matches === 'prepared-passages') {
+    for (const batch of [...history.session.batches, ...(history.session.sourceBatches ?? [])]) {
+      const index = batch.lines.indexOf(text);
+      if (index >= 0 && batch.phraseMatches?.[index]) return validateMatchReport(batch.phraseMatches[index], text);
+    }
+    throw new Error('This free edition has source matches for original generated passages only.');
+  }
   if (!refresh && matchCache.has(text)) return matchCache.get(text);
   if (pendingMatches.has(text)) return pendingMatches.get(text);
   const promise = new Promise((resolve, reject) => { matchQueue.push({ text, resolve, reject }); pumpMatches(); });
@@ -636,6 +1279,7 @@ const matchObserver = new IntersectionObserver((entries) => {
 function showMatchHint(hint, report) {
   if (!hint.isConnected || !matchEnabled || !report.matches.length) return;
   hint.hidden = false;
+  if (mobile.matches) reflowTray();
   hint.textContent = 'also appears in…';
   hint.title = `${report.matches.length} ordered phrase matches. Inspect originals.`;
 }
@@ -647,8 +1291,9 @@ function attachMatchHint(article, text, stored) {
   if (stored) {
     try { validateMatchReport(stored, text); if (stored.matches.every((m) => catalog.corpora.find((c) => c.id === m.sourceId)?.sha256 === m.sourceHash)) matchCache.set(text, stored); } catch { /* Recheck instead of displaying malformed metadata. */ }
   }
-  matchTargets.set(passage, { hint, text });
-  matchObserver.observe(passage);
+  const target = mobile.matches ? passage.querySelector('.source-word') || passage : passage;
+  matchTargets.set(target, { hint, text });
+  matchObserver.observe(target);
 }
 function inspectText(id) {
   const ids = selectedBlocks.has(id) ? selectedBlocks : new Set([id]);

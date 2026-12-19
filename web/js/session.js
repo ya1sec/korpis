@@ -13,9 +13,12 @@ export function validateSession(value) {
   if (!value || ![1, 2].includes(value.version) || !id(value.id) || !text(value.title, 300) || !text(value.updatedAt, 100)) fail();
   if (!['batches', 'fragments', 'blocks'].every((key) => Array.isArray(value[key]) && value[key].length <= 2000)) fail();
   if (new TextEncoder().encode(JSON.stringify(value)).length > MAX_SESSION_BYTES || ![value.batches, value.fragments, value.blocks].every(unique)) fail();
+  const sources = value.sourceBatches === undefined ? [] : value.sourceBatches;
+  if (!Array.isArray(sources) || sources.length > 2000) fail();
   const generations = new Map();
-  for (const batch of value.batches) {
+  for (const batch of [...value.batches, ...sources]) {
     if (!batch || !id(batch.id) || !batch.recipe || !text(batch.recipe.name, 300) || !Array.isArray(batch.lines) || batch.lines.length > 12 || !batch.lines.every((line) => text(line))) fail();
+    if (generations.has(batch.id)) fail();
     if (!Array.isArray(batch.recipe.sources) || batch.recipe.sources.length > 50 || !batch.recipe.sources.every((s) => s && id(s.id) && Number.isFinite(s.weight) && s.weight > 0)) fail();
     if (batch.phraseMatches !== undefined) {
       if (!Array.isArray(batch.phraseMatches) || batch.phraseMatches.length !== batch.lines.length) fail();
@@ -61,8 +64,19 @@ export class History {
   redo() { if (this.future.length) { this.past.push(this.session); this.session = this.future.pop(); } }
 }
 
+// Fragments (including unused keeps) need the exact original lines and offsets
+// even after their batch has left the material canvas.
+export function clearMaterial(session) {
+  if (!session.batches.length) return;
+  const referenced = new Set(session.fragments.map((fragment) => fragment.generationId));
+  const retained = session.batches.filter((batch) => referenced.has(batch.id));
+  if (retained.length) (session.sourceBatches ??= []).push(...retained);
+  session.batches = [];
+}
+
 export function keep(session, generationId, line, start, end) {
-  const batch = session.batches.find((b) => b.id === generationId);
+  const batch = session.batches.find((b) => b.id === generationId)
+    ?? session.sourceBatches?.find((b) => b.id === generationId);
   const text = batch.lines[line].slice(start, end);
   if (!text.trim()) return;
   const fragment = { id: newId(), generationId, line, start, end, text };

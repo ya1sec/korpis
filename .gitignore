@@ -9,8 +9,30 @@ dist/
 .DS_Store
 *.swp
 
-# Workers local state and secrets
-.wrangler/
+# Rebuildable model files, including exports outside .local/.
+# The two tracked archive/po pickles are verified by the migration audit.
+*.pkl
+*.pkl.*
+*.pickle
+*.pickle.*
+*.joblib
+*-newline-[123].*.bin
+*-sentence-[123].*.bin
+/_pool/
+/public-site/
+/worker-models/
+
+# Local credentials and Workers state
+.env
+.env.*
+!.env.example
 .dev.vars
 .dev.vars.*
+!.dev.vars.example
+*.key
+*.pem
+*.p12
+*.pfx
+worker-preview-token
+.wrangler/
 workers/worker-configuration.d.ts

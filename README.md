@@ -1,3 +1,5 @@
+> Public free-plan deployment: see [workers/PUBLIC.md](workers/PUBLIC.md).
+
 # Korpis
 
 A local writing desk for making poems from Markov-generated language.
@@ -62,6 +64,14 @@ The generator uses weighted Markovify transitions with bounded walks (60 words) 
 The small Frost collection may yield no text under default settings; try another mixture or smaller context. Empty/partial generation is handled without losing work.
 
 Source editions, translations, and redistribution permissions remain unreviewed. The local HTTP server does not expose the raw collection, archive, or Git files. Review sources before making a public edition of the app.
+
+## Where Generate gets its words
+
+- The local Python app builds JSON models from the tracked sources and recipes in `data/`.
+- The [public Cloudflare Worker](workers/PUBLIC.md) draws from prepared passage batches in Workers Static Assets. The builder copies the allowed web files and generates the passage pool under `.local/public-site/`. Keep the small `workers/src/pool-manifest.json` with the code.
+- The separate [authenticated preview](workers/README.md) reads six binary models and their manifest from R2 when deployed. Its local build lives in `.local/worker-models/`.
+
+All three paths work without loading the two historical `archive/po/*.pkl` files. Keep those tracked for the migration hash checks. Leave new model outputs, exports and credentials out of Git.
 
 ## Layout
 

@@ -147,3 +147,40 @@ test('authored punctuation has no invented ancestry and participates in undo and
   h.undo(); assert.equal(h.session.blocks.length, 0);
   h.redo(); assert.equal(h.session.blocks[0].text, '—');
 });
+
+import { clearMaterial } from '../web/js/session.js';
+test('clear material preserves the poem and kept sources through undo, redo, and import', () => {
+  const session = spatialSession(fixture());
+  session.title = 'Moon';
+  session.blocks.pop(); // The second fragment is kept but not placed.
+  Object.assign(session.blocks[0], { text: 'edited', x: 65, y: 127, tone: 4 });
+  session.batches.push({ ...session.batches[0], id: 'unused' });
+  const h = new History(session);
+  h.change(clearMaterial);
+  assert.deepEqual(h.session.batches, []);
+  assert.deepEqual(h.session.sourceBatches, [session.batches[0]]);
+  assert.deepEqual(h.session.blocks, session.blocks);
+  assert.equal(poemText(h.session), poemText(session));
+  assert.deepEqual(h.session.fragments, session.fragments);
+  h.undo();
+  assert.deepEqual(h.session, session);
+  h.redo();
+  const imported = validateSession(JSON.parse(JSON.stringify(h.session)));
+  placeWord(imported, imported.fragments[1], 12, 35);
+  assert.equal(imported.blocks.at(-1).text, 'door opens');
+  imported.batches.push({ ...session.batches[0], id: 'fresh' });
+  clearMaterial(imported);
+  assert.deepEqual(validateSession(imported).sourceBatches, [session.batches[0]]);
+  imported.batches.push(session.batches[0]);
+  assert.throws(() => validateSession(imported));
+});
+test('clearing unused material releases it and an empty clear adds no history', () => {
+  const session = spatialSession(emptySession());
+  session.batches = fixture().batches;
+  const h = new History(session);
+  h.change(clearMaterial);
+  h.change(clearMaterial);
+  assert.deepEqual(h.session.batches, []);
+  assert.equal(h.session.sourceBatches, undefined);
+  assert.equal(h.past.length, 1);
+});

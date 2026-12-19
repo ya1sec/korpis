@@ -11,6 +11,17 @@ from .generation import Engine
 from .phrases import PhraseIndex
 
 MAX_BODY = 16_384
+WEB_ASSETS = {
+    '/': 'index.html',
+    '/styles.css': 'styles.css',
+    '/favicon.svg': 'favicon.svg',
+    '/fonts/departure-mono.woff2': 'fonts/departure-mono.woff2',
+    '/fonts/OFL.txt': 'fonts/OFL.txt',
+    '/js/colors.js': 'js/colors.js',
+    '/js/app.js': 'js/app.js',
+    '/js/session.js': 'js/session.js',
+    '/js/storage.js': 'js/storage.js',
+}
 
 
 def make_server(port=3000, engine=None):
@@ -60,13 +71,10 @@ def make_server(port=3000, engine=None):
                 else:
                     self._send(404, {'error': 'Export not found.'})
                 return
-            assets = {'/': 'index.html', '/styles.css': 'styles.css', '/favicon.svg': 'favicon.svg',
-                      '/fonts/departure-mono.woff2': 'fonts/departure-mono.woff2',
-                      '/js/colors.js': 'js/colors.js', '/js/app.js': 'js/app.js', '/js/session.js': 'js/session.js', '/js/storage.js': 'js/storage.js'}
-            if path not in assets:
+            if path not in WEB_ASSETS:
                 self._send(404, {'error': 'Not found.'})
                 return
-            file = web_root / assets[path]
+            file = web_root / WEB_ASSETS[path]
             self._send(200, file.read_bytes(), (mimetypes.guess_type(file.name)[0] or 'text/plain') + '; charset=utf-8')
 
         def do_POST(self):

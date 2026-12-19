@@ -1,8 +1,9 @@
+import { randomBytes } from 'node:crypto';
 import { Miniflare, convertV4MiniflareOptions } from 'miniflare';
 import { readFile } from 'node:fs/promises';
 export const artifactDir = new URL('../../.local/worker-models/', import.meta.url);
 export const bundle = new URL('../../.local/worker-dist/index.js', import.meta.url);
-export const token = 'local-test-only-token-at-least-24-characters';
+export const token = randomBytes(32).toString('hex');
 export async function runtime(options = {}) {
   const config = JSON.parse(await readFile(new URL('../wrangler.jsonc', import.meta.url), 'utf8'));
   const mf = new Miniflare(convertV4MiniflareOptions({ modules: true, modulesRoot: new URL('../../', import.meta.url).pathname, scriptPath: bundle.pathname,
