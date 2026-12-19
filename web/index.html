@@ -5,6 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#f7f6f1">
     <title>Korpis — word collage</title>
+    <meta name="description" content="Pull words from a bag and arrange them into a poem.">
+    <link rel="canonical" href="https://korpis.ya1sec.workers.dev/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://korpis.ya1sec.workers.dev/">
+    <meta property="og:title" content="Korpis — word collage">
+    <meta property="og:description" content="Pull words from a bag and arrange them into a poem.">
+    <meta property="og:image" content="https://korpis.ya1sec.workers.dev/words-bag.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="A five-color ASCII drawstring bag labeled WORDS on a cream background.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Korpis — word collage">
+    <meta name="twitter:description" content="Pull words from a bag and arrange them into a poem.">
+    <meta name="twitter:image" content="https://korpis.ya1sec.workers.dev/words-bag.png">
+    <meta name="twitter:image:alt" content="A five-color ASCII drawstring bag labeled WORDS on a cream background.">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/styles.css">
   </head>
@@ -46,25 +62,12 @@
           </div>
           <button class="mobile-only" id="tray-grip" aria-controls="material" aria-label="Expand word tray" aria-expanded="true"></button>
           <button id="generate" class="generate-trigger" type="button" aria-controls="material" disabled>
-            <svg class="generate-object word-bag" viewBox="0 0 216 216" aria-hidden="true" fill="#355c78">
+            <svg class="generate-object word-bag" viewBox="0 0 385 385" aria-hidden="true" fill="#7199c1">
               <g class="bag-art">
-                <g class="bag-symbols"></g>
-                <text x="78" y="78">\<tspan x="132">/</tspan></text>
-                <text x="84" y="88">\______/</text>
-                <text x="72" y="98">--(======)--</text>
-                <text x="66" y="108">.-'<tspan x="132">'-.</tspan></text>
-                <text x="60" y="118">/<tspan x="150">\</tspan></text>
-                <text x="54" y="128">/<tspan x="156">\</tspan></text>
-                <text x="48" y="138">|<tspan x="162">|</tspan></text>
-                <text x="48" y="148">|<tspan x="162">|</tspan></text>
-                <text x="48" y="158">|<tspan x="96" fill="#916a19">WORDS</tspan><tspan x="162">|</tspan></text>
-                <text x="48" y="168">|<tspan x="162">|</tspan></text>
-                <text x="48" y="178">|<tspan x="162">|</tspan></text>
-                <text x="54" y="188">\<tspan x="156">/</tspan></text>
-                <text x="60" y="198">'.<tspan x="144">.'</tspan></text>
-                <text x="72" y="208">'----------'</text>
+                <image href="/words-bag.svg" x="13.5" width="358" height="385"/>
+                <g class="bag-symbols" text-anchor="middle"></g>
               </g>
-              <path class="bag-icon" fill="none" stroke="currentColor" stroke-width="12" d="M67 24l19 38h44l19-38M64 64h88M85 68c-80 47-69 126 23 126s103-79 23-126"/>
+              <path class="bag-icon" transform="scale(1.7824)" fill="none" stroke="currentColor" stroke-width="12" d="M67 24l19 38h44l19-38M64 64h88M85 68c-80 47-69 126 23 126s103-79 23-126"/>
             </svg>
             <span id="generate-label">Generate</span>
           </button>

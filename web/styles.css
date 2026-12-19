@@ -215,7 +215,7 @@ button, summary { -webkit-tap-highlight-color: transparent; }
 }
 .desk-utilities > * { pointer-events: auto; }
 #punctuation { margin-left: auto; position: relative; }
-#clear-material, #punctuation summary {
+#clear-material, #punctuation summary, .empty-tray #generate-label {
   display: flex; align-items: center; gap: 10px; min-height: 44px; list-style: none;
   background: #fffffff5; color: #47474c; font: 400 14px/1.4 system-ui, sans-serif;
   letter-spacing: -.005em; padding: 0 14px; box-shadow: var(--control-shadow); border-radius: 6px;
@@ -226,7 +226,8 @@ button, summary { -webkit-tap-highlight-color: transparent; }
 #punctuation[open] summary span { transform: rotate(45deg); }
 #punctuation[open] summary, #clear-material:active:enabled { background: #f1f1ef; color: #18181b; }
 @media (hover: hover) and (pointer: fine) {
-  #punctuation summary:hover, #clear-material:enabled:hover { background: #f7f7f5; color: #18181b; }
+  #punctuation summary:hover, #clear-material:enabled:hover,
+  .empty-tray .generate-trigger:enabled:hover #generate-label { background: #f7f7f5; color: #18181b; }
 }
 #punctuation-tray {
   position: absolute; right: 0; bottom: calc(100% + 8px); display: grid; grid-template-columns: repeat(6, 40px);
@@ -457,13 +458,18 @@ dialog::backdrop { background: #ffffffb8; backdrop-filter: blur(2px); }
 }
 .empty-tray .generate-object { width: clamp(120px, 22vh, 192px); }
 .empty-tray #generate-label {
-  background: #161616; color: white; padding: 9px 18px;
-  font: 500 17px/1.2 Arial, sans-serif; letter-spacing: -.4px;
+  justify-content: center; min-width: 103px; min-height: 38px;
+  transition: inherit;
 }
-.empty-tray .generate-trigger:disabled #generate-label { background: #656560; }
-.empty-tray .generate-trigger:active #generate-label { background: #414141; }
-.empty-tray .generate-trigger.armed #generate-label { background: #eaeae8; color: #151515; }
-.empty-tray #generate-label { min-width: 103px; }
+.empty-tray .generate-trigger:enabled:active #generate-label {
+  background: #efeee9; box-shadow: 0 0 0 1px #16161618;
+}
+.empty-tray .generate-trigger.armed:enabled #generate-label {
+  background: #fff; color: #18181b; box-shadow: 0 0 0 1px #16161640;
+}
+.empty-tray .generate-trigger:is(:disabled, [aria-busy="true"]) #generate-label {
+  background: #f5f5f2; color: #62625f;
+}
 .empty-tray .generate-trigger.pulling { cursor: grabbing; scale: 1; }
 .empty-tray .generate-trigger.pulling .generate-object { transition: none; }
 .empty-tray .passages { display: none; }
@@ -474,19 +480,20 @@ dialog::backdrop { background: #ffffffb8; backdrop-filter: blur(2px); }
 @keyframes reveal-material { from { opacity: 0; } }
 .empty-tray .generate-trigger:active { opacity: 1; }
 .spill .generate-object { z-index: 1; }
-/* ASCII Motion v2. The 6 × 10 character cells retain the study's aspect. */
+/* Match the five-ink print above the drawstring. */
 .word-bag text {
   font: 10px/1 Menlo, "SF Mono", Monaco, Consolas, "Courier New", monospace;
-  white-space: pre; letter-spacing: normal; font-variant-ligatures: none;
+  font-variant-ligatures: none;
+  text-shadow: -.65px -.85px 0 #fff, .55px .8px .55px #837e7229;
 }
 .bag-art { transform-origin: center; }
 .empty-tray .bag-trigger, .empty-tray .bag-trigger:hover:not(:disabled) {
-  padding: 0; gap: 12px; cursor: grab;
+  padding: 0; gap: 24px; cursor: grab;
 }
 .empty-tray .bag-trigger.pulling { cursor: grabbing; }
-.empty-tray .bag-trigger .word-bag { width: min(44vw, clamp(204px, 41dvh, 360px)); }
-.empty-tray .bag-trigger.armed #generate-label { color: #e5bd5b; background: black; }
-.empty-tray .bag-trigger:focus-visible { outline-offset: 4px; }
+.empty-tray .bag-trigger .word-bag { width: min(44vw, clamp(204px, 43dvh, 385px)); }
+.empty-tray .generate-trigger:focus-visible { outline: none; }
+.empty-tray .generate-trigger:focus-visible #generate-label { outline: 2px solid #2b35c9; outline-offset: 3px; }
 .empty-tray .bag-icon, .spill .word-bag:not(.compact) .bag-icon,
 .desk:not(.empty-tray) .bag-art, .spill .compact .bag-art { display: none; }
 @media screen and (max-width: 700px), screen and (max-height: 500px) and (pointer: coarse) {
@@ -494,12 +501,12 @@ dialog::backdrop { background: #ffffffb8; backdrop-filter: blur(2px); }
   .empty-tray .generate-trigger, .empty-tray .generate-trigger:hover:not(:disabled) {
     position: relative; padding: 6px 18px 0; gap: 8px; margin: 0 auto clamp(14px, 4dvh, 40px);
   }
-  .empty-tray #generate-label { font-size: 16px; min-width: 100px; }
+  .empty-tray #generate-label { min-width: 100px; min-height: 37px; }
   .empty-tray #poem-hint { top: 48%; }
   .tray-bar .generate-object { width: 22px; }
   .empty-tray .tray-bar .generate-object { width: clamp(76px, 18dvh, 144px); }
   .empty-tray .tray-bar .bag-trigger, .empty-tray .tray-bar .bag-trigger:hover:not(:disabled) {
-    padding: 0; gap: 10px;
+    padding: 0; gap: 18px;
   }
   .empty-tray .tray-bar .word-bag { width: min(75vw, clamp(98px, 34dvh, 288px)); }
   @media (max-height: 500px) {
@@ -508,6 +515,7 @@ dialog::backdrop { background: #ffffffb8; backdrop-filter: blur(2px); }
   }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .word-bag .bag-symbols text { font-size: 13px; }
   .empty-tray .generate-trigger .generate-object { transition: transform 160ms var(--control-ease), translate 160ms var(--control-ease); }
   .empty-tray .generate-trigger.drawing .generate-object { transition: none; }
   .empty-tray .bag-trigger:enabled:active .word-bag { transform: scale(.97); }
@@ -533,9 +541,6 @@ dialog::backdrop { background: #ffffffb8; backdrop-filter: blur(2px); }
 @media (prefers-reduced-motion: reduce) {
   .empty-tray .orb-trigger:active canvas, .empty-tray .orb-trigger.armed canvas { opacity: .86; }
 }
-.empty-tray .orb-trigger[aria-busy="true"] #generate-label { background: #525154; }
-.empty-tray .orb-trigger:active #generate-label { color: white; background: #5b5452; }
-.empty-tray .orb-trigger.armed #generate-label { color: #312420; background: #f6d5c6; }
 .empty-tray .orb-trigger:enabled { cursor: grab; }
 .empty-tray .orb-trigger.pulling:enabled { cursor: grabbing; }
 .spill .orb-word { color: #424044; background: transparent; }

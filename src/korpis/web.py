@@ -15,6 +15,8 @@ WEB_ASSETS = {
     '/': 'index.html',
     '/styles.css': 'styles.css',
     '/favicon.svg': 'favicon.svg',
+    '/words-bag.svg': 'words-bag.svg',
+    '/words-bag.png': 'words-bag.png',
     '/fonts/departure-mono.woff2': 'fonts/departure-mono.woff2',
     '/fonts/OFL.txt': 'fonts/OFL.txt',
     '/js/colors.js': 'js/colors.js',
@@ -75,7 +77,10 @@ def make_server(port=3000, engine=None):
                 self._send(404, {'error': 'Not found.'})
                 return
             file = web_root / WEB_ASSETS[path]
-            self._send(200, file.read_bytes(), (mimetypes.guess_type(file.name)[0] or 'text/plain') + '; charset=utf-8')
+            content_type = mimetypes.guess_type(file.name)[0] or 'text/plain'
+            if content_type.startswith('text/'):
+                content_type += '; charset=utf-8'
+            self._send(200, file.read_bytes(), content_type)
 
         def do_POST(self):
             if not self._local():

@@ -696,9 +696,8 @@ const bagBeat = 1000 / 12;
 const generatorArt = orb ?? createWordsBag();
 
 function createWordsBag() {
-  // ASCII Motion, WORDS bag study v2. Static rows are in index.html. Only
-  // the ten columns above the opening change. Each triplet is column, row,
-  // glyph (h, s and o distinguish alternate colors of #, ; and .).
+  // Keep the v2 pop timing. Triplets encode column, row and symbol.
+  // Project the animated marks onto the opening of the five-ink print.
   const frames = [
     '', '', '46:56@66:',
     '45:55#65:', '55:65h75:36:46@56:', '55:65*75:36:46#56:',
@@ -722,21 +721,34 @@ function createWordsBag() {
     '42.52s62o33.43+53.35:45h55:46:56@66:', '42o52;62o33.43+53.35:45*55#65:', '22o32s42o52:34:44*54:45:55h65:46:56@66:',
     ''
   ];
-  const pink = '#dda3c1', green = '#6d9b69', gold = '#916a19';
-  const colors = { '@': pink, '#': pink, h: green, '*': green, '+': gold, s: gold, o: '#e47769' };
+  const colors = {
+    '@': '#dda3c1', '#': '#dda3c1', h: '#6d9b69', '*': '#e47769',
+    '+': '#e0be69', s: '#e0be69', o: '#e47769',
+  };
+  const glyphs = { h: '*', '#': '+', '@': '*', s: ':', o: '.' };
   const symbols = generatorObject.querySelector('.bag-symbols');
+  const marks = [];
+  function mark(index, x, y, glyph, color) {
+    let cell = marks[index];
+    if (!cell) {
+      cell = document.createElementNS(generatorObject.namespaceURI, 'text');
+      symbols.append(cell);
+      marks.push(cell);
+    }
+    cell.setAttribute('x', 192.5 + x * 6);
+    cell.setAttribute('y', 7 + y * 7);
+    cell.setAttribute('fill', color);
+    cell.textContent = glyph;
+  }
   function show(frame) {
-    const cells = [];
     for (let i = 0; i < frame.length; i += 3) {
       const glyph = frame[i + 2];
-      const cell = document.createElementNS(generatorObject.namespaceURI, 'text');
-      cell.setAttribute('x', 78 + 6 * Number(frame[i]));
-      cell.setAttribute('y', 8 + 10 * Number(frame[i + 1]));
-      if (colors[glyph]) cell.setAttribute('fill', colors[glyph]);
-      cell.textContent = ({ h: '#', s: ';', o: '.' })[glyph] ?? glyph;
-      cells.push(cell);
+      // Fan out from the mouth as the symbols rise.
+      const rise = 6 - Number(frame[i + 1]);
+      const x = (Number(frame[i]) - 4.5) * (1.6 + rise * .18);
+      mark(i / 3, x, 5 - rise * 1.65, glyphs[glyph] ?? glyph, colors[glyph] ?? '#7199c1');
     }
-    symbols.replaceChildren(...cells);
+    while (marks.length > frame.length / 3) marks.pop().remove();
   }
 
   let timer;
@@ -744,7 +756,15 @@ function createWordsBag() {
     clearInterval(timer);
     if (history.session.batches.length || document.hidden) return;
     if (reducedMotion.matches) {
-      show(frames[12]);
+      // Seven loose marks from the still in Paper.
+      show('');
+      mark(0, -3, 0, '+', '#7199c1');
+      mark(1, 2, 2, '*', '#e47769');
+      mark(2, -1, 3, ':', '#dda3c1');
+      mark(3, -6, 4, '.', '#6d9b69');
+      mark(4, 5, 4, '+', '#e0be69');
+      mark(5, 5, 5, '.', '#e4776980');
+      mark(6, 6, 5, ':', '#e47769a1');
       return;
     }
     let index = 0;

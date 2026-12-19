@@ -31,7 +31,18 @@ test('public Worker serves UI, streams batches, protects internal files, and lim
   const request = (path,input,extra={}) => mf.dispatchFetch(`http://localhost${path}`,{
     method:'POST',headers:{'Content-Type':'application/json','CF-Connecting-IP':'192.0.2.1',...extra},body:JSON.stringify(input)});
   try {
-    assert.equal((await mf.dispatchFetch('http://localhost/')).status,200);
+    const home = await mf.dispatchFetch('http://localhost/');
+    assert.equal(home.status, 200);
+    const html = await home.text();
+    const card = new URL('https://korpis.ya1sec.workers.dev/words-bag.png');
+    assert.ok(html.includes(`property="og:image" content="${card.href}"`));
+    assert.ok(html.includes(`name="twitter:image" content="${card.href}"`));
+    const image = await mf.dispatchFetch(card.href);
+    assert.equal(image.status, 200);
+    assert.equal(image.headers.get('Content-Type').split(';')[0], 'image/png');
+    const png = Buffer.from(await image.arrayBuffer());
+    assert.equal(png.readUInt32BE(16), 1200);
+    assert.equal(png.readUInt32BE(20), 630);
     assert.equal((await mf.dispatchFetch('http://localhost/_pool/catalog.json')).status,404);
     assert.equal((await mf.dispatchFetch('http://localhost/api/catalog')).status,200);
     const catalog = await (await mf.dispatchFetch('http://localhost/api/catalog')).json();
