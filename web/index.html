@@ -48,18 +48,14 @@
             <label class="match-toggle"><input id="show-matches" type="checkbox"> Show phrase matches</label>
             <button class="area-select" aria-pressed="false">Select an area</button>
             <p class="help desktop-help">Drag empty space around words, then drag the selection to the poem. Shift-click or Shift-Space adds individual words.</p>
-            <p class="help mobile-only">Swipe sideways for more words. Drag up to place a copy, or tap a word and then the page.</p>
+            <p class="help mobile-only">Scroll the tray for earlier words. Hold a word to lift it, then drag it onto the page. Or tap a word, then tap the page.</p>
             <details id="kept" hidden><summary>Kept material</summary><div id="fragments"></div></details>
             <div class="session-actions"><button id="export-session">Export session</button><button id="import-session">Import…</button><button id="new-session">New…</button></div>
             <p class="help">Session exports preserve placement, sources, and text.</p>
           </div>
         </details>
         <div class="tray-bar">
-          <div class="mobile-only tray-pages">
-            <button id="previous-page" aria-label="Previous words" disabled><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
-            <span id="tray-count" aria-live="polite"></span>
-            <button id="next-page" aria-label="Next words" disabled><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
-          </div>
+          <span class="mobile-only" id="tray-count" aria-live="polite"></span>
           <button class="mobile-only" id="tray-grip" aria-controls="material" aria-label="Expand word tray" aria-expanded="true"></button>
           <button id="generate" class="generate-trigger" type="button" aria-controls="material" disabled>
             <svg class="generate-object word-bag" viewBox="0 0 385 385" aria-hidden="true" fill="#7199c1">
@@ -73,7 +69,7 @@
           </button>
         </div>
         <input id="session-file" type="file" accept=".json,application/json" hidden>
-        <div id="material" class="passages" aria-label="Source word canvas"></div>
+        <div id="material" class="passages" role="region" aria-label="Word tray" tabindex="0"></div>
       </section>
       <section class="poem-panel" aria-labelledby="poem-heading">
         <h2 id="poem-heading" class="sr-only">Poem canvas</h2>

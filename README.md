@@ -33,7 +33,7 @@ Version 2 sessions add spatial coordinates and ink choices to poem blocks. Versi
 
 The app saves after changes to IndexedDB in this browser. It reports **Saved locally** only when the write completes. A failed save leaves the current work on screen and prompts you to export. Browser data can be cleared; exported sessions are your portable backups. Only one writing tab at a time can save on browsers supporting Web Locks. New-session and import actions ask before replacing work.
 
-On mobile, the two canvases stack vertically and scroll independently. Both tool panels start collapsed. The cutout palette computes sRGB contrast and adjusts foreground colors to meet at least 4.5:1 while keeping the colored paper backgrounds.
+On mobile, swipe up in the word tray to browse older material. Generate adds words at the top. Hold a word until it lifts, then drag it onto the page, or tap a word and then tap the page. Cutouts on the page can be moved immediately. Both tool panels start collapsed. The cutout palette computes sRGB contrast and adjusts foreground colors to meet at least 4.5:1 while keeping the colored paper backgrounds.
 
 ## Optional phrase matching
 

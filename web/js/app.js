@@ -90,7 +90,8 @@ function renderStatus() {
   $('poem-title').disabled = !ready || mobile.matches;
   $('poem-hint').hidden = history.session.blocks.length > 0;
   const empty = !history.session.batches.length;
-  $('poem-hint').firstElementChild.textContent = empty ? `Pull or press the ${orbTrial ? 'orb' : 'bag'} for words.` : 'Drag a word here.';
+  $('poem-hint').firstElementChild.textContent = empty ? `Pull or press the ${orbTrial ? 'orb' : 'bag'} for words.`
+    : mobile.matches ? 'Hold a word to drag it here.' : 'Drag a word here.';
   $('poem-hint').lastElementChild.textContent = empty ? 'Drag them here to make a poem.'
     : mobile.matches ? 'Or tap a word, then tap the page.' : 'Or click a word, then click the page.';
   $('clear-material').hidden = empty;
@@ -110,39 +111,10 @@ function renderSources() {
     return `${c?.title || s.id}${c?.author ? ' — ' + c.author : ''} (${s.weight}×)`;
   }).join(' · ') : 'Sources unavailable.';
 }
-// Keep the original passage nodes, offsets and match hints. On a phone CSS
-// flows them into horizontal pages, leaving vertical gestures for lifting.
 const mobile = matchMedia('(max-width: 700px), (max-height: 500px) and (pointer: coarse)');
 const tray = $('material');
 const grip = $('tray-grip');
-let trayPage = 0;
-let trayAnchor = null;
 let trayResize = null;
-let traySwipe = null;
-function pageCount() {
-  return Math.max(1, Math.round(tray.scrollWidth / (tray.clientWidth || 1)));
-}
-function showTrayPage(index, remember = true) {
-  if (!mobile.matches || !tray.clientHeight) return;
-  const total = pageCount();
-  trayPage = Math.max(0, Math.min(index, total - 1));
-  tray.scrollLeft = trayPage * tray.clientWidth;
-  const label = history.session.batches.length ? `${trayPage + 1} / ${total}` : '';
-  $('tray-count').parentElement.hidden = !label;
-  if ($('tray-count').textContent !== label) $('tray-count').textContent = label;
-  $('previous-page').disabled = !trayPage;
-  $('next-page').disabled = trayPage >= total - 1;
-  if (!remember) return;
-  const edge = tray.getBoundingClientRect().left;
-  const first = [...tray.querySelectorAll('.source-word')].find(n => n.getBoundingClientRect().left >= edge - 1);
-  trayAnchor = first?.dataset.sourceKey;
-}
-function reflowTray() {
-  if (!mobile.matches || !tray.clientHeight) return;
-  const anchor = trayAnchor && [...tray.querySelectorAll('.source-word')].find(n => n.dataset.sourceKey === trayAnchor);
-  const offset = anchor && anchor.getBoundingClientRect().left - tray.getBoundingClientRect().left + tray.scrollLeft;
-  showTrayPage(anchor ? Math.floor((offset + 1) / tray.clientWidth) : 0, !anchor);
-}
 function sizeTray(size) {
   cancelPlacement();
   $('workspace').dataset.tray = size;
@@ -150,18 +122,8 @@ function sizeTray(size) {
   for (const n of tray.querySelectorAll('.selected')) { n.classList.remove('selected'); n.setAttribute('aria-pressed', 'false'); }
   grip.setAttribute('aria-expanded', String(size !== 'closed'));
   grip.setAttribute('aria-label', size === 'closed' ? 'Open word tray' : size === 'expanded' ? 'Collapse word tray' : 'Expand word tray');
-  reflowTray();
   updateContextTools();
 }
-function pageBy(delta) {
-  if ($('workspace').dataset.tray === 'closed') sizeTray('normal');
-  cancelPlacement();
-  selectedSources.clear();
-  paintSelection();
-  showTrayPage(trayPage + delta);
-}
-$('previous-page').onclick = () => pageBy(-1);
-$('next-page').onclick = () => pageBy(1);
 grip.onclick = () => {
   const current = $('workspace').dataset.tray;
   sizeTray(current === 'expanded' ? 'closed' : current === 'closed' ? 'normal' : 'expanded');
@@ -180,36 +142,21 @@ grip.onpointerup = event => {
   suppressClick(grip);
   sizeTray(dy < 0 ? 'expanded' : 'closed');
 };
-tray.addEventListener('pointerdown', event => {
-  if (!mobile.matches || !event.isPrimary || areaMode || event.button !== 0 || event.target.closest('.match-hint')) return;
-  if (!event.target.closest('.source-word')) tray.setPointerCapture(event.pointerId);
-  traySwipe = { id: event.pointerId, x: event.clientX, y: event.clientY, active: false };
+// Let the browser scroll, including swipes starting on a word. A held word
+// needs to cancel the first touchmove before the browser takes over the pan.
+tray.addEventListener('touchmove', event => {
+  if (drag?.holdTimer && drag.moved && event.touches.length === 1 && event.cancelable) event.preventDefault();
+}, { passive: false });
+tray.addEventListener('scroll', () => {
+  if (pending?.tapToPlace && pending.items[0].source) cancelPlacement();
 });
-function swipeTray(event) {
-  if (traySwipe?.id !== event.pointerId || drag?.moved) return false;
-  const dx = event.clientX - traySwipe.x, dy = event.clientY - traySwipe.y;
-  if (!traySwipe.active && Math.abs(dx) >= 7 && Math.abs(dx) > Math.abs(dy) * 2.4) traySwipe.active = true;
-  if (!traySwipe.active) return false;
-  // An initially sideways reach can still turn into an upward drag.
-  if (drag && dy < -25 && Math.abs(dx) < Math.abs(dy) * 2.4) {
-    tray.scrollLeft = trayPage * tray.clientWidth;
-    traySwipe = null;
-    return false;
-  }
-  tray.scrollLeft = trayPage * tray.clientWidth - dx;
-  return true;
-}
-tray.addEventListener('focusin', event => {
-  if (!mobile.matches || !event.target.matches(':focus-visible') || !tray.clientWidth) return;
-  const offset = event.target.getBoundingClientRect().left - tray.getBoundingClientRect().left + tray.scrollLeft;
-  showTrayPage(Math.floor((offset + 1) / tray.clientWidth));
+tray.addEventListener('contextmenu', event => {
+  if (mobile.matches && event.target.closest('.source-word')) event.preventDefault();
 });
-new ResizeObserver(reflowTray).observe(tray);
 mobile.addEventListener('change', () => {
   if (mobile.matches && inlineEdit) finishInlineEdit(true);
   cancelPlacement();
   tray.scrollLeft = tray.scrollTop = 0;
-  reflowTray();
   if (ready) { renderBlocks(); renderStatus(); }
 });
 for (const id of ['undo', 'redo']) {
@@ -230,12 +177,11 @@ function dragPosition(event, current) {
 }
 function clearDrag() {
   if (drag) {
+    clearTimeout(drag.holdTimer);
     drag.ghost?.remove();
     for (const item of drag.items) item.node.classList.remove('lifting');
     drag = null;
   }
-  if (traySwipe?.active) showTrayPage(trayPage);
-  traySwipe = null;
   $('desk-sheet').classList.remove('drag-target');
 }
 window.addEventListener('blur', clearDrag);
@@ -254,21 +200,25 @@ function chooseSource(source, tone, node = null, event = null) {
   $('desk-sheet').classList.add('placing');
   $('place-word').hidden = false;
   $('place-word').textContent = pending.items.length > 1 ? `Place ${pending.items.length} words` : 'Place word';
-  if (mobile.matches) {
+  // Keyboard and assistive activation keep a focused Place button on small screens.
+  pending.tapToPlace = mobile.matches && event?.detail > 0;
+  if (pending.tapToPlace) {
     const label = pending.items.length > 1 ? pending.items.length + ' words' : node?.textContent.slice(0, 20) || 'word';
     $('place-word').textContent = `Tap the page for “${label}” · ×`;
   }
   $('place-word').focus({ preventScroll: true });
-  notify('Click the poem canvas to place a copy, or press Enter. Escape cancels.');
+  notify(pending.tapToPlace ? 'Tap the page to place a copy.' : 'Click the poem canvas to place a copy, or press Enter. Escape cancels.');
 }
 function renderMaterial() {
+  if (drag?.holdTimer) clearDrag();
+  const scrollTop = tray.scrollTop;
   matchObserver.disconnect();
   sourceData.clear();
   cancelPull();
   finishSpill();
   $('workspace').classList.toggle('empty-tray', !history.session.batches.length);
   generatorArt.sync();
-  $('material').replaceChildren(...history.session.batches.slice().reverse().map((batch, reverseIndex) => {
+  tray.replaceChildren(...history.session.batches.slice().reverse().map((batch, reverseIndex) => {
     const article = element('article', 'batch');
     article.append(element('p', 'batch-label', `${String(history.session.batches.length - reverseIndex).padStart(2, '0')} — ${batch.recipe.name}`));
     batch.lines.forEach((line, index) => {
@@ -294,10 +244,14 @@ function renderMaterial() {
     });
     return article;
   }));
-  reflowTray();
+  tray.scrollTop = scrollTop;
+  const total = sourceData.size + (sourceData.size === 1 ? ' word' : ' words');
+  const batches = history.session.batches.length;
+  const label = batches > 1 ? total + ' · ' + batches + ' batches' : total;
+  if ($('tray-count').textContent !== label) $('tray-count').textContent = label;
   // Previously kept material remains available even when it was never added.
   $('fragments').replaceChildren(...history.session.fragments.filter((f) => !history.session.blocks.some((b) => b.ancestry.includes(f.id))).map((fragment) => {
-    return button(fragment.text, `Reuse kept fragment: ${fragment.text}`, () => chooseSource({ generationId: fragment.generationId, line: fragment.line, start: fragment.start, end: fragment.end }, 0), 'kept-fragment');
+    return button(fragment.text, `Reuse kept fragment: ${fragment.text}`, (event) => chooseSource({ generationId: fragment.generationId, line: fragment.line, start: fragment.start, end: fragment.end }, 0, null, event), 'kept-fragment');
   }));
   $('kept').hidden = !$('fragments').childElementCount;
 }
@@ -466,6 +420,12 @@ function beginDrag(event, node, payload) {
   drag = { ...group, node, pointerId: event.pointerId, startX: event.clientX, startY: event.clientY, offsetX: event.clientX - group.left, offsetY: event.clientY - group.top, moved: false };
   if (mobile.matches && event.pointerType === 'touch') {
     const rect = node.getBoundingClientRect();
+    if (payload.source) {
+      const current = drag;
+      current.holdTimer = setTimeout(() => {
+        if (drag === current && node.isConnected) moveDrag(event);
+      }, 300);
+    }
     if (payload.literal) {
       drag.width = 30; drag.height = 30; drag.offsetX = 15;
     }
@@ -514,16 +474,27 @@ document.addEventListener('pointermove', (event) => {
     paintSelection(); renderStatus();
     return;
   }
-  if (swipeTray(event)) return;
   if (!drag || event.pointerId !== drag.pointerId) return;
-  if (!drag.moved && Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) < (mobile.matches ? 7 : 5)) return;
+  if (!drag.moved) {
+    const distance = Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY);
+    if (distance < (mobile.matches ? 8 : 5)) return;
+    if (drag.holdTimer) {
+      suppressClick(drag.node);
+      clearDrag();
+      updateContextTools();
+      return;
+    }
+  }
   event.preventDefault();
+  moveDrag(event);
+});
+function moveDrag(event) {
   if (!drag.moved) {
     pending = null;
     $('place-word').hidden = true;
     $('desk-sheet').classList.remove('placing');
     drag.moved = true;
-    drag.ghost = element('div', 'drag-group');
+    drag.ghost = element('div', drag.holdTimer ? 'drag-group lifted' : 'drag-group');
     drag.ghost.setAttribute('aria-hidden', 'true');
     for (const item of drag.items) {
       const copy = element('span', `drag-piece tone-${item.tone}`, item.node.textContent);
@@ -537,20 +508,8 @@ document.addEventListener('pointermove', (event) => {
   const point = dragPosition(event, drag);
   drag.ghost.style.left = `${point.left}px`;
   drag.ghost.style.top = `${point.top}px`;
-});
+}
 function endPointer(event, cancelled = false) {
-  if (traySwipe?.id === event.pointerId) {
-    const swipe = traySwipe;
-    traySwipe = null;
-    if (swipe.active) {
-      if (drag) suppressClick(drag.node);
-      clearDrag();
-      const dx = event.clientX - swipe.x;
-      if (!cancelled && Math.abs(dx) > 32) pageBy(dx < 0 ? 1 : -1);
-      else showTrayPage(trayPage);
-      return;
-    }
-  }
   if (marquee && marquee.pointerId === event.pointerId) {
     const current = marquee; marquee = null; current.box.remove();
     if (cancelled) {
@@ -604,7 +563,7 @@ $('desk-sheet').addEventListener('click', (event) => {
     hoveredCutout = selected = null; selectedBlocks.clear(); paintSelection(); renderStatus();
   }
 });
-$('place-word').addEventListener('click', () => mobile.matches ? cancelPlacement() : placePending());
+$('place-word').addEventListener('click', () => pending?.tapToPlace ? cancelPlacement() : placePending());
 for (const node of document.querySelectorAll('.area-select')) node.addEventListener('click', () => {
   areaMode = !areaMode;
   document.body.classList.toggle('area-mode', areaMode);
@@ -1103,7 +1062,6 @@ async function drawMaterial(motion, offset = '') {
       if (mobile.matches) {
         if ($('workspace').dataset.tray === 'closed') sizeTray('normal');
         cancelPlacement();
-        trayAnchor = null;
         selectedSources.clear();
       }
       const start = generatorObject.getBoundingClientRect();
@@ -1116,7 +1074,7 @@ async function drawMaterial(motion, offset = '') {
       tray.scrollTop = 0;
       if (motion && !reducedMotion.matches && generatorObject.animate) spillWords(start, !previous.batches.length);
     }
-    notify(batch.matchMessage || batch.message || 'Fresh material. Drag a word onto the page.', !batch.message && !batch.matchMessage);
+    notify(batch.matchMessage || batch.message || (mobile.matches ? 'Words added at the top of the tray.' : 'Fresh material. Drag a word onto the page.'), !batch.message && !batch.matchMessage);
   } catch (error) { notify(error.message || 'Could not reach the generator. Your poem is unchanged.'); }
   finally {
     busy = false;
@@ -1132,7 +1090,6 @@ $('clear-material').addEventListener('click', () => {
   if (!ready || busy || !history.session.batches.length) return;
   cancelPlacement();
   selectedSources.clear();
-  trayAnchor = null;
   change(clearMaterial);
   if (history.session.batches.length) return;
   if ($('workspace').dataset.tray === 'closed') sizeTray('normal');
@@ -1244,13 +1201,14 @@ async function start() {
 // Reusable punctuation is authored material, with no fabricated source ancestry.
 const punctuation = [['.', 'Period'], [',', 'Comma'], [':', 'Colon'], [';', 'Semicolon'], ['?', 'Question mark'], ['!', 'Exclamation mark'], ['—', 'Dash'], ['(', 'Opening parenthesis'], [')', 'Closing parenthesis'], ['“', 'Opening quotation mark'], ['”', 'Closing quotation mark'], ["'", 'Apostrophe']];
 for (const [mark, name] of punctuation) {
-  const node = button(mark, `Place ${name.toLowerCase()}`, () => {
+  const node = button(mark, `Place ${name.toLowerCase()}`, (event) => {
     if (!ready) return;
     pending = groupPayload(node, { literal: mark, tone: 4 });
+    pending.tapToPlace = mobile.matches && event.detail > 0;
     $('punctuation').open = false;
-    $('place-word').hidden = false; $('place-word').textContent = mobile.matches ? `Tap to place ${mark} · Cancel ×` : `Place ${mark}`;
+    $('place-word').hidden = false; $('place-word').textContent = pending.tapToPlace ? `Tap to place ${mark} · Cancel ×` : `Place ${mark}`;
     $('desk-sheet').classList.add('placing'); $('place-word').focus({ preventScroll: true });
-    notify(mobile.matches ? 'Tap the page to place punctuation.' : 'Click the poem canvas, or press Enter, to place punctuation.');
+    notify(pending.tapToPlace ? 'Tap the page to place punctuation.' : 'Click the poem canvas, or press Enter, to place punctuation.');
   }, 'punctuation-mark');
   node.addEventListener('pointerdown', (event) => beginDrag(event, node, { literal: mark, tone: 4 }));
   $('punctuation-tray').append(node);
@@ -1299,7 +1257,6 @@ const matchObserver = new IntersectionObserver((entries) => {
 function showMatchHint(hint, report) {
   if (!hint.isConnected || !matchEnabled || !report.matches.length) return;
   hint.hidden = false;
-  if (mobile.matches) reflowTray();
   hint.textContent = 'also appears in…';
   hint.title = `${report.matches.length} ordered phrase matches. Inspect originals.`;
 }
