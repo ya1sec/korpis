@@ -66,7 +66,7 @@ select { background: #fff; border: 1px solid #d0d0d0; border-radius: 0; min-widt
 .tone-10 { --paper: #2FA88A; --ink: var(--ink-10); }
 .tone-11 { --paper: #5B45D9; --ink: var(--ink-11); }
 .poem-toolbar { display: flex; gap: 2px; margin: 25px -12px 20px; }
-#export-poem { margin-left: auto; }
+
 #poem-title { font-size: 30px; letter-spacing: -1px; width: 100%; background: transparent; padding: 5px 0; border: 0; border-radius: 0; }
 #poem-title::placeholder { color: #aaa; }
 .placement-bar { font-size: 11px; color: #777; min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -378,7 +378,7 @@ dialog::backdrop { background: #ffffffb8; backdrop-filter: blur(2px); }
     box-shadow: none; background: transparent; border: 0;
   }
   .material-controls img { width: 32px; height: 32px; }
-  .control-panel .panel-indicator, .poem-label, .material-label, .poem-toolbar, #edit-word, #poem-title, .desktop-help { display: none; }
+  .control-panel .panel-indicator, .poem-label, .material-label, .desktop-help { display: none; }
   .selection-tools { margin-top: 16px; }
   .control-panel .control-content { width: min(350px, calc(100vw - var(--left) - var(--right))); max-height: calc(100dvh - var(--head) - var(--foot) - 14px); }
   .control-panel select, .control-panel input { font-size: 16px; }
@@ -563,3 +563,136 @@ dialog::backdrop { background: #ffffffb8; backdrop-filter: blur(2px); }
   }
   .spill .generate-object { position: fixed; z-index: 16; }
 }
+
+/* Poem tools and the export proof */
+#quick-export, #choose-poem {
+  display: flex; align-items: center; gap: 9px; min-height: 44px;
+  border-radius: 6px; background: #18181b; color: white;
+}
+#quick-export { position: fixed; z-index: 21; top: 18px; right: 20px; padding-inline: 16px; box-shadow: var(--control-shadow); }
+#quick-export svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+#quick-export:hover, #choose-poem:enabled:hover { background: #36363b; }
+.poem-panel:has(#quick-export:not([hidden])) .poem-controls > summary { margin-right: 106px; }
+.poem-controls .panel-heading { font: 12px/1.4 system-ui, sans-serif; color: #62625e; }
+#poem-title { display: block; margin: 12px 0; }
+#poem-title::placeholder, #export-title::placeholder { color: #74746f; }
+#choose-poem { width: 100%; justify-content: space-between; font-size: 14px; }
+#choose-poem span { font: 12px/1.4 ui-monospace, monospace; }
+#choose-poem:disabled { background: var(--desk-color); color: #6b6b66; }
+.poem-toolbar, .selection-tools > div { display: flex; flex-wrap: wrap; margin: 8px -8px; }
+.poem-controls .control-content button:not(#choose-poem) { font-size: 13px; padding-inline: 9px; }
+.poem-toolbar #add-word { margin-left: auto; }
+.selection-tools { margin: 0; padding-top: 10px; }
+.selection-tools span { color: #62625e; font-size: 12px; }
+.selection-tools > div { margin-block: 0; }
+.poem-controls .area-select { margin-left: -8px; }
+.poem-controls .help { font-size: 12px; border-top: 1px solid #eee; padding-top: 12px; }
+
+@media screen and (max-width: 700px), screen and (max-height: 500px) and (pointer: coarse) {
+  #quick-export { top: calc(var(--head) - 49px); right: calc(var(--right) + 142px); padding-inline: 10px; background: transparent; box-shadow: none; color: #18181b; font-size: 14px; }
+  #quick-export:hover { background: #18181b09; }
+  .poem-panel:has(#quick-export:not([hidden])) .poem-controls > summary { margin-right: 0; }
+  .poem-toolbar :is(#undo, #redo) { display: none; }
+  .poem-toolbar #add-word { margin: 0; }
+  .poem-controls .control-content { max-height: calc(100dvh - var(--head) - var(--foot) - 14px); }
+}
+/* Pick from the original canvas. Reserve the rest of the desk for controls. */
+.choosing :is(.quick-tools, .desk-utilities, .poem-controls, #quick-export, footer) { display: none; }
+.choosing .material-panel > * { visibility: hidden; }
+.choosing .cutout { cursor: pointer; touch-action: manipulation; }
+.choosing .cutout[aria-pressed=false] { background: color-mix(in srgb, var(--paper) 16%, var(--desk-color)); color: #52524e; box-shadow: none; }
+.choosing .cutout:focus-visible { outline: 2px solid #2b35c9; outline-offset: 3px; }
+.choosing .cutout[aria-pressed=true]:not(:focus-visible) { outline: 1px dashed #18181b; outline-offset: 2px; }
+#poem-picker {
+  position: fixed; top: 50%; left: 25%; transform: translate(-50%, -50%);
+  width: min(340px, 50vw - 36px); text-align: center;
+}
+#poem-picker p { font-size: 15px; line-height: 1.5; margin: 32px 0 6px; }
+.pick-heading, .pick-actions { display: flex; align-items: center; justify-content: space-between; }
+#poem-picker button { font-size: 14px; min-height: 44px; border-radius: 6px; }
+#pick-count { font: 14px ui-monospace, monospace; }
+#export-choice { color: white; background: #18181b; padding-inline: 16px; }
+#export-choice:disabled { color: #666660; background: #eae9e4; }
+.pick-actions { justify-content: center; gap: 4px; color: #555550; }
+
+@media screen and (max-width: 700px), screen and (max-height: 500px) and (pointer: coarse) {
+  .choosing .material-panel { display: none; }
+  #poem-picker { position: static; transform: none; width: auto; }
+  .pick-heading, .pick-actions { position: fixed; inset-inline: var(--left) var(--right); }
+  .pick-heading { top: calc(var(--head) - 49px); }
+  .pick-actions { bottom: env(safe-area-inset-bottom); }
+  .choosing .desk { padding-bottom: calc(var(--foot) + 34px); }
+  #poem-picker p { position: fixed; bottom: var(--foot); inset-inline: 8px; margin: 0; font-size: 14px; }
+}
+
+/* Full-screen reading view. Only the middle row scrolls. */
+#export-dialog {
+  inset: 0; margin: 0; width: 100%; height: 100dvh; max-width: none; max-height: none;
+  background: var(--desk-color); color: #18181b; border-radius: 0; padding: 0;
+  overflow: hidden; overscroll-behavior: contain; box-shadow: none;
+  padding-block: env(safe-area-inset-top) env(safe-area-inset-bottom);
+}
+#export-dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-columns: 100%; }
+#export-dialog::backdrop { background: var(--desk-color); backdrop-filter: none; }
+#export-dialog header {
+  display: flex; align-items: center; padding: 12px max(12px, env(safe-area-inset-right)) 12px max(12px, env(safe-area-inset-left));
+  color: #555550; position: relative; z-index: 1;
+}
+#export-dialog :is(button, a[download], summary, label) { min-height: 44px; font: 14px/1.4 system-ui, sans-serif; border-radius: 5px; }
+#export-dialog :is(button, a[download], summary, label):hover:not(:disabled) { color: #2b35c9; background: transparent; }
+#close-export { margin-right: auto; }
+#close-export span { margin-right: 4px; }
+#export-options { position: relative; }
+#export-options summary { display: grid; place-items: center; width: 44px; list-style: none; padding: 0; }
+#export-options summary::-webkit-details-marker { display: none; }
+#export-options svg { width: 20px; height: 20px; stroke: currentColor; stroke-linecap: round; stroke-width: 3; }
+#export-options > div {
+  position: absolute; right: 0; top: 100%; background: white; box-shadow: var(--panel-shadow);
+  width: max-content; padding: 6px; border-radius: 8px;
+}
+#export-options button { text-align: left; width: 100%; }
+#export-options label { margin: 0; display: flex; align-items: center; gap: 8px; padding-inline: 12px; cursor: pointer; }
+#export-options input { width: 16px; height: 16px; margin: 0; accent-color: #2b35c9; }
+
+#reading {
+  overflow: auto; display: flex; flex-direction: column; padding: 32px max(24px, env(safe-area-inset-left));
+  font: clamp(18px, 2vw, 22px)/1.6 Courier, "Courier New", monospace;
+  overscroll-behavior: contain; user-select: text;
+}
+.verses { width: max-content; min-width: min(12ch, 100%); max-width: min(42ch, 100%); margin: auto auto 0; }
+#export-dialog #export-title {
+  display: block; padding: 0; margin: 0 0 1.6em; border: 0; border-radius: 0; resize: none; overflow: hidden;
+  background: transparent; color: #2b35c9; font: inherit; overflow-wrap: anywhere;
+}
+#export-title:focus { outline: 0; box-shadow: 0 1px #2b35c960; }
+#export-title::placeholder { color: #73736e; }
+#poem-body, #poem-bug { margin: 0; font: inherit; }
+#poem-body { white-space: pre-wrap; overflow-wrap: anywhere; }
+#poem-bug { margin: clamp(42px, 9dvh, 96px) auto auto; font-size: 10px; line-height: 1; color: #2b35c9; user-select: none; }
+#poem-bug:empty { margin-top: 0; }
+.proof {
+  display: flex; flex-direction: column; align-items: center; gap: 10px; min-height: 0;
+  padding: 18px; background: #eae9e4;
+}
+.page-frame { width: 100%; flex: 1; container-type: size; display: grid; place-items: center; }
+#preview { width: min(100cqw, 80cqh); height: auto; box-shadow: var(--panel-shadow); }
+#page-controls { display: flex; align-items: center; font: 14px ui-monospace, monospace; gap: 12px; }
+#page-controls button { min-width: 44px; }
+.export-actions { padding: 0 8px 20px; text-align: center; }
+#export-status { color: #555550; font-size: 13px; line-height: 1.5; min-height: 1.5em; }
+#export-status textarea { display: block; margin: auto; max-width: 32em; }
+.export-actions [role=group] { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; }
+.export-actions :is(button, a) { display: inline-flex; align-items: center; position: relative; padding: 0 clamp(8px, 2vw, 22px); color: #43433f; text-decoration: none; }
+.export-actions :is(button:disabled, a:not([href])) { color: #82827c; pointer-events: none; }
+.export-actions [role=group] > * + *::before { content: "·"; position: absolute; left: -2px; color: #888882; }
+@media (max-width: 540px) {
+  #export-dialog header { padding: 4px 6px; }
+  .export-actions { padding: 0 4px 8px; }
+  #export-dialog .export-actions :is(button, a) { font-size: 13px; padding-inline: 8px; }
+  #reading { padding-block: 18px; }
+  .proof { padding: 10px; }
+}
+@media (max-width: 350px) {
+  #export-dialog .export-actions :is(button, a) { padding-inline: 6px; font-size: 12px; }
+}
+@media print { #quick-export { display: none; } }

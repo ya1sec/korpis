@@ -1,6 +1,7 @@
 import { PALETTE } from './colors.js';
 import { History, emptySession, newId, clone, clearMaterial, poemText, validateSession, spatialSession, words, placeWord, moveCutouts, validateMatchReport, MAX_SESSION_BYTES } from './session.js';
 import { loadSession, saveSession } from './storage.js';
+import { setupExport } from './export.js';
 
 PALETTE.forEach((pair, index) => { document.documentElement.style.setProperty(`--ink-${index}`, pair.foreground); });
 
@@ -17,6 +18,8 @@ let ready = false;
 let saved = true;
 let selected = null;
 let selectedBlocks = new Set();
+let picking = null;
+let poemChoice = null;
 let selectedSources = new Set();
 const sourceData = new Map();
 let marquee = null;
@@ -86,8 +89,11 @@ function renderStatus() {
   $('redo').disabled = !ready || !history.future.length;
   $('quick-undo').disabled = $('undo').disabled;
   $('quick-redo').disabled = $('redo').disabled;
-  $('add-word').disabled = !ready || mobile.matches;
-  $('poem-title').disabled = !ready || mobile.matches;
+  $('add-word').disabled = !ready;
+  $('poem-title').disabled = !ready;
+  const count = history.session.blocks.length;
+  $('choose-poem').disabled = !ready || !count;
+  $('quick-export').hidden = !ready || (!count && !history.session.title.trim());
   $('poem-hint').hidden = history.session.blocks.length > 0;
   const empty = !history.session.batches.length;
   $('poem-hint').firstElementChild.textContent = empty ? `Pull or press the ${orbTrial ? 'orb' : 'bag'} for words.`
@@ -96,9 +102,9 @@ function renderStatus() {
     : mobile.matches ? 'Or tap a word, then tap the page.' : 'Or click a word, then click the page.';
   $('clear-material').hidden = empty;
   $('batch-count').textContent = `${history.session.batches.length} / batches`;
-  $('word-count').textContent = `${history.session.blocks.length} / cutouts`;
+  $('word-count').textContent = `${count} cutout${count === 1 ? '' : 's'}`;
   const block = history.session.blocks.find((b) => b.id === selected);
-  $('edit-word').disabled = mobile.matches || !block || selectedBlocks.size > 1;
+  $('edit-word').disabled = !block || selectedBlocks.size > 1;
   $('remove-word').disabled = !block;
   $('color-word').disabled = !block;
   $('selection-label').textContent = selectedBlocks.size > 1 ? `${selectedBlocks.size} cutouts selected` : block ? `Selected: ${block.text.slice(0, 36)}` : mobile.matches ? 'Tap a cutout to select it' : 'Select a cutout to edit it';
@@ -264,7 +270,13 @@ function renderBlocks() {
   $('poem-title').value = history.session.title;
   $('blocks').replaceChildren(...history.session.blocks.map((block) => {
     const instructions = mobile.matches ? 'Drag to move. Tap to select.' : 'Arrow keys move. Enter edits.';
-    const node = button(block.text || '…', `${block.text || 'Empty cutout'}. ${instructions}`, (event) => {
+    const node = button(block.text || '…', picking ? block.text || 'Empty cutout' : `${block.text || 'Empty cutout'}. ${instructions}`, (event) => {
+      if (picking) {
+        if (picking.has(block.id)) picking.delete(block.id);
+        else picking.add(block.id);
+        paintChoice();
+        return;
+      }
       if (event.shiftKey) { if (selectedBlocks.has(block.id)) selectedBlocks.delete(block.id); else selectedBlocks.add(block.id); }
       else selectedBlocks = new Set([block.id]);
       selected = selectedBlocks.values().next().value || null; paintSelection(); renderStatus(); focusCutout(block.id);
@@ -274,6 +286,7 @@ function renderBlocks() {
     node.style.left = `${block.x / 7}%`;
     node.style.top = `${block.y}px`;
     node.style.maxWidth = `${100 - block.x / 7}%`;
+    if (picking) return node;
     node.addEventListener('pointerenter', (event) => {
       if (event.pointerType === 'touch') return;
       clearTimeout(contextLeaveTimer); hoveredCutout = block.id; contextDismissed = false; updateContextTools();
@@ -289,7 +302,7 @@ function renderBlocks() {
         if (!$('cutout-tools').hidden) { event.preventDefault(); ($('context-edit').hidden ? $('context-remove') : $('context-edit')).focus(); }
       }
       if (event.key === ' ' && event.shiftKey) { event.preventDefault(); if (selectedBlocks.has(block.id)) selectedBlocks.delete(block.id); else selectedBlocks.add(block.id); selected = selectedBlocks.values().next().value || null; paintSelection(); renderStatus(); return; }
-      if (!mobile.matches && event.key === 'Enter') { event.preventDefault(); openEditor(block.id); }
+      if (event.key === 'Enter') { event.preventDefault(); openEditor(block.id); }
       if (event.key === 'Delete' || event.key === 'Backspace') { event.preventDefault(); removeWord(block.id); }
       const direction = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key];
       if (!direction) return;
@@ -306,6 +319,7 @@ function renderBlocks() {
     });
     return node;
   }));
+  if (picking) paintChoice();
   fitSheet();
 }
 function fitSheet() {
@@ -334,7 +348,7 @@ function updateContextTools() {
   const tools = $('cutout-tools');
   const id = hoveredCutout || selected;
   const node = [...document.querySelectorAll('.cutout')].find((item) => item.dataset.block === id);
-  if (!node || drag || marquee || contextDismissed || inlineEdit) { tools.hidden = true; return; }
+  if (!node || picking || drag || marquee || contextDismissed || inlineEdit) { tools.hidden = true; return; }
   const rect = node.getBoundingClientRect();
   const panel = document.querySelector('.poem-panel').getBoundingClientRect();
   if (rect.bottom <= panel.top || rect.top >= panel.bottom) { tools.hidden = true; return; }
@@ -445,6 +459,7 @@ function suppressClick(node) {
   setTimeout(() => node.removeEventListener('click', suppress, true), 350);
 }
 function beginMarquee(event, source) {
+  if (picking) return;
   if (!ready || inlineEdit || event.button !== 0 || event.target.closest('details, input, textarea, a') || (!areaMode && event.target.closest('button')) || pending || (event.pointerType === 'touch' && !areaMode)) return;
   event.preventDefault();
   const container = source ? $('material') : $('desk-sheet');
@@ -551,7 +566,7 @@ function endPointer(event, cancelled = false) {
 document.addEventListener('pointerup', (event) => endPointer(event));
 document.addEventListener('pointercancel', (event) => endPointer(event, true));
 $('desk-sheet').addEventListener('click', (event) => {
-  if (event.target.closest('.cutout')) return;
+  if (picking || event.target.closest('.cutout')) return;
   if (pending) {
     if (mobile.matches && pending.height) {
       const width = pending.items[0].literal ? 30 : pending.width;
@@ -579,7 +594,7 @@ document.addEventListener('pointerdown', (event) => {
   if (!event.target.closest('.control-panel')) for (const panel of document.querySelectorAll('.control-panel')) panel.open = false;
 });
 function openEditor(id = null) {
-  if (!ready || mobile.matches) return;
+  if (!ready) return;
   if (inlineEdit) finishInlineEdit(true);
   selected = id; selectedBlocks = new Set(id ? [id] : []);
   const block = history.session.blocks.find((b) => b.id === id);
@@ -1105,7 +1120,11 @@ function travel(direction) {
 $('undo').addEventListener('click', () => travel('undo'));
 $('redo').addEventListener('click', () => travel('redo'));
 document.addEventListener('keydown', (event) => {
-  if (event.target.closest('textarea, input, [contenteditable]')) return;
+  if (event.target.closest('textarea, input, [contenteditable], dialog')) return;
+  if (picking) {
+    if (event.key === 'Escape') $('cancel-choice').click();
+    return;
+  }
   if (event.key === 'Escape' && $('punctuation').open) {
     $('punctuation').open = false;
     $('punctuation').querySelector('summary').focus();
@@ -1116,38 +1135,108 @@ document.addEventListener('keydown', (event) => {
     event.preventDefault(); travel(event.shiftKey ? 'redo' : 'undo');
   }
 });
-async function exportFile(kind) {
-  const text = kind === 'poem' ? poemText(history.session) : JSON.stringify(history.session);
-  if (catalog.deployment?.export === 'browser') {
-    const url = URL.createObjectURL(new Blob([text], { type: kind === 'poem' ? 'text/plain' : 'application/json' }));
-    const link = element('a', 'download-link', 'Download ' + kind);
-    link.href = url; link.download = kind === 'poem' ? 'korpis-poem.txt' : 'korpis-session.json';
-    notify('Your download is ready. '); $('message').append(link); link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 300000);
-    return;
-  }
-  try {
-    const response = await fetch('/api/export', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind, text }) });
-    const result = await response.json();
-    if (!response.ok) throw new Error(result.error || 'Export failed.');
-    notify('Copy saved on this computer. ');
-    const link = element('a', 'download-link', 'Download ' + kind);
-    link.href = result.url;
-    link.download = kind === 'poem' ? 'korpis-poem.txt' : 'korpis-session.json';
-    link.title = 'Saved in ' + result.path;
-    $('message').append(link);
-  } catch (error) {
-    // Offline export remains available if the local server has stopped.
-    const url = URL.createObjectURL(new Blob([text], { type: kind === 'poem' ? 'text/plain' : 'application/json' }));
-    notify('Could not save a copy on disk. ');
-    const link = element('a', 'download-link', 'Download from this browser');
-    link.href = url; link.download = 'korpis-' + kind + (kind === 'poem' ? '.txt' : '.json');
-    $('message').append(link);
-    setTimeout(() => URL.revokeObjectURL(url), 300000);
-  }
+async function saveLocalCopy(kind, text) {
+  const response = await fetch('/api/export', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind, text }) });
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error || 'Export failed.');
+  return result;
 }
-$('export-poem').addEventListener('click', () => exportFile('poem'));
-$('export-session').addEventListener('click', () => exportFile('session'));
+async function exportSession() {
+  const text = JSON.stringify(history.session);
+  const browser = catalog.deployment?.export === 'browser';
+  const link = element('a', 'download-link', 'Download session');
+  link.download = 'korpis-session.json';
+  if (!browser) {
+    try {
+      const result = await saveLocalCopy('session', text);
+      link.href = result.url;
+      link.title = 'Saved in ' + result.path;
+      notify('Copy saved on this computer. ');
+    } catch {
+      notify('Could not save a copy on disk. ');
+    }
+  }
+  if (!link.href) {
+    link.href = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+    setTimeout(() => URL.revokeObjectURL(link.href), 300000);
+  }
+  if (browser) notify('Your download is ready. ');
+  $('message').append(link);
+  if (browser) link.click();
+}
+const openExport = setupExport({
+  choose: () => startChoice(true),
+  updateTitle(title) {
+    change((s) => { s.title = title; }, { render: false, group: 'title' });
+    $('poem-title').value = history.session.title;
+    return history.session.title;
+  },
+  saveText: (text) => catalog.deployment?.export === 'browser' ? null : saveLocalCopy('poem', text),
+});
+// Keep the export choice independent of the editing selection. A new set of
+// canvas cutouts (or a replacement session) restores whole-canvas export.
+function choiceKey() {
+  return JSON.stringify([sessionEpoch, history.session.blocks.map((b) => b.id)]);
+}
+function currentChoice() {
+  return poemChoice?.key === choiceKey() ? poemChoice.ids : null;
+}
+function readPoem() {
+  finishInlineEdit(true);
+  cancelPlacement();
+  $('poem-controls').open = false;
+  $('quick-export').focus({ preventScroll: true });
+  const ids = currentChoice();
+  const blocks = history.session.blocks.filter((b) => !ids || ids.has(b.id));
+  openExport(history.session, blocks);
+}
+function paintChoice() {
+  for (const node of $('blocks').children) {
+    node.classList.remove('selected');
+    node.setAttribute('aria-pressed', String(picking.has(node.dataset.block)));
+  }
+  $('pick-count').textContent = `${picking.size} of ${history.session.blocks.length}`;
+  $('export-choice').disabled = !picking.size;
+}
+function setPicker(ids) {
+  picking = ids;
+  $('poem-picker').hidden = !picking;
+  document.body.classList.toggle('choosing', !!picking);
+  for (const node of document.querySelectorAll('.material-panel, .desk-utilities, .quick-tools, .poem-controls, #quick-export')) {
+    node.inert = !!picking;
+  }
+  hoveredCutout = null;
+  contextDismissed = true;
+  renderBlocks();
+  updateContextTools();
+}
+function startChoice(fromPreview) {
+  cancelPlacement();
+  $('poem-controls').open = false;
+  $('choose-selection').hidden = !selectedBlocks.size;
+  setPicker(new Set(currentChoice()));
+  $('cancel-choice').onclick = () => {
+    setPicker(null);
+    if (fromPreview) readPoem();
+    else $('poem-controls').querySelector('summary').focus();
+  };
+  $('cancel-choice').focus({ preventScroll: true });
+}
+$('choose-poem').onclick = () => startChoice(false);
+$('choose-all').onclick = () => { picking = new Set(history.session.blocks.map((b) => b.id)); paintChoice(); };
+$('choose-none').onclick = () => { picking.clear(); paintChoice(); };
+$('choose-selection').onclick = () => { picking = new Set(selectedBlocks); paintChoice(); };
+$('export-choice').onclick = () => {
+  poemChoice = picking.size === history.session.blocks.length ? null : { key: choiceKey(), ids: picking };
+  setPicker(null);
+  readPoem();
+};
+$('quick-export').onclick = readPoem;
+$('export-session').addEventListener('click', () => {
+  $('material-controls').open = false;
+  $('material-controls').querySelector('summary').focus();
+  exportSession();
+});
 async function confirmReplace(title) {
   const dialog = $('confirm-dialog'); $('dialog-title').textContent = title;
   dialog.returnValue = 'cancel'; dialog.showModal();
